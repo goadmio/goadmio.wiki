@@ -1,6 +1,6 @@
 # Change Document Root
 
-This page explains how to change the **document root** (web root) of a website in GoAdmio. The document root is the directory from which the web server serves a site's files — by default the GoAdmio main web folder is `/www/`.
+This page explains how to change the **document root** (web root) of a website in GoAdmio. The document root is the directory from which the web server serves a site's files — by default the GoAdmio main web folder is `/www`.
 
 Location: **Admin Panel → Domains → Change Document Root**  
 Location (User Panel): **Domains → Change Document Root**
@@ -9,12 +9,12 @@ Location (User Panel): **Domains → Change Document Root**
 
 ## Overview
 
-The **document root** is the top-level directory the web server maps to a domain. When a visitor requests `https://example.com/`, the server serves the file from the document root (e.g., `index.php` or `index.html`).
+The **document root** is the top-level directory the web server maps to a domain. When a visitor requests `https://example.com`, the server serves the file from the document root (e.g., `index.php` or `index.html`).
 
-By default, GoAdmio serves each site's files from the **`www`** folder (`/www/`). **Change Document Root** lets you point a site at a different directory — useful for:
+By default, GoAdmio serves each site's files from the **`www`** folder (`/www`). **Change Document Root** lets you point a site at a different directory — useful for:
 
-- Serving a site from a subdirectory of `/www/`
-- Hosting an application with a fixed entry folder (e.g., `/www/public/`)
+- Serving a site from a subdirectory of `/www`
+- Hosting an application with a fixed entry folder (e.g., `/www/public`)
 - Migrating a site without moving files into the default location
 - Separating front-end and back-end files
 
@@ -27,7 +27,7 @@ By default, GoAdmio serves each site's files from the **`www`** folder (`/www/`)
 | Field | Description |
 |---|---|
 | **Website** | The domain whose document root you want to change (e.g., `bedorandsheroq.net`). |
-| **Document Root** | The path to serve the site from. The default is `/www/` — enter only the part **after** `/www/` (e.g., `public`). |
+| **Document Root** | The path to serve the site from. The default is `/www` — enter only the part **after** `/www` (e.g., `public`). |
 
 ---
 
@@ -38,10 +38,10 @@ By default, GoAdmio serves each site's files from the **`www`** folder (`/www/`)
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Domains → Change Document Root**.
 3. Select the **Website** (domain) you want to change — e.g., `bedorandsheroq.net`.
-4. In **Document Root**, enter the path **after** `/www/`. The field already assumes `/www/` as the base, so:
-   - Leave it blank or enter `/` to serve directly from `/www/`.
-   - Enter `public` to serve from `/www/public/`.
-   - Enter `blog` to serve from `/www/blog/`.
+4. In **Document Root**, enter the path **after** `/www`. The field already assumes `/www` as the base, so:
+   - Leave it blank to serve directly from `/www`.
+   - Enter `public` to serve from `/www/public`.
+   - Enter `blog` to serve from `/www/blog`.
 5. Click **Save** / **Change**.
 
 ### Via the User Panel
@@ -58,16 +58,16 @@ If enabled for the account:
 
 ## Choosing a Document Root
 
-The field is relative to the default `/www/` root. Enter the subfolder name (or path) **after** `/www/`.
+The field is relative to the default `/www` root. Enter the subfolder name (or path) **after** `/www`.
 
 | You enter | Site is served from |
 |---|---|
-| *(blank)* or `/` | `/www/` — the default web root |
-| `public` | `/www/public/` |
-| `blog` | `/www/blog/` |
-| `public/html` | `/www/public/html/` |
+| *(blank)* | `/www` — the default web root |
+| `public` | `/www/public` |
+| `blog` | `/www/blog` |
+| `public/html` | `/www/public/html` |
 
-> **Tip:** Use a path that already contains your site's entry file (`index.php`, `index.html`, etc.). If your application's entry point is in a subfolder such as `public/`, enter `public` so the site serves from `/www/public/` rather than `/www/`.
+> **Tip:** Use a path that already contains your site's entry file (`index.php`, `index.html`, etc.). If your application's entry point is in a subfolder such as `public`, enter `public` so the site serves from `/www/public` rather than `/www`.
 
 > **Warning:** Avoid pointing the document root at a directory that contains sensitive files (e.g., `.env`, config files, backups). Only web-accessible files should live under the document root.
 
