@@ -20,4 +20,3 @@ bash
 *Notes*
 - Make sure the backup file is in `/backup` before restoring
 - Check disk space before restoring large backups
-- Test on a test server first if possible
