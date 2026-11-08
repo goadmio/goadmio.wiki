@@ -1,28 +1,22 @@
-# GoAdmio - Free cPanel Alternative
+# Installation
 
-A comprehensive, free Linux web hosting control panel built with PHP & Bash — a powerful and easy-to-use cPanel alternative for managing servers, websites, and hosting accounts.
+> Requirements: Linux server with **root access** on a clean OS install.
 
-GoAdmio gives you root-level server administration, security hardening, and per-user website, email, and database management — all from one modern panel.
+### Supported Operating Systems
+- AlmaLinux 9 / 10
+- Rocky Linux 9 / 10
+- Debian 11 / 12 / 13
+- Ubuntu 22 / 23 / 24 / 25 / 26 
 
-**Quick Links:** [Website](https://goadmio.com) · [Live Demo](https://demo.goadmio.com/go) · [Features](https://goadmio.com/feature.php) · [Commands](https://goadmio.com/command.php) · [API](https://goadmio.com/api.php) · [Support](https://goadmio.com/support.php)
+### Minimum Requirements
+- RAM: 2GB minimum, 4GB recommended
+- Disk: 10GB SSD minimum
+- CPU: 1 vCPU
+- Clean server, no other panel installed
 
-### Why GoAdmio?
+### Full Install
 
-- **Ease of use:** The easiest control panel to use
-- **Speed:** Programmed to be the fastest running control panel
-- **Stability:** Avoids downtime by auto-recovering from crashes
-- **Free:** No license fees, community driven
-- **One-click installs:** For apps like WordPress
-- **cPanel Alternative:** Powerful and free
+Run as root via SSH:
 
-### Wiki Contents
-
-- [Installation](Installation)
-- [Features](Features)
-- [Migrate from cPanel](Migrate-from-cPanel)
-- [Backup and Restore](Backup-and-Restore)
-- [FAQ](FAQ)
-
-### Supported OS
-
-AlmaLinux, Rocky Linux, Debian, and Ubuntu
+```bash
+curl -s -o latest -L https://download.goadmio.com && chmod +x latest && ./latest
