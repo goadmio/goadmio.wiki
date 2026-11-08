@@ -13,7 +13,7 @@ The **File Manager** provides a full-featured file browser for every hosting acc
 
 Key capabilities:
 
-- **Browse** the account's directory tree (`public_html`, `www`, `mail`, `logs`, `etc`, etc.)
+- **Browse** the account's directory tree (`www`, `mail`, `logs`, `etc`, etc.)
 - **Upload** files from your computer
 - **Download** files to your computer
 - **Create** files, folders, and compressed archives
@@ -46,19 +46,19 @@ Key capabilities:
 
 ## Navigating
 
-- **Breadcrumb / path bar** at the top shows the current directory (e.g., `/home/example/public_html`)
+- **Breadcrumb / path bar** at the top shows the current directory (e.g., `/home/example/www`)
 - Click a folder name to enter it
 - Click the **Up** button (or the parent breadcrumb) to go back
 - Use the **Search** box to find files by name within the current directory tree
 
-> **Tip:** The account's website root is usually `public_html` (or `www` depending on the GoAdmio version). Files uploaded there are the ones visible on the website.
+> **Tip:** The account's website root is `www`. Files uploaded there are the ones visible on the website.
 
 ---
 
 ## How to Upload a File
 
 1. Open **Files → File Manager**.
-2. Navigate to the target directory (e.g., `public_html`).
+2. Navigate to the target directory (e.g., `www`).
 3. Click **Upload**.
 4. Choose a file from your computer (or drag and drop it into the upload area).
 5. Wait for the upload to finish.
@@ -188,22 +188,22 @@ For bulk operations, SSH is faster than the File Manager. Common equivalents:
 
 ```bash
 # List files
-ls -la /home/<user>/public_html
+ls -la /home/<user>/www
 
 # Upload via scp (from your local machine)
-scp localfile.txt user@server:/home/<user>/public_html/
+scp localfile.txt user@server:/home/<user>/www/
 
 # Download via scp
-scp user@server:/home/<user>/public_html/file.zip .
+scp user@server:/home/<user>/www/file.zip .
 
 # Extract an archive
-cd /home/<user>/public_html
+cd /home/<user>/www
 unzip archive.zip
 tar -xzf archive.tar.gz
 
 # Compress a directory
-tar -czf backup.tar.gz public_html/
+tar -czf backup.tar.gz www/
 
 # Change permissions recursively
-find /home/<user>/public_html -type d -exec chmod 755 {} \;
-find /home/<user>/public_html -type f -exec chmod 644 {} \;
+find /home/<user>/www -type d -exec chmod 755 {} \;
+find /home/<user>/www -type f -exec chmod 644 {} \;
