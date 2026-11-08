@@ -46,7 +46,7 @@ The change takes effect immediately. No reboot is required.
 
 ### Via CLI
 
-GoAdmio provides a command that sets the timezone automatically (typically by detecting the server's location or applying a default):
+GoAdmio provides a command that sets the timezone automatically — it **detects your current country and city** and applies the matching timezone:
 
 ```bash
 /go/timezone
