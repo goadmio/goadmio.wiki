@@ -14,8 +14,6 @@ The `root` user has unrestricted access to the entire server: all files, all ser
 
 GoAdmio stores the root password so that it can run privileged operations (installing packages, restarting services, managing accounts). When you change the root password through this page, GoAdmio updates its stored copy automatically — you do not need to update it anywhere else.
 
-> **Warning:** If you change the root password **outside** GoAdmio (e.g., with the `passwd` command over SSH), GoAdmio's stored copy becomes stale and panel operations that need root may fail. Always use this page, or update the stored password afterward.
-
 ---
 
 ## Change the Root Password via the Admin Panel
