@@ -1,14 +1,23 @@
 # Create New Account
 
-This page explains how to create a new hosting account in GoAdmio. The workflow mirrors cPanel/WHM's "Create a New Account" interface, but uses GoAdmio's own panel and CLI tools.
+This page explains how to create a new hosting account in GoAdmio. When you create an account, you define its **domain**, **username**, **password**, **expiry**, **PHP version**, and **resource limits** (via a package or custom values).
+
+Location: **Admin Panel → Accounts & Plans → Create New Account**
 
 ---
 
 ## Overview
 
-In GoAdmio, hosting accounts are created from the **Admin Panel** under **Accounts & Plans → Create New Account**. Each account receives its own domain, username, password, contact email, and resource limits defined by a package or set manually.
+Creating an account provisions a new hosting environment: a system user, home directory, document root, DNS records (where applicable), email, databases, and FTP — all bounded by the limits you set.
 
-If you prefer the command line, GoAdmio also provides a CLI command for account creation. See [Command Reference](Command-Reference) for the full list.
+You can:
+
+- Assign a **package** to apply standard limits, or
+- Use a **custom** package and set individual limits
+- Choose the **PHP version** for the account
+- Set an **expiry date** for the account
+
+> **Note:** Account creation is an **Admin Panel** action. Account owners cannot create new accounts from the User Panel. For reseller-level account creation, see [Create Reseller Account](Create-Reseller-Account).
 
 ---
 
@@ -16,111 +25,136 @@ If you prefer the command line, GoAdmio also provides a CLI command for account 
 
 Make sure you have:
 
-- Root or admin access to the GoAdmio Admin Panel (port 2020 by default)
-- A registered domain name (or a temporary domain for testing)
-- A hosting package created, or the resource limits you want to assign manually
-- A contact email address for the account owner
-
-> **Note:** If you are migrating from cPanel, see [Migrate from cPanel](Migrate-from-cPanel) for account restoration instead of manual creation.
-
----
-
-## Create an Account via the Admin Panel
-
-### Step 1 — Open Create New Account
-
-1. Log in to the GoAdmio Admin Panel.
-2. Navigate to **Accounts & Plans** in the sidebar.
-3. Click **Create New Account**.
-
-You will see a form with the following sections.
+1. A **domain** that will serve as the account's primary domain.
+2. A **username** (system username) — must be valid and not already in use.
+3. A **password** for the account (or generate one).
+4. An **email address** for the account owner.
+5. A **package** selected (or custom limits ready).
+6. DNS pointed appropriately if the domain should resolve immediately — see [DNS Manager](DNS-Manager).
 
 ---
 
-### Step 2 — Domain Information
+## Domain Information
 
-Fill in the core account details:
-
-| Field | Description | Example |
-|---|---|---|
-| **Domain** | The primary domain for the account. This is the domain visitors will use to reach the website. | `example.com` |
-| **Username** | The login username for the account. Auto-generated from the domain, but you can change it. | `example` |
-| **Password** | The account password. Use the password generator for a strong password, or enter your own. | `Xk9#mP2$vL7q` |
-| **Email** | The contact email for the account. Server notifications and password resets go here. | `owner@example.com` |
-
-> **Tip:** Use a password strength of at least 65/100. GoAdmio's password generator produces strong passwords automatically.
-
----
-
-### Step 3 — Package Selection
-
-Choose how to assign resource limits:
-
-- **Select a Package** — Pick a pre-created package from the dropdown. Packages define disk quota, bandwidth, number of domains, email accounts, databases, and more.
-- **Select Options Manually** — Define limits directly for this account without creating a package.
-
-If you select a package, the account inherits all limits from that package. To edit packages, see [Add/Modify Packages](Add-Modify-Packages).
-
----
-
-### Step 4 — Settings
-
-Configure account-level options:
-
-| Setting | Description |
+| Field | Description |
 |---|---|
-| **Dedicated IP** | Assign a static IP address. Recommended for reseller accounts. Leave as *Auto Assign* unless you need a specific IP. |
-| **Shell Access** | Allow the user to access the server via command line. Disable for standard hosting accounts. |
-| **CGI Access** | Allow execution of CGI scripts. |
-| **Locale** | Set the account language. |
-| **Theme** | Assign the user panel theme. |
+| **Domain** | The primary domain for the account (e.g., `example.com`). Required. |
+| **Username** | The system username for the account. Must be unique on the server. |
+| **Password** | The account's password. Use **Generate Password** to create a strong one. |
+| **Email** | Contact email for the account owner. Used for notifications and password recovery. |
+| **Expires On** | The date the account expires. Example: `09/11/2027`. |
+| **PHP Version** | The PHP version assigned to the account. Options shown: **PHP 7.4**, **PHP 8.5**, or **Install Another Version**. |
+
+### PHP Version
+
+- **PHP 7.4** — legacy version; use only if the site requires it.
+- **PHP 8.5** — current version; recommended for new accounts.
+- **Install Another Version** — install an additional PHP version if the required one is not yet available. See [PHP Manager](PHP-Manager) and [MultiPHP Manager](MultiPHP-Manager).
+
+> **Tip:** You can change the PHP version later per account or per domain. See [MultiPHP Manager](MultiPHP-Manager).
 
 ---
 
-### Step 5 — Mail Routing Settings
+## Package Information
 
-Choose how email for the domain is handled:
+The **Package Name** dropdown selects the package that defines the account's limits.
 
-| Option | When to use |
+- Choosing a package (e.g., **Default Package**) applies that package's limits.
+- Choosing **Custom** lets you set the limits manually in the fields below.
+
+| Field | Description |
 |---|---|
-| **Automatically Detect Configuration** *(recommended)* | Let GoAdmio choose the correct routing based on DNS. |
-| **Local Mail Exchanger** | Accept mail locally on this server. Use when GoAdmio manages the domain's email. |
-| **Backup Mail Exchanger** | This server acts as a backup MX only. |
-| **Remote Mail Exchanger** | Do not accept mail locally. Use when email is handled elsewhere (e.g., Google Workspace, Microsoft 365). |
+| **Package Name** | The package to apply (e.g., `Default Package`, or `Custom`). |
+| **Disk Space** | Disk space limit in **MB**. |
+| **Bandwidth Limit** | Monthly bandwidth limit in **MB**. |
+| **Inode Limit** | Maximum number of files (**inodes**). |
+| **Max FTP Accounts** | Maximum FTP accounts. |
+| **Max Email Accounts** | Maximum email accounts. |
+| **Max SQL Databases** | Maximum MySQL databases. |
+| **Max Sub Domains** | Maximum subdomains. |
+| **Max Alias Domains** | Maximum alias (parked) domains. |
+| **Max Addon Domains** | Maximum addon domains. |
 
-> **Note:** If the domain uses external email (e.g., Google Workspace), select **Remote Mail Exchanger** so GoAdmio does not attempt to deliver mail locally.
+> **Note:** When a package is selected, these fields reflect the package's limits. To override them for this account only, choose **Custom** or edit the fields directly (depending on your version). A value of `0` **disables** the resource — it is not the same as **Unlimited**. Some fields may have an **Unlimited** checkbox.
 
----
+**Example default values:**
 
-### Step 6 — DNS Settings
-
-Configure DNS for the domain:
-
-| Option | Description |
+| Field | Example Value |
 |---|---|
-| **Enable DKIM on this account** | Adds a DKIM signing key to the domain's DNS. Recommended for deliverability. |
-| **Enable SPF on this account** | Adds an SPF record authorizing the server to send mail for the domain. Recommended. |
-| **Enable DMARC on this account** | Adds a DMARC policy record. Recommended. |
-| **Use the nameservers specified at the Domain's Registrar** | Select if the domain's nameservers point elsewhere and you do not want GoAdmio to manage DNS. |
+| Package Name | `Default Package` |
+| Disk Space | `0` MB |
+| Bandwidth Limit | `0` MB |
+| Inode Limit | `0` Files |
+| Max FTP Accounts | `100` |
+| Max Email Accounts | `100` |
+| Max SQL Databases | `100` |
+| Max Sub Domains | `100` |
+| Max Alias Domains | `1` |
+| Max Addon Domains | `0` |
 
-> **Tip:** GoAdmio can automatically create the full DNS record set (A, MX, SPF, DKIM, DMARC, autodiscover) via `/go/dns domain.com`. See [Cloudflare API](Cloudflare-API) or [DNS Manager](DNS-Manager).
-
----
-
-### Step 7 — Create the Account
-
-1. Review all settings.
-2. Click **Create**.
-3. A success message confirms the account was created.
-
-The new account now appears under **List Accounts** and is ready for the user to log in to the **User Panel**.
+> **Important:** In the example above, **Disk Space**, **Bandwidth**, and **Inode Limit** are `0`. Depending on your GoAdmio version, `0` may mean *unlimited* or *no allowance*. Verify against your package settings before creating the account — see [Add/Modify Packages](Add-Modify-Packages).
 
 ---
 
-## Create an Account via CLI
+## Create the Account
 
-GoAdmio provides a command-line equivalent for scripting and automation:
+1. Log in to the **GoAdmio Admin Panel**.
+2. Navigate to **Accounts & Plans → Create New Account**.
+3. Fill in the **Domain Information**:
+   - Enter the **Domain**.
+   - Enter or accept the **Username**.
+   - Enter a **Password** or click **Generate Password**.
+   - Enter the **Email** address.
+   - Set **Expires On** (e.g., `09/11/2027`).
+   - Select a **PHP Version** (`PHP 7.4`, `PHP 8.5`, or **Install Another Version**).
+4. Fill in the **Package Information**:
+   - Select a **Package Name**, or choose **Custom** and enter limits.
+   - Adjust individual limits if needed.
+5. Review all values.
+6. Click **Create**.
 
-```bash
-# General form (refer to Command Reference for exact flags)
-/go/create --domain example.com --password
+The account is provisioned and appears in [List Accounts](List-Accounts). You can then modify it via [Modify Account](Modify-Account) or hand credentials to the account owner for the **User Panel**.
+
+---
+
+## After Creation
+
+- **DNS:** Point the domain to the server. See [DNS Manager](DNS-Manager) and [Nameservers](Nameservers).
+- **SSL:** Install a certificate for the domain. See [Install Free SSL Certificate](Install-Free-SSL).
+- **Email:** Set up email accounts. See [Email Accounts](Email-Accounts).
+- **PHP:** Adjust the PHP version if needed. See [MultiPHP Manager](MultiPHP-Manager).
+
+---
+
+## Field Notes
+
+### Expires On
+The account expiry date. The format shown is `MM/DD/YYYY` (e.g., `09/11/2027`). Ensure your server's date/locale settings match your intended format — see [Server Time](Server-Time).
+
+### Username
+Usually derived from the domain but must be a valid system username (lowercase, no spaces). If the domain contains hyphens or dots, GoAdmio may sanitize the suggested username.
+
+### Password
+Use **Generate Password** for a strong random password. Store it securely — the account owner will need it for the User Panel, FTP, and email.
+
+### PHP Version
+Available versions depend on what is installed on the server. Use **Install Another Version** if the required version is missing, then select it. See [PHP Manager](PHP-Manager).
+
+---
+
+## Related
+
+- [Add/Modify Packages](Add-Modify-Packages)
+- [Modify Account](Modify-Account)
+- [List Accounts](List-Accounts)
+- [Suspend Account](Suspend-Account)
+- [Terminate Accounts](Terminate-Accounts)
+- [Change Primary Domain](Change-Primary-Domain)
+- [MultiPHP Manager](MultiPHP-Manager)
+- [DNS Manager](DNS-Manager)
+- [Install Free SSL Certificate](Install-Free-SSL)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script account creation? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
