@@ -1,6 +1,6 @@
 # Install Free SSL Certificate
 
-This page explains how to install a free SSL certificate in GoAdmio using Let's Encrypt. GoAdmio has built-in SSL management that handles issuance and renewal automatically for domains hosted on the server.
+This page explains how to install a **free SSL certificate** in GoAdmio using **Let's Encrypt**. You can issue a certificate for a **single domain** or for **all domains** on the server in one operation.
 
 Location: **Admin Panel → Security → Install Free SSL Certificate**  
 Location (User Panel): **Security → Install Free SSL Certificate**
@@ -9,57 +9,111 @@ Location (User Panel): **Security → Install Free SSL Certificate**
 
 ## Overview
 
-GoAdmio uses Let's Encrypt as its default free SSL provider. Certificates issued by Let's Encrypt are valid for **3 months** and are trusted by all major browsers and devices [citation:1][citation:3].
+GoAdmio uses **Let's Encrypt** to issue free, trusted SSL/TLS certificates. Once installed, a certificate enables **HTTPS** for the domain and is trusted by all modern browsers — no paid certificate required.
 
-In modern GoAdmio installations (version 2 and above), Let's Encrypt is the default SSL provider. GoAdmio automatically handles SSL issuance and renewal for domains on the server [citation:3].
+You can install a certificate:
+
+- **Per domain** — issue and install for one domain at a time
+- **For all domains** — issue and install for every domain on the server in one run
+
+> **Note:** Let's Encrypt certificates are valid for **90 days** and renew automatically where auto-renewal is enabled. See [Check SSL Certificate](Check-SSL-Certificate) to verify status.
 
 ---
 
 ## Prerequisites
 
-Before installing a free SSL certificate, ensure:
+Before installing a certificate:
 
-- The domain's DNS records point to the GoAdmio server (A record for the domain and `www`)
-- **Port 80 is open** in the firewall — Let's Encrypt uses HTTP-01 validation, which requires the server to be reachable on port 80 during issuance and renewal [citation:4]
-- The website is accessible via HTTP (not yet HTTPS) before running the SSL installation
-- The domain is added to an account on the server
+1. The **domain resolves to the server** — an `A`/`AAAA` record must point at this server. See [DNS Manager](DNS-Manager).
+2. **Port 80 (HTTP) is reachable** — Let's Encrypt validates domain ownership over HTTP by default.
+3. The **web server is running** — see [Service Status](Service-Status).
+4. No **conflicting redirect** blocks the validation path (e.g., a forced HTTPS redirect before a cert exists).
 
-> **Note:** If DNS has not propagated yet, SSL issuance will fail. Verify DNS resolution with [Track DNS](Track-DNS) or the `dig` command before proceeding.
+> **Tip:** If validation fails, check DNS first (`/go/checkssl`, [Track DNS](Track-DNS)) before retrying. A domain that doesn't resolve to this server cannot be validated.
 
 ---
 
-## Install via Admin Panel
+## Install for a Single Domain
 
-### Step 1 — Open Install Free SSL Certificate
+### Via the Admin Panel
 
 1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Security** in the sidebar.
-3. Click **Install Free SSL Certificate**.
+2. Navigate to **Security → Install Free SSL Certificate**.
+3. In **Domain**, enter or select the domain — e.g., `bedorandsheroq.net`.
+4. In **Type**, select **Let's Encrypt**.
+5. Click **Install** / **Issue**.
 
-### Step 2 — Select the Domain
+GoAdmio requests the certificate, validates the domain, and installs it. On success, the site is served over HTTPS.
 
-Choose one of the following options:
+### Via the User Panel
 
-| Option | Description |
-|---|---|
-| **Single Domain** | Enter the domain name (e.g., `example.com`). The certificate covers the domain and its `www` subdomain. |
-| **All Domains** | Issue certificates for every domain on the server in one operation. |
+If enabled for the account:
 
-### Step 3 — Install
+1. Log in to the **User Panel**.
+2. Navigate to **Security → Install Free SSL Certificate**.
+3. Follow the same steps as above.
 
-1. Click **Install**.
-2. GoAdmio contacts Let's Encrypt and performs domain validation.
-3. On success, the certificate is installed and HTTPS is enabled for the domain.
-
-The certificate is valid for **3 months** and will be renewed automatically before expiry.
+> **Note:** Feature availability in the User Panel depends on the account's package and the admin's permission settings.
 
 ---
 
-## Install via CLI
+## Install for All Domains
 
-GoAdmio provides command-line equivalents for SSL management.
+To issue and install certificates for **every domain** on the server:
 
-### Install for a Single Domain
+1. Log in to the **GoAdmio Admin Panel**.
+2. Navigate to **Security → Install Free SSL Certificate**.
+3. Choose the **All Domains** option (or run the bulk install action).
+4. In **Type**, select **Let's Encrypt**.
+5. Confirm and start the installation.
 
-```bash
-/go/ssl example.com
+> **Warning:** Bulk issuance sends many validation requests at once. If DNS or the resolver is slow, some domains may fail validation — re-run for the failed ones, or reset the resolver first (see [Resolver Configuration](Resolver-Configuration)).
+
+---
+
+## Form Fields
+
+| Field | Description |
+|---|---|
+| **Domain** | The domain to issue the certificate for (e.g., `bedorandsheroq.net`). |
+| **Type** | The certificate authority / type. Select **Let's Encrypt** for a free certificate. |
+
+> **Tip:** If your GoAdmio version offers additional types (e.g., a paid/imported certificate), those are handled on the [Install Paid SSL Certificate](Install-Paid-SSL) page. This page covers **Let's Encrypt** only.
+
+---
+
+## After Installation
+
+- **Verify the certificate** — see [Check SSL Certificate](Check-SSL-Certificate) (`/go/checkssl`).
+- **Force HTTPS** — redirect all HTTP traffic to HTTPS. See [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS).
+- **Check the site** — open `https://yourdomain.com` and confirm the padlock and a valid certificate.
+- **Wildcard / subdomains** — issue separately for subdomains or addon domains as needed. See [Create Subdomain](Create-Subdomain) and [Addon Domains](Addon-Domains).
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Validation fails | DNS not pointing to this server | Check [DNS Manager](DNS-Manager) / [Track DNS](Track-DNS) |
+| Validation fails | Port 80 blocked or redirecting | Allow HTTP validation; temporarily disable forced HTTPS |
+| Slow / intermittent failures | DNS resolver slow or rate-limited | Reset resolver — see [Resolver Configuration](Resolver-Configuration) |
+| Certificate not active after install | Web server not reloaded | Rebuild config — see [Rebuild Web Config](Rebuild-Config) |
+
+> **Tip:** Let's Encrypt rate-limits repeated failed requests. Fix the underlying DNS/HTTP issue before retrying, rather than re-running repeatedly.
+
+---
+
+## Related
+
+- [Check SSL Certificate](Check-SSL-Certificate)
+- [Install Paid SSL Certificate](Install-Paid-SSL)
+- [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS)
+- [DNS Manager](DNS-Manager)
+- [Resolver Configuration](Resolver-Configuration)
+- [Rebuild Web Config](Rebuild-Config)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script SSL installation? See the [Command Reference](Command-Reference) — `/go/ssl` for install and `/go/checkssl` for status.*
