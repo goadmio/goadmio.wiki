@@ -1,6 +1,6 @@
 # Modify Account
 
-This page explains the **Modify Account** screen in the GoAdmio Admin Panel. It lets you change the settings, resource limits, and contact details of an existing hosting account without deleting or recreating it.
+This page explains how to modify an existing hosting account in GoAdmio. From the account list you can open any account and adjust its **package**, **primary domain**, **username**, and **per-account resource limits**.
 
 Location: **Admin Panel → Accounts & Plans → Modify Account**
 
@@ -8,55 +8,136 @@ Location: **Admin Panel → Accounts & Plans → Modify Account**
 
 ## Overview
 
-The **Modify Account** page is the central place to update an existing account after it has been created. Use it to adjust package assignment, resource limits, contact email, PHP version, and other account-level settings.
+**Modify Account** lets an administrator change the settings of an existing hosting account without terminating or recreating it. You can:
 
-For related actions, see:
+- Change the **package** assigned to the account (or use a **Custom** package)
+- Change the **primary domain**
+- Change the **username**
+- Override individual **resource limits** (disk space, bandwidth, inodes, and feature caps)
 
-- [Create New Account](Create-New-Account) — create a new account
-- [Change Primary Domain](Change-Primary-Domain) — change the account's main domain
-- [Password Modification](Password-Modification) — change the account password
-- [Username Modification](Username-Modification) — change the account username
-- [Add/Modify Packages](Add-Modify-Packages) — define the packages available for assignment
-- [MultiPHP Manager](MultiPHP-Manager) — assign a PHP version per account
-
-> **Note:** Some settings cannot be changed after creation (for example, the account's original creation date or its internal system user ID). For those, you may need to terminate and recreate the account, or use a dedicated tool such as [Username Modification](Username-Modification).
+> **Note:** Changes take effect immediately. Lowering a limit below current usage can push the account over quota — see [Show Accounts Over Quota](Accounts-Over-Quota).
 
 ---
 
-## What You Can Modify
+## Account List
 
-The exact fields depend on your GoAdmio version, but typically include:
+The Modify Account screen opens with a searchable list of all accounts on the server.
 
-| Category | Fields |
+| Column | Description |
 |---|---|
-| **Package** | Change the assigned package, or switch between package and manual limits |
-| **Resource Limits** | Disk quota, bandwidth, number of domains, email accounts, databases, FTP accounts, cron jobs |
-| **Contact** | Contact email, contact name, notification preferences |
-| **PHP** | PHP version for the account (see [MultiPHP Manager](MultiPHP-Manager)) |
-| **Shell Access** | Enable or disable SSH access (see [Manage Shell Access](Manage-Shell-Access)) |
-| **Status** | Suspend or unsuspend the account (see [Suspend Account](Suspend-Account)) |
-| **DNS / Mail Routing** | Mail exchanger mode, DKIM/SPF/DMARC toggles |
-| **Theme / Locale** | User panel theme and language |
+| **Domain** | The account's primary domain. |
+| **Username** | The account's system username. |
+| **Disk Usage** | Current disk usage / limit (e.g., `31.07 MB / Unlimited`). |
+| **Bandwidth Usage** | Current bandwidth usage / limit (e.g., `12.55 MB / Unlimited`). |
+| **Created Date** | When the account was created. |
+| **Modify** | Opens the account's settings for editing. |
 
-> **Tip:** Changing a package replaces the account's limits with the package's limits. If you need to adjust just one limit, use the manual limits section instead of switching packages.
+Use the **Search** box to filter the list by domain or username.
+
+**Example rows:**
+
+| Domain | Username | Disk Usage | Bandwidth Usage | Created Date |
+|---|---|---|---|---|
+| `bedorandsheroq.net` | `bedorandsheroq.net` | 31.07 MB / Unlimited | 12.55 MB / Unlimited | Mon 29 May 2023 6:37 am |
+| `download.goadmio.com` | `download.goadmio.com` | 585.94 MB / Unlimited | 5 MB / Unlimited | Thu 22 Oct 2026 2:10 am |
+| `download.gopanel.org` | `download.gopanel.org` | 570.36 MB / Unlimited | 1.25 MB / Unlimited | Fri 31 Jul 2026 5:50 pm |
+
+Click **Modify** next to a domain to open its settings.
 
 ---
 
-## How to Modify an Account
+## Modify Account Form
 
-1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Accounts & Plans → Modify Account**.
-3. Select the account you want to modify (search by domain or username).
-4. Adjust the fields you want to change.
+After clicking **Modify**, the account's settings are shown. The fields are:
+
+| Field | Description |
+|---|---|
+| **Package** | The package assigned to the account. Select **Custom** to set individual limits. |
+| **Primary Domain** | The account's main domain. Click **Change Primary Domain** to edit. |
+| **Username** | The account's system username. Click **Change Username** to edit. |
+| **Disk Space** | Disk space limit in MB, or **Unlimited**. |
+| **Bandwidth Limit** | Monthly bandwidth limit in MB, or **Unlimited**. |
+| **Inode Limit** | Maximum number of files (inodes), or **Unlimited**. |
+| **Max FTP Accounts** | Maximum FTP accounts, or **Unlimited**. |
+| **Max Email Accounts** | Maximum email accounts, or **Unlimited**. |
+| **Max SQL Databases** | Maximum MySQL databases, or **Unlimited**. |
+| **Max Sub Domains** | Maximum subdomains, or **Unlimited**. |
+| **Max Alias Domains** | Maximum alias (parked) domains. Default `0`. |
+| **Max Addon Domains** | Maximum addon domains. Default `0`. |
+
+Each numeric field has an **Unlimited** checkbox — tick it to remove the cap for that resource.
+
+---
+
+## Change the Package
+
+1. Open the account via **Modify Account**.
+2. Select a different **Package** from the dropdown.
+3. Click **Save**.
+
+Selecting a package applies that package's limits to the account. To set limits individually, choose **Custom** and edit the fields directly.
+
+> **Tip:** Use **Custom** only when an account genuinely needs different limits from every standard package. Otherwise, edit the package so the change applies consistently — see [Add/Modify Packages](Add-Modify-Packages).
+
+---
+
+## Change Primary Domain
+
+1. In the account settings, click **Change Primary Domain**.
+2. Enter the new primary domain.
+3. Confirm the change.
+
+> **Warning:** Changing the primary domain affects DNS, email, and the document root mapping. Review [Change Primary Domain](Change-Primary-Domain) before proceeding.
+
+---
+
+## Change Username
+
+1. In the account settings, click **Change Username**.
+2. Enter the new username.
+3. Confirm the change.
+
+> **Warning:** The username is used for the system account, home directory, and many file paths. Review [Username Modification](Username-Modification) before proceeding.
+
+---
+
+## Adjust Resource Limits
+
+To change limits for a single account:
+
+1. Open the account via **Modify Account**.
+2. Set **Package** to **Custom** (or keep the assigned package and override individual fields, if your version allows it).
+3. Edit any of the limit fields — **Disk Space**, **Bandwidth Limit**, **Inode Limit**, **Max FTP Accounts**, **Max Email Accounts**, **Max SQL Databases**, **Max Sub Domains**, **Max Alias Domains**, **Max Addon Domains**.
+4. Tick **Unlimited** where a resource should have no cap.
 5. Click **Save**.
 
-Changes take effect immediately. Some limits (such as disk quota) may be enforced on the next filesystem check or within a few minutes.
+> **Note:** A value of `0` disables the feature entirely (e.g., `Max Addon Domains = 0` means no addon domains). `0` is **not** the same as **Unlimited**.
 
 ---
 
-## Via CLI
+## Field Notes
 
-GoAdmio provides command-line tools for specific account changes. For example, to change an account password:
+### Disk Space & Bandwidth
+Measured in **MB**. Enter `1024` for 1 GB, `5120` for 5 GB, etc. Tick **Unlimited** to remove the cap.
 
-```bash
-/go/password example.com newpassword
+### Inode Limit
+Caps the **number of files** (not their size). Useful for preventing a single account from exhausting the server's inode table. Tick **Unlimited** to remove the cap.
+
+### Alias vs. Addon Domains
+- **Alias (parked) domains** point to the primary site and don't get their own document root.
+- **Addon domains** are separate domains with their own document root.
+
+Both default to `0` (disabled) until you raise the limit or tick **Unlimited**. See [Domain Aliases](Domain-Aliases) and [Addon Domains](Addon-Domains).
+
+---
+
+## Related
+
+- [Add/Modify Packages](Add-Modify-Packages)
+- [Create New Account](Create-New-Account)
+- [List Accounts](List-Accounts)
+- [Change Primary Domain](Change-Primary-Domain)
+- [Username Modification](Username-Modification)
+- [Suspend Account](Suspend-Account)
+- [Show Accounts Over Quota](Accounts-Over-Quota)
+- [Command Reference](Command-Reference)
