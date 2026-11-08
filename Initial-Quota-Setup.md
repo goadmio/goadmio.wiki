@@ -117,17 +117,6 @@ New accounts created after saving inherit these limits. Existing accounts are no
 
 ---
 
-## How Limits Are Applied
-
-| Scenario | Which limits apply |
-|---|---|
-| Account created with a **package** | Package limits override Initial Quota Setup |
-| Account created **without a package** | Initial Quota Setup limits apply |
-| Account created with a package that leaves a limit unset | Initial Quota Setup value applies for that field |
-| Existing account | Not affected by changes here — use [Modify Account](Modify-Account) |
-
----
-
 ## Recommended Values
 
 | Server type | Memory | CPU | MAX_USER_CONNECTIONS | MAX_QUERIES/HOUR | MAX_UPDATES/HOUR |
