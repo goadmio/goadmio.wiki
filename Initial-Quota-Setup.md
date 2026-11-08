@@ -36,12 +36,14 @@ Selecting a preset fills the fields below with the corresponding values. You can
 
 ### Quota Status
 
-Enables or disables quota enforcement for new accounts. When disabled, the limits below are not applied.
+Enables or disables **disk quota enforcement** for new accounts. When enabled, each account is limited to the disk space assigned to it — once the account reaches its quota, it **cannot upload or write more files** until space is freed or the quota is raised.
 
 | Value | Meaning |
 |---|---|
-| **Enabled** | Resource limits are enforced for new accounts. |
-| **Disabled** | New accounts are created without resource caps. |
+| **Enabled** | Disk quota is enforced. The account cannot upload files beyond its assigned disk space. |
+| **Disabled** | No disk quota enforcement. New accounts are created without a disk space cap. |
+
+> **Tip:** With quota enabled, an account that fills its disk space will see uploads and file writes fail (e.g., in File Manager, FTP, or an application). Raise the account's disk limit via [Modify Account](Modify-Account) or [Add/Modify Packages](Add-Modify-Packages) if it needs more room.
 
 ---
 
@@ -110,7 +112,7 @@ The maximum number of SQL `UPDATE` statements a user may execute per hour.
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Server Management → Initial Quota Setup**.
 3. Choose a preset (**Unlimited**, **Standard**, or **Starter**) or configure each field manually.
-4. Set **Quota Status** to *Enabled* to apply the limits.
+4. Set **Quota Status** to *Enabled* to enforce disk quotas.
 5. Click **Save**.
 
 New accounts created after saving inherit these limits. Existing accounts are not affected unless you modify them individually.
@@ -144,6 +146,7 @@ New accounts created after saving inherit these limits. Existing accounts are no
 
 | Problem | Likely cause | Solution |
 |---|---|---|
+| Account cannot upload files | Disk quota reached (Quota Status enabled) | Free space or raise the account's disk limit via [Modify Account](Modify-Account) |
 | New accounts hit limits immediately | Limits set too low | Raise Memory/CPU values or assign a higher-limit package |
 | Database queries failing | MAX_QUERIES/HOUR or MAX_USER_CONNECTIONS too low | Increase limits or set to `0` for unlimited |
 | One account slows the whole server | Quota Status disabled or limits set to Unlimited | Enable Quota Status and apply Standard preset |
