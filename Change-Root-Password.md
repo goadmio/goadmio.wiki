@@ -1,3 +1,5 @@
+
+
 # Change Root Password
 
 This page explains how to change the **root password** for the server in GoAdmio. The root password is the password for the Linux `root` user — the highest-privilege account on the server.
@@ -30,7 +32,25 @@ The password is changed immediately. No service restart is required.
 
 ## Change the Root Password via CLI
 
-You can also change the root password directly from a root shell:
+You can also change the root password from the command line. There are three ways:
+
+### 1. Admin Panel (recommended)
+
+Use **Server Management → Change Root Password** as described above. This is the safest option: GoAdmio changes the password and updates its stored copy automatically.
+
+### 2. Using `passwd`
+
+The standard Linux way — changes the `root` password directly:
 
 ```bash
 passwd root
+
+### 3. Using /go/root
+The GoAdmio way — changes the root password and updates GoAdmio's stored copy in one step:
+
+```bash
+/go/root <New Root Password>
+Example:
+
+```bash
+/go/root MyNewStrongPassword
