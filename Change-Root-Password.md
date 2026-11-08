@@ -46,7 +46,7 @@ passwd root
 
 ### 3. Using /go/root
 The GoAdmio way — changes the root password and updates GoAdmio's stored copy in one step:
-/go/root &ltNew Root Password&gt
+/go/root &lt;New Root Password&gt;
 
 Example:
 
