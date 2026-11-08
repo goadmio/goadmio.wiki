@@ -1,6 +1,6 @@
 # Initial Quota Setup
 
-This page explains the **Initial Quota Setup** in the GoAdmio Admin Panel. It defines the default resource limits applied to newly created hosting accounts when a package does not override them.
+This page explains the **Initial Quota Setup** in the GoAdmio Admin Panel. It defines the default resource limits applied to hosting accounts on the server.
 
 Location: **Admin Panel → Server Management → Initial Quota Setup**
 
@@ -8,11 +8,11 @@ Location: **Admin Panel → Server Management → Initial Quota Setup**
 
 ## Overview
 
-The **Initial Quota Setup** page sets the baseline resource limits for new accounts. Think of it as the "default package" that applies when an account is created without a specific package, or when a package leaves a limit unset.
+The **Initial Quota Setup** page sets the baseline resource limits for accounts on the server. Think of it as the "default package" that applies when a package leaves a limit unset.
 
 These limits protect the server from a single account consuming all available resources. They are enforced at the account level and apply to CPU, memory, concurrent connections, and MySQL query throughput.
 
-> **Note:** Limits set here can be overridden per account via [Add/Modify Packages](Add-Modify-Packages) or [Modify Account](Modify-Account). If you assign a package at account creation, the package limits take precedence.
+> **Note:** Limits set here apply to **all accounts on the server**, not only newly created ones. To adjust limits for a specific account, use [Modify Account](Modify-Account); to define per-package limits, use [Add/Modify Packages](Add-Modify-Packages).
 
 ---
 
@@ -28,7 +28,7 @@ The page offers three preset profiles to start from:
 
 Selecting a preset fills the fields below with the corresponding values. You can then fine-tune individual limits.
 
-> **Warning:** Choosing **Unlimited** removes all resource caps for new accounts. On a shared server this can allow one account to degrade performance for all others. Use only when you fully trust the account owner.
+> **Warning:** Choosing **Unlimited** removes all resource caps for accounts on the server. On a shared server this can allow one account to degrade performance for all others. Use only when you fully trust the account owners.
 
 ---
 
@@ -36,12 +36,12 @@ Selecting a preset fills the fields below with the corresponding values. You can
 
 ### Quota Status
 
-Enables or disables **disk quota enforcement** for new accounts. When enabled, each account is limited to the disk space assigned to it — once the account reaches its quota, it **cannot upload or write more files** until space is freed or the quota is raised.
+Enables or disables **disk quota enforcement**. When enabled, each account is limited to the disk space assigned to it — once an account reaches its quota, it **cannot upload or write more files** until space is freed or the quota is raised.
 
 | Value | Meaning |
 |---|---|
-| **Enabled** | Disk quota is enforced. The account cannot upload files beyond its assigned disk space. |
-| **Disabled** | No disk quota enforcement. New accounts are created without a disk space cap. |
+| **Enabled** | Disk quota is enforced. Accounts cannot upload files beyond their assigned disk space. |
+| **Disabled** | No disk quota enforcement. Accounts are created without a disk space cap. |
 
 > **Tip:** With quota enabled, an account that fills its disk space will see uploads and file writes fail (e.g., in File Manager, FTP, or an application). Raise the account's disk limit via [Modify Account](Modify-Account) or [Add/Modify Packages](Add-Modify-Packages) if it needs more room.
 
@@ -115,7 +115,7 @@ The maximum number of SQL `UPDATE` statements a user may execute per hour.
 4. Set **Quota Status** to *Enabled* to enforce disk quotas.
 5. Click **Save**.
 
-New accounts created after saving inherit these limits. Existing accounts are not affected unless you modify them individually.
+Changes apply to **all accounts on the server**.
 
 ---
 
