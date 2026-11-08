@@ -1,6 +1,6 @@
 # Addon Domains
 
-This page explains **Addon Domains** in GoAdmio. An addon domain lets a hosting account host a **completely separate domain** — with its own document root, email, and (optionally) databases — without creating a new hosting account.
+This page explains how to add an **addon domain** to a hosting account in GoAdmio. An addon domain is a separate, fully functional domain hosted under the same account — with its own document root, files, email, and (optionally) SSL — without creating a new hosting account.
 
 Location: **Admin Panel → Domains → Addon Domains**  
 Location (User Panel): **Domains → Addon Domains**
@@ -9,25 +9,30 @@ Location (User Panel): **Domains → Addon Domains**
 
 ## Overview
 
-An **addon domain** is an additional domain that is hosted under the same hosting account as the primary domain. It is completely independent from the primary domain: it has its own website files, its own document root, and can have its own email accounts, databases, and SSL certificate.
+An **addon domain** lets one hosting account serve multiple distinct domains. For example, an account whose primary domain is `example.com` could also host `myothersite.com` as an addon domain.
 
-This is the standard way to host multiple domains under a single hosting account — useful for agencies, resellers, and customers who own several domains but want one account to manage them.
+Each addon domain typically gets:
 
-> **Note:** An addon domain is not the same as a **subdomain** (which lives under the primary domain) or a **domain alias** (which serves the same content as the primary domain). See the comparison below.
+- Its **own document root** (separate directory)
+- Its **own files** and applications
+- Its **own email** (where enabled)
+- Its **own SSL certificate** (where enabled)
+
+This makes addon domains a convenient way to host several unrelated sites under one account.
+
+> **Note:** An addon domain is **not** the same as a **subdomain** or a **domain alias**. See the comparison below.
 
 ---
 
 ## Addon Domain vs. Subdomain vs. Alias
 
-| Feature | Addon Domain | Subdomain | Domain Alias |
+| Feature | Subdomain | Addon Domain | Domain Alias |
 |---|---|---|---|
-| **Example** | `otherdomain.com` | `blog.example.com` | `alias.com` → `example.com` |
-| **Separate domain** | ✅ Yes | ❌ No (under primary domain) | ✅ Yes |
+| **Example** | `blog.example.com` | `otherdomain.com` | `alias.com` → `example.com` |
 | **Own document root** | ✅ Yes | ✅ Yes | ❌ No (serves the primary site) |
-| **Own email accounts** | ✅ Yes | ⚠️ Sometimes | ❌ No |
-| **Own databases** | ✅ Yes | ✅ Yes | ❌ No |
-| **Own DNS zone** | ✅ Yes | ❌ Part of the primary zone | ❌ Points to primary |
-| **Typical use** | Hosting a second domain | Sections of a site, staging | Branding, alternate names |
+| **Own email** | ⚠️ Sometimes | ✅ Yes | ❌ No |
+| **Own DNS zone** | ❌ Part of the primary zone | ✅ Yes | ❌ Points to primary |
+| **Typical use** | Sections of a site, staging, sub-apps | Hosting a second domain | Branding, alternate domains |
 
 ---
 
@@ -35,32 +40,28 @@ This is the standard way to host multiple domains under a single hosting account
 
 Before adding an addon domain:
 
-1. The domain is **registered** and you control its registrar settings.
-2. The domain's **DNS points to the server** (or you will point it after creation) — typically an `A` record for the domain and `www`. See [DNS Manager](DNS-Manager).
-3. The account is **not suspended** (see [Suspend Account](Suspend-Account)).
-4. The account's **package allows addon domains**. Check [Add/Modify Packages](Add-Modify-Packages) for the limit.
-5. You have **disk space** and **email/database limits** available for the addon domain.
+1. The **primary account** exists and is active.
+2. The **addon domain's DNS** points to the server — either via the account's nameservers or an `A` record. See [DNS Manager](DNS-Manager) and [Nameservers](Nameservers).
+3. The **account is not suspended** — see [Suspend Account](Suspend-Account).
+4. The account's package allows addon domains (**Max Addon Domains** > `0`). See [Add/Modify Packages](Add-Modify-Packages).
+5. You have **disk space** available for the addon domain's content.
 
-> **Tip:** If the domain's nameservers are already pointed at GoAdmio's nameservers, GoAdmio can create the DNS zone automatically. If not, create the zone manually or point the domain's DNS at the server first.
+> **Tip:** If **Max Addon Domains** is `0` on the account's package, the Addon Domains form will reject the request. Raise the limit first.
 
 ---
 
-## How to Add an Addon Domain
+## Add an Addon Domain
 
 ### Via the Admin Panel
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Domains → Addon Domains**.
-3. Select the **account** to which the addon domain will be attached.
-4. Enter the **new domain name** (e.g., `otherdomain.com`).
-5. Choose a **document root**:
-   - **Default** — GoAdmio creates a directory (e.g., `~/otherdomain.com` or `~/public_html/otherdomain.com`).
-   - **Custom** — specify an existing directory.
-6. Optionally configure:
-   - **Subdomain** — the subdomain under which the addon domain is accessible (some panels create `otherdomain.example.com` as an alias).
-   - **SSL** — install a certificate immediately.
-   - **Email** — create email accounts for the addon domain.
-7. Click **Add**.
+3. Select the **account** (primary domain) under which the addon domain will be created — for example, `bedorandsheroq.net`.
+4. Enter the **addon domain** you want to host (e.g., `myothersite.com`).
+5. Optionally enter a **Password** for the addon domain's associated system user or email (see *Password field* below).
+6. Choose the **document root** for the addon domain (default or custom).
+7. Optionally configure **SSL**, **PHP version**, and **email**.
+8. Click **Add** / **Create**.
 
 ### Via the User Panel
 
@@ -68,87 +69,63 @@ If enabled for the account:
 
 1. Log in to the **User Panel**.
 2. Navigate to **Domains → Addon Domains**.
-3. Follow the same steps.
+3. Follow the same steps as above.
 
-> **Note:** The number of addon domains allowed depends on the account's package. The limit is shown on the Addon Domains page.
+> **Note:** Feature availability in the User Panel depends on the account's package and the admin's permission settings.
 
 ---
 
-## What Gets Created
+## Form Fields
 
-When you add an addon domain, GoAdmio typically creates:
-
-| Item | Created automatically |
+| Field | Description |
 |---|---|
-| DNS zone for the addon domain | ⚠️ If DNS is managed by GoAdmio |
-| Document root directory | ✅ Yes |
-| Web server virtual host | ✅ Yes |
-| PHP configuration | ✅ Yes (inherits the account's version) |
-| Email capability | ⚠️ If you configured email during creation |
-| SSL certificate | ⚠️ Only if you enable it, or later via [Install Free SSL Certificate](Install-Free-SSL) |
-| FTP access | ⚠️ Shares the account's FTP user by default |
+| **Account / Primary Domain** | The account under which the addon domain is being added (e.g., `bedorandsheroq.net`). |
+| **Addon Domain** | The new domain to host (e.g., `myothersite.com`). |
+| **Password (Optional)** | An optional password associated with the addon domain's system user or email account. Leave blank to auto-generate or skip. |
+
+### Password field
+
+The **Password (Optional)** field lets you set a password for the user or email tied to the addon domain. If left blank, GoAdmio may generate one automatically or leave it unset, depending on your version.
+
+> **Tip:** If you plan to give the addon domain its own FTP or email access, set a password here. Otherwise, you can leave it blank and configure access later — see [FTP Accounts](FTP-Accounts) and [Email Accounts](Email-Accounts).
 
 ---
 
-## After Adding an Addon Domain
+## What Happens on Creation
 
-| Task | Why |
-|---|---|
-| **Upload content** to the document root | There is no site until you add an index file |
-| **Install SSL** for the addon domain | Browsers warn about insecure sites; see [Install Free SSL Certificate](Install-Free-SSL) |
-| **Verify DNS** resolves the addon domain | See [Track DNS](Track-DNS) |
-| **Set the PHP version** if needed | See [MultiPHP Manager](MultiPHP-Manager) |
-| **Create email accounts** for the addon domain | See [Email Accounts](Email-Accounts) |
-| **Create databases** if required | See [MySQL Databases](MySQL-Databases) |
-| **Test the site** in a browser | Confirm HTTP and HTTPS both work |
+When the addon domain is added, GoAdmio typically:
 
-> **Tip:** If the addon domain was previously hosted elsewhere, back up the old site and upload the files to the new document root. Update DNS to point to the GoAdmio server once the files are ready.
+- Creates a **document root** directory for the addon domain
+- Adds a **DNS zone** (where DNS is managed locally)
+- Configures the **web server** vhost for the new domain
+- Optionally provisions **email** and **SSL** (if configured)
+- Increments the account's **addon domain count**
+
+Verify the result by visiting the domain after DNS propagation, or check [DNS Manager](DNS-Manager) and [Apache Configuration](Apache-Configuration).
 
 ---
 
-## Managing Addon Domains
+## After Adding
 
-| Task | Where |
-|---|---|
-| **List addon domains** | **Domains → Addon Domains** (the page lists existing addon domains) |
-| **Change document root** | **Domains → Change Document Root** — see [Change Document Root](Change-Document-Root) |
-| **Delete an addon domain** | Addon domain list → **Delete** |
-| **Promote to primary domain** | **Domains → Make Primary** — see [Make Primary](Make-Primary) |
-| **Change PHP version** | **MultiPHP Manager** |
-| **Install SSL** | **Security → Install Free SSL Certificate** |
-| **Manage DNS** | **Domains → DNS Manager** |
-
-> **Warning:** Deleting an addon domain removes its configuration but may leave the document root directory, email accounts, and databases on disk. Clean up manually if they are no longer needed.
+- **DNS:** Confirm the addon domain resolves to the server. See [DNS Manager](DNS-Manager).
+- **SSL:** Install a certificate for the addon domain. See [Install Free SSL Certificate](Install-Free-SSL).
+- **Email:** Create mailboxes for the addon domain. See [Email Accounts](Email-Accounts).
+- **PHP:** Set the PHP version for the addon domain. See [MultiPHP Manager](MultiPHP-Manager).
+- **Document root:** Adjust if needed. See [Change Document Root](Change-Document-Root).
 
 ---
 
-## Related Pages
+## Related
 
-- [Create Subdomain](Create-Subdomain) — create a subdomain under the primary domain
-- [Domain Aliases](Domain-Aliases) — point an alternate domain to the primary site
-- [Make Primary](Make-Primary) — promote an addon domain to the primary domain
-- [Change Document Root](Change-Document-Root) — change where an addon domain serves from
-- [DNS Manager](DNS-Manager) — manage DNS zones for addon domains
-- [Install Free SSL Certificate](Install-Free-SSL) — secure the addon domain with HTTPS
-- [MultiPHP Manager](MultiPHP-Manager) — assign a PHP version to the addon domain
-- [Email Accounts](Email-Accounts) — create email addresses for the addon domain
-- [Add/Modify Packages](Add-Modify-Packages) — set the addon domain limit per package
-
----
-
-## Troubleshooting
-
-| Problem | Likely cause | Solution |
-|---|---|---|
-| "Addon domain limit reached" | The account's package caps addon domains | Raise the limit in [Add/Modify Packages](Add-Modify-Packages) or [Modify Account](Modify-Account) |
-| "Domain already exists" | The domain is already assigned to another account | Remove it from the other account or choose a different domain |
-| Addon domain does not resolve | DNS not pointing to the server | Add the zone in [DNS Manager](DNS-Manager); verify with [Track DNS](Track-DNS) |
-| Addon domain shows the primary site | Document root conflicts with the primary site's root | Set a unique document root via [Change Document Root](Change-Document-Root) |
-| 404 on the addon domain | No `index` file in the document root | Upload an `index.html` or `index.php` |
-| SSL not working on addon domain | Certificate does not cover the addon domain | Install SSL via [Install Free SSL Certificate](Install-Free-SSL) |
-| Email not working for addon domain | No email accounts created, or mail routing misconfigured | Create email accounts; verify mail exchanger settings |
-| Cannot add the domain in User Panel | Feature disabled for the account | Enable it in the account's package permissions |
+- [Create Subdomain](Create-Subdomain)
+- [Domain Aliases](Domain-Aliases)
+- [DNS Manager](DNS-Manager)
+- [Change Document Root](Change-Document-Root)
+- [Install Free SSL Certificate](Install-Free-SSL)
+- [Email Accounts](Email-Accounts)
+- [Add/Modify Packages](Add-Modify-Packages)
+- [Command Reference](Command-Reference)
 
 ---
 
-*Last updated: 2026-11-08*
+*Need to script addon domain creation? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
