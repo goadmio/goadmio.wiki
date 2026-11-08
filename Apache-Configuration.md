@@ -91,13 +91,22 @@ How often Apache's access and error logs are rotated (archived and a fresh log s
 
 ---
 
-## How to Apply Changes
+## How Changes Are Saved
 
-1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Server Management → Apache Configuration**.
-3. Adjust the settings.
-4. Click **Save**.
-5. Rebuild the Apache configuration if prompted, or run:
+This page **auto-saves** via AJAX — there is **no Save button**. A change is saved automatically **as soon as you leave the input** (on blur), after you finish editing the field.
 
-```bash
-/go/conf
+> **Note:** You don't need to click anything to commit a value — just move away from the field and it is applied. To undo all changes and return to GoAdmio's built-in values, use **Restore Default**.
+
+---
+
+## Related
+
+- [Rebuild Web Config](Rebuild-Config)
+- [Restart Apache](Restart-Apache)
+- [PHP Configuration](PHP-Configuration)
+- [Apache Status](Apache-Status)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script Apache changes? See the [Command Reference](Command-Reference) — `/go/conf` rebuilds the web config.*
