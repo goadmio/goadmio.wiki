@@ -8,7 +8,6 @@ No license fees. No account limits. Full control.
 - [Migrate from cPanel](Migrate-from-cPanel)
 - [Create Hosting Account](Create-Account)
 - [Email Setup](Email-Setup)
-- [FAQ](FAQ)
 
 ### Features
 - Unlimited websites, databases, emails
