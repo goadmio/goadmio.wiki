@@ -1,6 +1,6 @@
 # Basic GoAdmio Setup
 
-This page explains the **Basic GoAdmio Setup** page in the Admin Panel. It is the first configuration screen after installation and controls the core contact details for the server administrator.
+This page explains the **Basic GoAdmio Setup** screen in the GoAdmio Admin Panel. It covers the server's contact details and a set of global toggles that control email behavior, automatic recovery, root SSH access, remote database access, and the default welcome page.
 
 Location: **Admin Panel → Server Management → Basic GoAdmio Setup**
 
@@ -8,65 +8,95 @@ Location: **Admin Panel → Server Management → Basic GoAdmio Setup**
 
 ## Overview
 
-The **Basic GoAdmio Setup** page holds the administrator's contact information. GoAdmio uses these details for:
+**Basic GoAdmio Setup** collects the administrator's contact information and the core on/off switches for the panel. It is one of the first screens to configure after installing GoAdmio.
 
-- System notifications and alerts (disk usage, service failures, security events)
-- Password reset and account recovery for the admin account
-- Cron job output and scheduled task reports
-- Support and diagnostic messages sent from the server
+Settings here fall into two groups:
 
-These values should be set immediately after installation and kept up to date.
+- **Contact Information** — admin email, admin mobile, cron email
+- **Feature toggles** — email notifications, junk filtering, auto-heal, root login, remote MariaDB, welcome page
+
+Changes are applied when you click **Save**.
 
 ---
 
-## Fields
-
-### Contact Information
+## Contact Information
 
 | Field | Description | Example |
 |---|---|---|
-| **Administrator Email** | Primary email address for the server administrator. All critical system notifications are sent here. | `m@cairohost.com` |
-| **Administrator Mobile** | Mobile number for the administrator. Used for SMS alerts if an SMS gateway is configured. | `+20100000000` |
-| **Cron Email** | Email address that receives output from scheduled cron jobs. If left empty, cron output is sent to the Administrator Email. | `cron@cairohost.com` |
+| **Administrator Email** | One or more email addresses that receive admin notifications. Separate multiple addresses with commas. Required. | `m@cairohost.com` |
+| **Administrator Mobile** | One or more phone numbers for admin alerts. Separate with commas. Must start with `+` and digits. Required. | `+20100000000` |
+| **Cron Email** | Email address that receives cron job output and scheduled-task reports. Optional. | *(blank)* |
 
-> **Note:** The **Administrator Email** must be a valid, monitored address. GoAdmio sends security alerts, backup results, and service failure notifications here. Use a mailbox you check regularly — not a no-reply address.
+> **Tip:** Use a **role address** (e.g., `admin@yourdomain.com`) rather than a personal mailbox for **Administrator Email**, so alerts keep reaching the right person if staff changes.
 
-> **Tip:** The **Cron Email** can be set to a separate address to keep cron output out of your main inbox. If you run many scheduled jobs, a dedicated mailbox is recommended.
+> **Note:** **Administrator Mobile** must match the pattern `+<digits>` and may list several numbers separated by commas — e.g., `+201006931666,+201111144055`.
 
 ---
 
-## How to Update
+## Feature Toggles
+
+Each option below is a checkbox. A checked box means the feature is **enabled**.
+
+| Option | Default | What it does |
+|---|---|---|
+| **Send IMAP Configuration to New Email Users** | ✅ On | Emails IMAP/SMTP client settings to each new mailbox owner, so they can configure Outlook, Thunderbird, or a phone without manual setup. |
+| **Enable Junk Mail Filter** | ⬜ Off | Turns on server-side spam/junk filtering for incoming mail. See [Email Content Filtering](Email-Content-Filtering) and [IP Spam Filter](IP-Spam-Filter). |
+| **Enable Auto-Heal** | ✅ On | Automatically recovers services from crashes, reducing downtime. See [Service Status](Service-Status). |
+| **Enable PermitRootLogin** | ✅ On | Allows root SSH login. Turning it off forces admins to log in as a normal user and `su`/`sudo`. See [SSH Port](SSH-Port) and [Manage Shell Access](Manage-Shell-Access). |
+| **Remote MariaDB Database Access** | ⬜ Off | Allows database connections from remote hosts. Enable only if you need external DB clients; leaving it off is safer. See [MySQL Databases](MySQL-Databases). |
+| **Enable Welcome Page** | ✅ On | Serves GoAdmio's default welcome page for new or empty sites. Disable to avoid showing a placeholder page on live domains. |
+
+> **Warning:** **Enable PermitRootLogin** is convenient but increases SSH attack surface. If your server is internet-facing, consider disabling it and using key-based SSH access as a normal user. See [Manage Shell Access](Manage-Shell-Access).
+
+> **Warning:** **Remote MariaDB Database Access** exposes the database port to the network. Enable it only when required, and restrict access with a firewall — see [IP Blocker](IP-Blocker).
+
+---
+
+## How to Configure
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Server Management → Basic GoAdmio Setup**.
-3. Update the fields:
-   - Administrator Email
-   - Administrator Mobile
-   - Cron Email
-4. Click **Save**.
-
-Changes take effect immediately. No service restart is required.
+3. Fill in the **Contact Information** fields.
+4. Tick or untick the feature toggles as needed.
+5. Click **Save** to apply.
 
 ---
 
-## Related Settings
+## Field Notes
 
-- [Notification Settings](Notification-Settings) — control which events trigger alerts and where they are delivered
-- [Change Admin Password](Change-Admin-Password) — update the admin panel password
-- [Change Root Password](Change-Root-Password) — update the server root password
-- [Server Information](Server-Information) — view hostname, OS, and server details
-- [Cron Jobs](Cron-Jobs) — manage scheduled tasks that send output to the Cron Email
+### Administrator Email
+Comma-separated list. Required. Used for admin alerts, expiry warnings, and system notices. Keep it valid — an unreachable address means missed alerts.
+
+### Administrator Mobile
+Comma-separated list of phone numbers in international format (`+<country><number>`). Required. Used for urgent alerts where SMS is configured.
+
+### Cron Email
+Optional. Where cron output is sent. Useful for catching failed scheduled jobs — see [Cron Jobs](Cron-Jobs).
+
+### Junk Mail Filter vs. IP Spam Filter
+**Enable Junk Mail Filter** is the global on/off for message-content spam filtering. For IP- and sender-based blocking, see [IP Spam Filter](IP-Spam-Filter). For message-content rules, see [Email Content Filtering](Email-Content-Filtering).
+
+### Auto-Heal
+When on, GoAdmio monitors services and restarts any that crash. This is the "Stability" behavior advertised on the GoAdmio site. Check current state under [Service Status](Service-Status).
+
+### Welcome Page
+When on, a domain with no content shows a GoAdmio placeholder page. Disable this once you start deploying real sites so visitors don't see the placeholder.
 
 ---
 
-## Troubleshooting
+## Related
 
-| Problem | Likely cause | Solution |
-|---|---|---|
-| Not receiving system alerts | Administrator Email is invalid or filtered | Verify the address and check spam filters |
-| Cron output not arriving | Cron Email empty and Administrator Email unmonitored | Set a valid Cron Email or check the admin inbox |
-| SMS alerts not delivered | No SMS gateway configured | Configure an SMS provider under [Notification Settings](Notification-Settings) |
+- [Server Information](Server-Information)
+- [Notification Settings](Notification-Settings)
+- [Service Status](Service-Status)
+- [SSH Port](SSH-Port)
+- [Manage Shell Access](Manage-Shell-Access)
+- [MySQL Databases](MySQL-Databases)
+- [Email Content Filtering](Email-Content-Filtering)
+- [IP Spam Filter](IP-Spam-Filter)
+- [Cron Jobs](Cron-Jobs)
+- [Command Reference](Command-Reference)
 
 ---
 
-*Last updated: 2026-11-08*
+*Need to script setup changes? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
