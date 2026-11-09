@@ -1,6 +1,6 @@
 # Brevo API
 
-This page explains the **Brevo API** integration in GoAdmio. It routes outgoing email from **Roundcube webmail** through the **Brevo transactional email API** for improved deliverability — with automatic fallback to the server's default SMTP when Brevo credits run out.
+This page explains the **Brevo API** feature in GoAdmio. It routes outgoing email from **Roundcube webmail** through the Brevo API — instead of the server's default SMTP — for improved deliverability.
 
 Location: **Admin Panel → Email → Brevo API**
 
@@ -8,90 +8,102 @@ Location: **Admin Panel → Email → Brevo API**
 
 ## Overview
 
-**Brevo** (formerly Sendinblue) is a transactional email provider with a strong sender reputation. The **Brevo API** integration in GoAdmio sends Roundcube's outgoing mail through Brevo's HTTP API instead of SMTP, which typically improves deliverability and gives you visibility into credit usage.
+When enabled, outgoing emails from **Roundcube** are routed through the **Brevo API** for improved deliverability, as long as credits are available. If credits run out, the system automatically falls back to the server's default SMTP configuration — without interrupting email flow.
 
-Key behaviors:
+> **Important:** This feature is **automatically disabled** for any domain that has a [Custom SMTP Relay](Custom-SMTP-Relay) or [Roundcube Custom SMTP](Roundcube-Custom-SMTP) configuration assigned.
 
-- **Roundcube-only** — affects webmail sending only, not SnappyMail, Outlook, Thunderbird, or PHP `mail()`
-- **Automatic fallback** — if Brevo credits run out, mail reverts to the server's default SMTP without interruption
-- **Auto-disabled per domain** — any domain with a **custom SMTP** configuration is skipped automatically
-- **Requires domain verification** — the sending domain must be authenticated in Brevo (SPF, DKIM, tracking domain)
-- **Requires IP whitelisting** — the server's public IP must be added to your Brevo account
-
-> **Important:** This feature works **exclusively with Roundcube**. For SnappyMail or external mail clients (Outlook, Thunderbird, mobile apps), use [Custom SMTP Relay](Custom-SMTP-Relay) or [Global SMTP Relay](Global-SMTP-Relay) instead.
-
----
-
-## How It Works
-
-When Brevo API is enabled:
-
-1. A user logs in to **Roundcube** and sends a message.
-2. GoAdmio checks whether the domain has a **custom SMTP** configured:
-   - **Yes** → Brevo API is skipped for that domain; the custom SMTP is used
-   - **No** → proceed to step 3
-3. GoAdmio sends the message through the **Brevo API** (HTTP, not SMTP).
-4. If Brevo accepts it, the message is delivered by Brevo.
-5. If **credits are exhausted** (or Brevo returns an error), GoAdmio **falls back to the server's default SMTP** automatically.
-
-> **Note:** The fallback is seamless — the user does not see an error, and the message still sends. Credits and fallback events are visible on the Brevo API page.
-
----
-
-## What the Page Shows
-
-| Field | Description | Example |
-|---|---|---|
-| **Brevo API Key** | Your Brevo API key (starts with `xkeysib-`) | `xkeysib-4a4f...-nrTU9PIYCyhEVSdl` |
-| **Email Credits** | Remaining Brevo email credits | `217` |
-| **IPv4** | The server's public IPv4 address (must be whitelisted in Brevo) | `161.97.154.191` |
-| **IPv6** | The server's public IPv6 address (must be whitelisted in Brevo) | `2a02:c206:2079:4015::1` |
-
-> **Tip:** The **Email Credits** count is your early warning signal. When it approaches zero, the system starts falling back to default SMTP — top up credits before that happens if you rely on Brevo for deliverability.
+> **Note:** This feature works **exclusively with Roundcube**. For SnappyMail or mail client apps like Outlook, use [Custom SMTP Relay](Custom-SMTP-Relay) instead.
 
 ---
 
 ## Prerequisites
 
-Before enabling Brevo API:
+To use Brevo API, the following must be in place:
 
-1. **A Brevo account** — https://www.brevo.com
-2. **A Brevo API key** — generate one in Brevo → **SMTP & API** → **API Keys**
-3. **The sending domain verified in Brevo** — including:
-   - **SPF** record added
-   - **DKIM** record added
-   - **Tracking domain** configured (if you use tracking)
-4. **The server's public IPv4 (and IPv6)** whitelisted in your Brevo account
-5. **Roundcube installed** on the server — see [Webmail](Webmail)
-6. **Root access** to the GoAdmio Admin Panel
+1. **The domain is verified in Brevo** — including **SPF**, **DKIM**, and tracking domain setup. See [SPF / DKIM](SPF-DKIM).
+2. **The server's public IP is whitelisted** in your Brevo account.
 
-> **Note:** If any prerequisite is missing, GoAdmio will **not** fail — Roundcube simply continues sending through the server's default SMTP until the requirement is met. Verify each step before expecting Brevo routing.
+> **Tip:** If your domain isn't verified or your IP hasn't been added yet, Roundcube will continue sending email normally using the server's default SMTP configuration until all prerequisites are met.
 
 ---
 
-## How to Configure
+## Actions
 
-### Step 1 — Get a Brevo API key
+The page provides two shortcut buttons that open Brevo directly:
 
-1. Log in to your **Brevo account**.
-2. Navigate to **SMTP & API → API Keys**.
-3. Click **Generate a new API key**.
-4. Name it (e.g., `GoAdmio Roundcube`).
-5. Copy the key — it starts with `xkeysib-` and is shown only once.
+| Button | Opens | Purpose |
+|---|---|---|
+| **Authorize IP Address** | `https://app.brevo.com/security/authorised_ips` | Whitelist the server's public IP in Brevo. |
+| **Add Domain** | `https://app.brevo.com/senders/domain/list` | Add and verify the sending domain in Brevo. |
 
-> **Warning:** Treat the API key like a password. Never share it, and rotate it if it is ever exposed. See [Security best practices](#security-best-practices) below.
+---
 
-### Step 2 — Verify your domain in Brevo
+## Form Fields
 
-In Brevo → **Senders & IPs → Domains**:
+| Field | Description | Editable |
+|---|---|---|
+| **Brevo API Key** | Your Brevo API key (starts with `xkeysib-`). | ✅ Yes |
+| **Email Credits** | Remaining Brevo email credits. | ❌ Read-only |
+| **IPv4** | The server's public IPv4 address (must be whitelisted in Brevo). | ❌ Read-only |
+| **IPv6** | The server's public IPv6 address (must be whitelisted in Brevo). | ❌ Read-only |
 
-1. Add the domain (e.g., `example.com`).
-2. Copy the **SPF** record into your DNS — see [DNS Manager](DNS-Manager) and [SPF / DKIM](SPF-DKIM).
-3. Copy the **DKIM** record into your DNS.
-4. Add the **tracking domain** if you use Brevo's tracking features.
-5. Wait for DNS propagation, then click **Verify** in Brevo.
+### Brevo API Key
 
-> **Tip:** Use `dig` to confirm the records before verifying:
-```bash
-dig TXT example.com | grep -i spf
-dig TXT brevo._domainkey.example.com
+Enter your Brevo API key. It is saved immediately when you leave the field — there is no Save button.
+
+> **Tip:** Get your API key from the Brevo dashboard: **Settings → SMTP & API → API Keys**. Use a key with the appropriate permissions for transactional email.
+
+### Email Credits
+
+Shows how many email credits remain on your Brevo account. When credits run out, Roundcube falls back to the server's default SMTP.
+
+### IPv4 / IPv6
+
+Show the server's public IP addresses. These must be whitelisted in Brevo for the API to work.
+
+> **Tip:** Use the **Authorize IP Address** button to open the Brevo IP whitelist page directly.
+
+---
+
+## How It Works
+
+When the Brevo API is configured:
+
+1. A user sends a message via **Roundcube webmail** on a domain without a custom SMTP relay.
+2. GoAdmio sends the message through the **Brevo API** (instead of local Postfix).
+3. Brevo accepts the message and delivers it to the recipient.
+4. If Brevo credits run out, or the API fails, Roundcube falls back to the **server's default SMTP** configuration automatically.
+
+> **Note:** Only **outgoing Roundcube mail** is affected. Incoming mail is still delivered to local Postfix/Dovecot. Domains with a custom SMTP relay are excluded automatically.
+
+---
+
+## Brevo API vs. Other Relay Settings
+
+| Setting | Scope | Affects |
+|---|---|---|
+| **Brevo API** (this page) | Per domain (Roundcube only) | Roundcube mail from domains without a custom SMTP |
+| [Custom SMTP Relay](Custom-SMTP-Relay) | Per domain | All outgoing mail from that domain |
+| [Global SMTP Relay](Global-SMTP-Relay) | Server-wide | All outgoing mail via Postfix |
+| [Roundcube Global SMTP](Roundcube-Global-SMTP) | Server-wide | Roundcube webmail only |
+| [Roundcube Custom SMTP](Roundcube-Custom-SMTP) | Per domain | Roundcube webmail for that domain |
+
+> **Tip:** Use **Brevo API** when you want Brevo's deliverability for webmail, with automatic fallback and without changing Postfix. Use **Custom SMTP Relay** when you want Brevo to handle **all** mail from a domain (including PHP and mail clients).
+
+---
+
+## Related
+
+- [Custom SMTP Relay](Custom-SMTP-Relay) — per-domain relay for all mail
+- [Global SMTP Relay](Global-SMTP-Relay) — server-wide relay
+- [Roundcube Global SMTP](Roundcube-Global-SMTP) — webmail-only global relay
+- [Roundcube Custom SMTP](Roundcube-Custom-SMTP) — webmail-only per-domain relay
+- [SPF / DKIM](SPF-DKIM) — mail authentication
+- [DNS Manager](DNS-Manager) — DNS records for the domain
+- [Undelivered Emails](Undelivered-Emails) — inspect bounced mail
+- [Outgoing Email Sending Limits](Outgoing-Email-Limits)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script Brevo API changes? See the [Command Reference](Command-Reference) — `/go/checkmail` verifies mail connectivity.*
