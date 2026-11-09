@@ -60,14 +60,3 @@ The page lets you:
 The database and user are created, and the user is automatically granted **ALL PRIVILEGES** on that database (the default in GoAdmio). You can fine-tune privileges afterward if needed.
 
 > **Warning:** Save the password immediately — it is not displayed again after creation. Store it in a password manager or in the application's configuration file. If you lose it, you must reset it (see [Reset a Database User Password](#reset-a-database-user-password)).
-
-### Via CLI
-
-```bash
-# Create a database
-mariadb -e "CREATE DATABASE \`bedorandsheroq_wordpress\`;"
-
-# Create a user and grant privileges
-mariadb -e "CREATE USER 'bedorandsheroq_wpuser'@'localhost' IDENTIFIED BY 'StrongPassword';"
-mariadb -e "GRANT ALL PRIVILEGES ON \`bedorandsheroq_wordpress\`.* TO 'bedorandsheroq_wpuser'@'localhost';"
-mariadb -e "FLUSH PRIVILEGES;"
