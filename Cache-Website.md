@@ -15,7 +15,7 @@ The **Cache Website** page lists every domain on the server and lets you:
 
 - Enable or disable caching per domain
 - Set a **Cache TTL** (how long a cached page is served before it is regenerated)
-- Set a **Length** (minimum URL path length required for a page to be cached — 0 = no minimum)
+- Set a **Length** (minimum URL path length that must be **exceeded** for a page to be cached — 0 = no length restriction)
 - Configure **URL Exclude** rules for paths that must never be cached
 - **Purge Cache** for a domain to force regeneration
 
@@ -29,7 +29,7 @@ The **Cache Website** page lists every domain on the server and lets you:
 |---|---|
 | **Domain** | The domain whose cache is being configured |
 | **Cache TTL** | Seconds a cached page is served before regeneration (e.g., `86400` = 24 hours) |
-| **Length** | Minimum URL path length (in characters) required for a page to be cached. `0` = no minimum |
+| **Length** | Minimum URL path length that must be **exceeded** for a page to be cached. `0` = no length restriction |
 | **URL Exclude** | Paths excluded from caching (e.g., `admin`, `cart`, `login`, `checkout`) |
 | **Active** | Whether caching is enabled for the domain (checkbox or toggle) |
 | **Purge Cache** | Button to clear all cached pages for the domain |
@@ -53,28 +53,28 @@ Time-to-live for a cached page, in **seconds**.
 
 ### Length
 
-The **minimum URL path length** (in characters) that a page must have to be cached. The length is measured on the **path portion after the domain** — everything after `https://domain/`.
+The **minimum URL path length** (in characters) that a page must **exceed** to be cached. The length is measured on the **path portion after the domain** — everything after `https://domain/`.
 
-- A page whose path length is **greater than or equal to** the configured Length **will be cached**.
-- A page whose path length is **less than** the configured Length **will not be cached**.
+- A page whose path length is **greater than** the configured Length **will be cached**.
+- A page whose path length is **less than or equal to** the configured Length **will not be cached**.
 
 | URL | Path | Length | Cached if Length = 2? |
 |---|---|---|---|
-| `https://domain/` | *(empty)* | `0` | ❌ No (0 < 2) |
-| `https://domain/en` | `en` | `2` | ✅ Yes (2 ≥ 2) |
-| `https://domain/blog` | `blog` | `4` | ✅ Yes (4 ≥ 2) |
-| `https://domain/blog/post` | `blog/post` | `9` | ✅ Yes (9 ≥ 2) |
-| `https://domain/category/subcategory/item` | `category/subcategory/item` | `26` | ✅ Yes (26 ≥ 2) |
+| `https://domain/` | *(empty)* | `0` | ❌ No (0 is not > 2) |
+| `https://domain/en` | `en` | `2` | ❌ No (2 is not > 2) |
+| `https://domain/blog` | `blog` | `4` | ✅ Yes (4 > 2) |
+| `https://domain/blog/post` | `blog/post` | `9` | ✅ Yes (9 > 2) |
+| `https://domain/category/subcategory/item` | `category/subcategory/item` | `26` | ✅ Yes (26 > 2) |
 
 **How it applies:**
 
-- **Length `0`** — no minimum; every page is cached regardless of path length (subject to **URL Exclude**).
-- **Length `2`** — only pages with a path of **2 characters or more** are cached (e.g., `/en` = 2 ✅, `/blog` = 4 ✅), while the root `/` (0) is **not** cached.
-- **Length `10`** — pages with a path of **10 characters or more** are cached (e.g., `/blog/post` = 9 ❌, `/category/item` = 13 ✅).
+- **Length `0`** — no length restriction; every page is cached regardless of path length (subject to **URL Exclude**).
+- **Length `2`** — only pages with a path **longer than 2 characters** are cached (e.g., `/blog` = 4 ✅), while `/en` (2) and the root `/` (0) are **not** cached.
+- **Length `10`** — pages with a path **longer than 10 characters** are cached (e.g., `/category/item` = 13 ✅), while `/blog/post` (9) is **not** cached.
 
-> **Tip:** Set **Length** to `0` (no minimum) for most sites. Use a positive value when you want to cache only **deeper pages** and skip very short paths like the homepage or language roots.
+> **Tip:** Set **Length** to `0` (no restriction) for most sites. Use a positive value when you want to cache only **longer paths** and skip very short paths like the homepage or language roots.
 
-> **Warning:** A high **Length** (e.g., `10`) may skip important short paths like `/` or `/en`. If caching seems to have no effect, check that **Length** is not set too high.
+> **Warning:** A high **Length** (e.g., `10`) may skip important short paths like `/`, `/en`, and `/blog/post`. If caching seems to have no effect, check that **Length** is not set too high.
 
 ### URL Exclude
 
@@ -115,7 +115,7 @@ Clears all cached pages for the domain. The next visitor triggers a fresh genera
 2. Navigate to **Domains → Cache Website**.
 3. Locate the domain in the list.
 4. Set **Cache TTL** (e.g., `86400` for 24 hours, `3600` for 1 hour).
-5. Set **Length** — `0` for no minimum (recommended), or a positive value to cache only paths of that length or longer.
+5. Set **Length** — `0` for no restriction (recommended), or a positive value to cache only paths longer than that value.
 6. Enter **URL Exclude** paths (`admin, login, cart, checkout, my-account, api`).
 7. Check **Active**.
 8. Click **Save** (or the save icon).
@@ -149,7 +149,7 @@ The cached pages are deleted. New requests regenerate fresh pages.
 | **API backend** | `0` (disabled) | — | — |
 | **Logged-in dashboard** | `0` (disabled) | — | — |
 
-> **Note:** Keep **Length** at `0` unless you deliberately want to cache only paths of a certain length or longer. **URL Exclude** is the correct control for skipping specific dynamic pages, not **Length**.
+> **Note:** Keep **Length** at `0` unless you deliberately want to cache only paths longer than a certain length. **URL Exclude** is the correct control for skipping specific dynamic pages, not **Length**.
 
 > **Note:** Always combine full-page caching with application-level cache invalidation (e.g., a WordPress cache plugin that purges the full-page cache when content changes). Otherwise visitors may see stale content until the TTL expires.
 
@@ -186,8 +186,8 @@ Full-page caching works best when combined with:
 
 | Problem | Likely cause | Solution |
 |---|---|---|
-| Caching has no effect on short pages | **Length** set too high (e.g., `10`) | Lower **Length** or set to `0` (no minimum) |
-| Caching has no effect on deep pages | **Length** set too low (e.g., `2`) | Increase **Length** or set to `0` (no minimum) |
+| Caching has no effect on short pages | **Length** set too high (e.g., `10`) | Lower **Length** or set to `0` (no restriction) |
+| Caching has no effect on deep pages | **Length** set too low (e.g., `2`) | Increase **Length** or set to `0` (no restriction) |
 | Logged-in users see another user's page | Authentication/account paths not excluded | Add `login`, `my-account`, `cart`, `checkout`, `wp-admin` to **URL Exclude** |
 | Content changes not appearing | Cached page still within TTL | Click **Purge Cache**; lower TTL for frequently updated sites |
 | Admin panel is broken or outdated | Admin path cached | Exclude `admin` and `wp-admin` from caching |
