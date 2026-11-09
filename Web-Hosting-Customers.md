@@ -1,113 +1,167 @@
 # Web Hosting Customers
 
-This page explains the **Web Hosting Customers** screen in the GoAdmio Admin Panel. It provides a customer-centric view of the hosting accounts on the server, grouped by the customer or reseller who owns them.
+This page explains the **Web Hosting Customers** screen in the GoAdmio Admin Panel. It lists every hosting account on the server along with the customer's contact details and **expiry dates** for both hosting and domain. Clicking a domain opens the **Customer Profile** editor, where you can update the customer's details and expiry date.
 
-Location: **Admin Panel → Accounts & Plans → Web Hosting Customers**
+Location: **Admin Panel → Accounts & Plans → Web Hosting Customers**  
+Location (Editor): **Admin Panel → Accounts & Plans → Web Hosting Customers → Edit**
 
 ---
 
 ## Overview
 
-The **Web Hosting Customers** page is a management view that focuses on the **people** behind the hosting accounts, rather than just the domains. While [List Accounts](List-Accounts) shows every account in a flat table, Web Hosting Customers organizes accounts by their owner — useful for resellers, agencies, and hosting providers who manage multiple accounts per customer.
+**Web Hosting Customers** is a consolidated view of all hosting accounts and their owners. Unlike [List Accounts](List-Accounts), which focuses on resources and usage, this page focuses on **customer contact information** and **expiration dates** — making it the go-to page for renewal management.
 
-Use this page to:
+On this page you can:
 
-- See all accounts belonging to a specific customer or reseller
-- Review resource usage aggregated per customer
-- Quickly locate a customer's accounts before making changes
-- Manage customer-level relationships (e.g., reseller ownership)
+- See every hosted domain and its owner's **name** and **email**
+- Check when **hosting** expires for each account
+- Check when the **domain** expires (where tracked)
+- Open an account to **edit** its customer profile and expiry details
+- **Search** for a customer or domain
+- Run the **Domain Expiry Date Checker** to refresh domain expiry data
 
-> **Note:** The exact layout depends on your GoAdmio version. Some versions show customers as a list with expandable account groups; others use a filterable table with a **Customer** column.
+> **Tip:** Use this page to spot accounts expiring soon and contact customers before renewal lapses. The **days remaining** in parentheses makes it easy to prioritize.
 
 ---
 
 ## What the Page Shows
 
-| Column / Field | Description |
+| Column | Description |
 |---|---|
-| **Customer** | The customer or reseller who owns the account(s) |
-| **Accounts** | The hosting accounts belonging to that customer |
-| **Primary Domain** | The main domain for each account |
-| **Package** | The assigned hosting package |
-| **Status** | Active or Suspended |
-| **Disk / Bandwidth** | Usage per account, aggregated per customer where applicable |
-| **Actions** | Quick actions (log in as user, modify, suspend) |
+| **Domain** | The account's primary domain. Clicking it opens the **Customer Profile** editor. |
+| **Name** | The customer's full name (optional — often blank). |
+| **Email** | The customer's contact email. |
+| **Hosting Expires On** | When the **hosting account** expires, e.g., `Fri 1 Jan 2027 (53 Days)`. |
+| **Domain Expires On** | When the **domain registration** expires (where known), e.g., `Sat 27 Mar 2027 (138 Days)`. |
+| **Edit** | Opens the **Customer Profile** editor for that account. |
 
-> **Tip:** Use the customer view to identify customers who are approaching resource limits across multiple accounts, rather than checking accounts one by one.
+**Example rows:**
+
+| Domain | Name | Email | Hosting Expires On | Domain Expires On |
+|---|---|---|---|---|
+| `bedorandsheroq.net` | — | `info@bedorandsheroq.net` | Fri 1 Jan 2027 (53 Days) | — |
+| `emamazoz.com` | — | `info@emamazoz.com` | Thu 16 Sep 2027 (310 Days) | Sat 27 Mar 2027 (138 Days) |
+| `gopanel.org` | Khaled Mamdouh | `info@gopanel.org` | Sun 31 Mar 2030 (1238 Days) | — |
+| `vbzoom.com` | — | `info@vbzoom.com` | Wed 27 Oct 2027 (351 Days) | Tue 20 Jul 2027 (252 Days) |
+
+> **Note:** The **Domain Expires On** column may be blank if the domain's expiry is not tracked or the domain is managed externally. Use **Domain Expiry Date Checker** to refresh domain expiry data.
 
 ---
 
-## How to Use Web Hosting Customers
+## Search for a Customer
 
-### View a Customer's Accounts
+Use the **Search** box at the top of the page:
 
-1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Accounts & Plans → Web Hosting Customers**.
-3. Locate the customer in the list.
-4. Expand or click the customer to see their accounts.
+1. Type part of a domain, name, or email.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
 
-### Search for a Customer
+---
 
-Use the search box (if available) to find a customer by:
+## Refresh Domain Expiry Data
 
-- **Customer name**
-- **Primary domain**
-- **Account username**
+Click **Domain Expiry Date Checker** to refresh the domain expiration dates from the domain registrar (where supported).
 
-### Perform Actions on an Account
+> **Tip:** Run this periodically to keep the **Domain Expires On** column accurate. It requires the relevant domain registrar API to be configured — see [Domain API](Domain-API).
 
-From the customer's account list, you can typically:
+---
 
-| Action | Description |
+## Sorting
+
+Click any column header to sort:
+
+| Header | Sorts by |
 |---|---|
-| **Log in as account owner** | Open the User Panel for that account |
-| **Modify** | Open [Modify Account](Modify-Account) |
-| **Suspend** | Open [Suspend Account](Suspend-Account) |
-| **View usage** | See disk and bandwidth details |
-
-> **Warning:** "Log in as account owner" grants full access to the customer's panel. Use it only for support and with the customer's knowledge.
+| **Domain** | Domain name |
+| **Name** | Customer name |
+| **Email** | Customer email |
+| **Hosting Expires On** | Hosting expiry date |
+| **Domain Expires On** | Domain expiry date |
 
 ---
 
-## Customer vs. Account
+## Edit a Customer Profile
 
-It is important to distinguish between a **customer** and an **account**:
+Click the domain name, or click **Edit** on the right of the row, to open the **Customer Profile** editor for that account.
 
-| Concept | Meaning | Managed in |
+### What the editor is for
+
+The **Customer Profile** editor stores per-account contact and expiry information. It is linked to a single hosting account (via **SiteID**) and is reached from the Web Hosting Customers list.
+
+On this editor you can:
+
+- View the account's **Domain** (read-only)
+- Set the customer's **Name**, **Mobile**, and **Email**
+- Set the **Expires On** date for the hosting account
+- Add a free-text **Description** (notes)
+- Save the changes with **Save Changes**
+
+> **Tip:** This editor records *customer* details — it does **not** change resource limits or the account's PHP version. For those, use [Modify Account](Modify-Account).
+
+### Form Fields
+
+| Field | Description | Notes |
 |---|---|---|
-| **Customer** | A person or organization that owns one or more hosting accounts | **Web Hosting Customers** |
-| **Account** | A single hosting environment with a domain, username, and resources | [List Accounts](List-Accounts), [Create New Account](Create-New-Account) |
+| **Domain** | The account's primary domain. | Read-only — cannot be changed here. Use [Change Primary Domain](Change-Primary-Domain). |
+| **Name** | The customer's full name. | Optional. |
+| **Mobile** | The customer's mobile number. | Optional. |
+| **Email** | The customer's contact email. | Used for notifications. |
+| **Expires On** | The hosting account's expiry date (format `MM/DD/YYYY`, e.g., `01/01/2027`). | Required. |
+| **Description** | Free-text notes about the customer or account. | Optional, multi-line. |
 
-A customer may own multiple accounts (e.g., an agency hosting sites for several clients). The **Web Hosting Customers** view groups those accounts under the customer, while **List Accounts** shows them all together.
+### How to Edit and Save
 
-> **Note:** In GoAdmio, the customer relationship is often tied to reseller ownership. See [Create Reseller Account](Create-Reseller-Account) and [Change Owner](Change-Owner) to manage which reseller or customer owns an account.
+1. Change any of **Name**, **Mobile**, **Email**, **Expires On**, or **Description**.
+2. Click **Save Changes**.
 
----
+The customer profile is updated immediately. The new expiry date appears on the [Web Hosting Customers](Web-Hosting-Customers) list.
 
-## Related Pages
-
-- [List Accounts](List-Accounts) — flat list of every account on the server
-- [Create New Account](Create-New-Account) — create a new hosting account
-- [Modify Account](Modify-Account) — change account settings
-- [Suspend Account](Suspend-Account) — temporarily disable an account
-- [Create Reseller Account](Create-Reseller-Account) — create a reseller who can own accounts
-- [Change Owner](Change-Owner) — reassign an account to a different customer or reseller
-- [Add/Modify Packages](Add-Modify-Packages) — define the packages customers can use
-- [Show Accounts Over Quota](Accounts-Over-Quota) — identify accounts over limits
+> **Note:** The **Domain** field is read-only. To change the account's primary domain, use [Change Primary Domain](Change-Primary-Domain).
 
 ---
 
-## Troubleshooting
+## Expiry Behavior
 
-| Problem | Likely cause | Solution |
-|---|---|---|
-| A customer's account does not appear under their name | Account owner not set correctly | Use [Change Owner](Change-Owner) to reassign the account |
-| Cannot find a customer | Search term mismatch, or customer name differs from domain | Search by domain or username instead |
-| Customer view shows no accounts | Customer exists but owns no accounts, or accounts are owned by another reseller | Check [List Accounts](List-Accounts) and the account's owner |
-| "Log in as account owner" fails | Account is suspended | Unsuspend first via [Suspend Account](Suspend-Account) |
-| Usage totals look wrong | Statistics not refreshed | Wait for the next usage recalculation, or run a manual disk usage check |
-| Cannot reassign an account to a customer | Account is owned by a reseller with restrictions | Check reseller privileges; see [Create Reseller Account](Create-Reseller-Account) |
+The **Expires On** date controls when the hosting account is considered expired. Depending on your configuration, GoAdmio may:
+
+- Flag the account as expiring soon
+- Notify the customer by email
+- Suspend the account after expiry — see [Suspend Account](Suspend-Account)
+
+> **Warning:** Setting the **Expires On** date in the past may immediately flag or suspend the account. Update it to a future date before saving if you are renewing.
 
 ---
 
-*Last updated: 2026-11-08*
+## Field Notes
+
+### Name
+Optional. Useful for identifying the customer on the [Web Hosting Customers](Web-Hosting-Customers) list and in notifications.
+
+### Mobile
+Optional. Store the customer's mobile number for contact and (where SMS is configured) alerts.
+
+### Email
+Used for account notifications and password recovery. Keep it valid — an unreachable address means missed notices.
+
+### Expires On
+The hosting expiry date in `MM/DD/YYYY` format. Ensure your server's date/locale settings match your intended format — see [Server Time](Server-Time).
+
+### Description
+Free-text notes — e.g., payment terms, support history, or renewal reminders. Not shown to the customer.
+
+---
+
+## Related
+
+- [List Accounts](List-Accounts) — resource usage and account overview
+- [Modify Account](Modify-Account) — change account settings and limits
+- [Create Account](Create-Account) — create a new hosting account
+- [Suspend Account](Suspend-Account) — suspend expired or unpaid accounts
+- [Change Primary Domain](Change-Primary-Domain) — change the account's primary domain
+- [Domain API](Domain-API) — configure registrar APIs for domain expiry checks
+- [Server Time](Server-Time) — verify date format and locale
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script customer or expiry checks? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
