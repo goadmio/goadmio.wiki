@@ -1,6 +1,6 @@
 # Forwarders
 
-This page explains the **Forwarders** feature in GoAdmio. It lets you automatically redirect incoming email from one address to another, without creating a mailbox for the source address.
+This page explains the **Forwarders** feature in GoAdmio. It lets you forward mail sent to a specific address on a domain to one or more destination mailboxes — either keeping a copy on the server or discarding it and rejecting the message back to the sender.
 
 Location: **Admin Panel → Email → Forwarders**  
 Location (User Panel): **Email → Forwarders**
@@ -9,87 +9,140 @@ Location (User Panel): **Email → Forwarders**
 
 ## Overview
 
-A **forwarder** routes incoming mail from a source address to one or more destination addresses. The original message is not stored in a mailbox on the server — it is simply redirected [citation:1][citation:3].
+A **forwarder** redirects mail sent to a specific email address (e.g., `sales@example.com`) to one or more other addresses (e.g., `alice@example.com`, `bob@gmail.com`). This is useful when:
 
-Forwarders are useful when:
+- Multiple people should receive mail for one role address (e.g., `support@`)
+- Mail for a former employee should reach someone else
+- A domain's address should also reach an external mailbox (Gmail, Outlook, another server)
 
-- You want mail sent to an old address to arrive at a new one (e.g., `sales@old.com` → `sales@new.com`)
-- One person manages multiple addresses (e.g., `info@`, `support@`, `sales@` all forward to `admin@example.com`)
-- You want to receive mail at an external address (e.g., Gmail) without creating a mailbox
-- You need to route mail to a script or system account
+Each forwarder is tied to a **single address on a domain** and points to **one or more destinations**. Unlike the [Default Address](Default-Address) (catch-all), a forwarder applies only to the **specific address** you define.
 
-> **Note:** Forwarders are different from [Email Accounts](Email-Accounts). A forwarder does not create a mailbox or store mail; it only redirects it. If you need the mail stored on the server as well as forwarded, create an email account first, then add a forwarder for the same address — both will receive the message [citation:3].
+> **Note:** A forwarder and a mailbox are separate things. If you create a forwarder for `info@example.com`, it **forwards** the mail — it does not create a mailbox that stores the mail. To both store and forward, use **Keep a Copy**.
 
 ---
 
-## Forwarder Types
+## Forwarder vs. Default Address
 
-GoAdmio supports the same forwarder model as cPanel:
-
-| Type | Description | Example |
+| Feature | Forwarder | Default Address (Catch-all) |
 |---|---|---|
-| **Account Forwarder** | Forwards mail from one specific address to another | `info@example.com` → `admin@example.com` |
-| **Domain Forwarder** | Forwards all **undeliverable** mail from one domain to another domain | All unrouted mail at `old.com` → `new.com` |
+| **Scope** | A **specific** address | **All** unrouted addresses |
+| **Destination** | One or more, per forwarder | One mailbox |
+| **Trigger** | Mail to the defined address | Mail to **non-existent** addresses |
+| **Use case** | Routing a known address to other mailboxes | Safety net for typos / invalid addresses |
 
-> **Note:** A domain forwarder only activates when the system cannot deliver mail to a matching address or autoresponder. If the address exists, it is delivered normally and the domain forwarder is not used [citation:9][citation:11].
+> **Tip:** Use **forwarders** for known addresses and a **default address** as a safety net for everything else. They complement each other.
 
 ---
 
-## How to Create an Account Forwarder
+## Create a Forwarder
 
 1. Log in to the **GoAdmio Admin Panel** (or User Panel).
 2. Navigate to **Email → Forwarders**.
-3. Click **Add Forwarder**.
-4. Enter the **source address**:
-   - **Address to Forward**: the username (part before `@`)
-   - **Domain**: select the domain from the dropdown
-5. Choose the **destination**:
-   - **Forward to Email Address**: enter the destination address (multiple addresses separated by commas)
-   - **Discard and send an error to the sender**: rejects the mail with a failure message
-   - **Advanced Options**: forward to a system account, pipe to a program, or discard silently
+3. In the **Email** field:
+   - Enter the **local part** (e.g., `sales`) — the address that will be forwarded.
+   - Select the **Domain** from the dropdown (e.g., `example.com`).
+   - The full source address becomes `sales@example.com`.
+4. In **Forward To**, enter one or more destination addresses:
+   - Separate multiple addresses with commas.
+   - Example: `alice@example.com,bob@gmail.com`.
+5. Choose the forwarding behavior:
+   - **Keep a Copy** — delivers to the destination **and** keeps a copy in the local mailbox.
+   - **Discard and Send Error to The Sender** — rejects the message and bounces an error back to the sender (see below).
 6. Click **Add Forwarder**.
 
-> **Tip:** You can forward to multiple addresses by separating them with commas: `user1@example.com, user2@example.com` [citation:3][citation:11].
+The forwarder is created and appears in the list below the form.
+
+> **Tip:** If you need to deliver the mail to a **local mailbox** (e.g., `sales@example.com` itself is a real mailbox), enable **Keep a Copy** so the local copy is preserved.
 
 ---
 
-## How to Create a Domain Forwarder
+## Form Fields
 
-1. Open **Email → Forwarders**.
-2. Click **Add Domain Forwarder**.
-3. Select the **source domain**.
-4. Enter the **destination domain**.
-5. Click **Add Domain Forwarder**.
+| Field | Description | Notes |
+|---|---|---|
+| **Email** | The local part of the address to forward (e.g., `sales`), followed by the **Domain** dropdown. | Only the prefix is entered; the domain is selected. |
+| **Forward To** | One or more destination addresses, comma-separated. | Example: `alice@example.com,bob@gmail.com`. |
+| **Keep a Copy** | Delivers the mail to the destinations **and** keeps a copy in the local mailbox. | Useful when you want both delivery and a local record. |
+| **Discard and Send Error to The Sender** | Rejects the message and sends a bounce/error back to the sender. | When checked, reveals the **Failure Message** field. |
+| **Failure Message** | The text the sender sees in the bounce. Default: `No such person at this address.` | Only shown when **Discard and Send Error to The Sender** is enabled. |
 
-> **Warning:** For a domain forwarder to work, the destination domain must accept the forwarded mail — typically via a [Default Address](Default-Address) (catch-all) or an existing mailbox. Otherwise the forwarded message will bounce [citation:9].
+> **Note:** **Keep a Copy** and **Discard and Send Error to The Sender** are essentially opposite behaviors. Choose **Keep a Copy** to preserve mail locally; choose **Discard and Send Error** to reject the message outright.
 
 ---
 
-## Managing Forwarders
+## Keep a Copy
 
-The Forwarders page lists all existing forwarders with their **Source** and **Destination** columns.
+When **Keep a Copy** is enabled:
 
-| Action | How |
+- Mail is delivered to the destinations in **Forward To**.
+- A copy is also kept in the **local mailbox** for that address, so it can be read via webmail or IMAP.
+
+Use this when you want the destination to receive the mail **and** keep an archive or backup on the server.
+
+> **Tip:** Keeping a copy increases disk usage over time. If you only need the destination to receive the mail, leave **Keep a Copy** off.
+
+---
+
+## Discard and Send Error to The Sender
+
+When **Discard and Send Error to The Sender** is enabled:
+
+- The mail is **rejected**.
+- A **failure message** is sent back to the sender.
+- The **Failure Message** field appears, letting you customize the text the sender sees.
+
+> **Warning:** **Discard and Send Error** does **not** deliver the message anywhere — it rejects it entirely. Use this only when you want senders to know the address is not valid (e.g., a decommissioned address that should not be used).
+
+> **Tip:** The **Failure Message** is what the **sender** sees in the bounce. Keep it clear and professional — e.g., `This address is no longer monitored. Please contact support@example.com.`
+
+---
+
+## Existing Forwarders
+
+Below the form, a table lists all forwarders configured for the domains on the account/server:
+
+| Column | Description |
 |---|---|
-| **View** | The table lists every forwarder for the selected domain |
-| **Search** | Use the search box to filter by address |
-| **Trace** | Click **Trace** to see the route a forwarded email takes |
-| **Delete** | Click **Delete** next to the forwarder, then confirm |
+| **Email** | The source address being forwarded (e.g., `sales@example.com`). |
+| **Forward To** | Where the mail is sent. |
+| **Domain** | The domain the source address belongs to. |
+| **Keep a Copy** | Whether a local copy is preserved. |
+| **Discard** | Whether the message is rejected (Discard and Send Error enabled). |
+| **Actions** | Edit or delete the forwarder (if available). |
 
-> **Important:** You **cannot edit** an existing forwarder. To change the destination, delete the forwarder and create a new one [citation:1][citation:3][citation:4].
+The footer shows how many records exist, e.g., *"Showing 0 of 0 records."*
 
 ---
 
-## Via CLI
+## Search for a Forwarder
 
-GoAdmio does not currently document a dedicated `/go/forwarder` command. For scripted creation, use the [GoAdmio API](GoAdmio-API). For related email management commands:
+Use the **Search** box at the top of the list:
 
-```bash
-# Check mail service health
-/go/checkmail
+1. Type part of an email address, destination, or domain.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
 
-# Identify the most active email accounts
-/go/mailtop
+---
 
-# Manage undelivered mail
-/go/undelivered
+## After Creating
+
+- **Test it:** Send a test message to the source address and confirm it arrives at the destination.
+- **SPF / DKIM:** If forwarding to an external address, ensure the domain's authentication is correct so the forwarded mail is not rejected downstream. See [SPF / DKIM](SPF-DKIM).
+- **Avoid loops:** Do not forward an address to itself or create a chain of forwarders that loops back — this can cause mail loops and duplicate delivery.
+- **Monitor storage:** If **Keep a Copy** is enabled, watch disk usage — local copies accumulate over time. See [Initial Quota Setup](Initial-Quota-Setup).
+
+---
+
+## Related
+
+- [Email Accounts](Email-Accounts) — create and manage mailboxes
+- [Default Address](Default-Address) — catch-all for unrouted mail
+- [Autoresponders](Autoresponders) — automatic replies
+- [Undelivered Emails](Undelivered-Emails) — inspect and clean bounced mail
+- [IP Spam Filter](IP-Spam-Filter) — spam blocking
+- [SPF / DKIM](SPF-DKIM) — mail authentication
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script forwarder management? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
