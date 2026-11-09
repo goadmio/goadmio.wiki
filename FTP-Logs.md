@@ -1,101 +1,84 @@
 # FTP Logs
 
-This page explains the **FTP Logs** screen in GoAdmio. It shows FTP connection and transfer activity across **all domain accounts on the server**, so you can audit file transfers, detect brute-force attempts, and investigate suspicious uploads.
+This page explains the **FTP Logs** screen in GoAdmio. It lists every FTP file transfer performed on the server — showing who transferred what, from where, when, and whether the operation succeeded.
 
 Location: **Admin Panel → Files & FTP → FTP Logs**  
-Location (User Panel): **Files & FTP → FTP Logs** (scoped to the account, if enabled)
+Location (User Panel): **Files & FTP → FTP Logs**
 
 ---
 
 ## Overview
 
-GoAdmio runs **VSFTPD** as its FTP server. Every FTP connection — successful or failed, upload or download, delete or rename — is recorded in the server's transfer and authentication logs. The **FTP Logs** page surfaces that activity in a readable, searchable view.
+**FTP Logs** records FTP activity for every domain on the server. Each entry captures:
 
-Unlike the User Panel view (which shows only the account's own FTP activity), the **Admin Panel** view shows logs for **every domain and every FTP user on the server** in one place. This makes it the right tool for:
+- The **domain** the transfer belongs to
+- The **date and time** of the transfer
+- How long the transfer took
+- The **source IP** and **country** of the client
+- The **organization / description** associated with the IP
+- The **file size** and **file name**
+- The **transfer mode** (Binary or ASCII)
+- The **operation** (Upload, Download, etc.)
+- The **direction** (Regular)
+- Whether the transfer **completed**
 
-- **Security auditing** — spotting failed login attempts and brute-force patterns
-- **Investigating incidents** — tracing which account uploaded a suspicious file and when
-- **Compliance** — providing a record of file transfer activity
-- **Support diagnostics** — confirming whether a customer's FTP client is connecting at all
-- **Capacity planning** — seeing which accounts transfer the most data
+Use this page to:
 
-> **Note:** The exact log format depends on the VSFTPD configuration. GoAdmio reads the standard log files (`/var/log/xferlog`, `/var/log/vsftpd.log`, and syslog entries) and displays them in a unified view.
+- Audit who uploaded or downloaded files
+- Investigate suspicious transfers
+- Trace changes to a specific file
+- Confirm that a deployment or upload completed
 
 ---
 
 ## What the Page Shows
 
-| Column / Field | Description |
-|---|---|
-| **Timestamp** | When the event occurred |
-| **Domain / Account** | The hosting account associated with the FTP user |
-| **FTP User** | The FTP login (e.g., `developer@example.com`) |
-| **Action** | The event type: `CONNECT`, `LOGIN`, `UPLOAD`, `DOWNLOAD`, `DELETE`, `RENAME`, `FAILED LOGIN`, `DISCONNECT` |
-| **File / Path** | The file or directory involved (for transfer actions) |
-| **Size** | Bytes transferred (for upload/download) |
-| **Duration** | Transfer time (for completed transfers) |
-| **Source IP** | The IP address the FTP client connected from |
-| **Status** | `OK`, `FAILED`, `DENIED`, `TIMEOUT` |
+The table lists FTP transfers with the following columns:
 
-> **Tip:** The **Source IP** and **Status** columns are the most useful for security work. Repeated `FAILED LOGIN` entries from the same IP are the clearest sign of a brute-force attempt.
+| Column | Description |
+|---|---|
+| **#** | Row number on the page. |
+| **Domain** | The domain the transfer belongs to. Click to sort. |
+| **Date** | The date of the transfer (e.g., `Mon 5 Oct 2026`). Click to sort. |
+| **Time** | The time of the transfer (e.g., `14:53:32`). Click to sort. |
+| **Transfer Time** | How long the transfer took (e.g., `8 Seconds`). Click to sort. |
+| **IP** | The source IP of the client. Click the IP to open a Whois lookup. Click header to sort. |
+| **Country** | The country of the source IP, with a flag icon (e.g., 🇮🇹 IT). Click to sort. |
+| **Descr** | The organization or description associated with the IP. Click to sort. |
+| **File Size** | The size of the transferred file (e.g., `114.52 MB`). Click to sort. |
+| **File Name** | The full path of the transferred file (e.g., `/www/ojs-3.5.0-5.tar.gz`). Click to sort. |
+| **Mode** | Transfer mode: `Binary` or `ASCII`. Click to sort. |
+| **Operation** | The FTP operation, e.g., `Upload` or `No Special`. Click to sort. |
+| **Direction** | Transfer direction (e.g., `Regular`). Click to sort. |
+| **Access Mode** | Access mode of the transfer (e.g., `Regular`). Click to sort. |
+| **Completed** | Whether the transfer completed: `Yes` or `No`. Click to sort. |
+
+**Example rows:**
+
+| Domain | Date | Time | IP | Country | File Size | File Name | Operation | Completed |
+|---|---|---|---|---|---|---|---|---|
+| `w75.net` | Mon 5 Oct 2026 | 14:53:32 | `31.56.7.221` | 🇮🇹 IT | 114.52 MB | `/www/ojs-3.5.0-5.tar.gz` | Upload | Yes |
+| `download.gopanel.org` | Wed 19 Aug 2026 | 16:54:55 | `197.46.97.246` | 🇪🇬 EG | 31.91 KB | `/www/home/go/language/en.php` | Upload | Yes |
+| `masegypt.com.eg` | Tue 30 Jun 2026 | 17:35:14 | `197.46.85.3` | 🇪🇬 EG | 55.13 KB | `/www/include/function/function.php` | Upload | Yes |
 
 ---
 
-## How to Use FTP Logs
+## Search
 
-### View recent activity
+Use the **Search** box at the top of the list:
 
-1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Files & FTP → FTP Logs**.
-3. The page shows recent FTP activity, newest first.
-
-### Filter and search
-
-Use the filters to narrow the view:
-
-| Filter | Purpose |
-|---|---|
-| **Domain / Account** | Show only FTP activity for one hosting account |
-| **FTP User** | Show only activity for a specific FTP login |
-| **Action** | Show only uploads, only failed logins, only deletes, etc. |
-| **Source IP** | Find all activity from a specific IP |
-| **Date range** | Limit to a time window |
-| **Status** | Show only failed or denied events |
-
-> **Tip:** Filter by **Status = FAILED** to surface brute-force attempts and misconfigured clients in one view.
-
-### Investigate a specific event
-
-1. Locate the event in the list.
-2. Note the **FTP User**, **Source IP**, **Timestamp**, and **Path**.
-3. Correlate with:
-   - The [File Manager](File-Manager) — confirm the file's current state
-   - [IP Blocker](IP-Blocker) — block the source IP if malicious
-   - [ClamAV Antivirus](ClamAV-Antivirus) — scan uploaded files
-   - [Backup Wizard](Backup-Wizard) — restore files if they were tampered with
+1. Type part of a domain, IP, filename, or organization.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
 
 ---
 
-## Log File Locations
+## Sort
 
-The FTP Logs page reads from the server's standard log files. On the command line:
+Click any column header to sort by that column. The sorted view persists in the URL, so you can bookmark or share a specific sort order.
 
-| File | Contents |
-|---|---|
-| `/var/log/xferlog` | Classic FTP transfer log — uploads, downloads, deletes, renames |
-| `/var/log/vsftpd.log` | VSFTPD-specific connection and authentication log |
-| `/var/log/messages` or `/var/log/syslog` | Syslog entries including FTP authentication events |
-| `/var/log/secure` (RHEL) or `/var/log/auth.log` (Debian) | Authentication failures and successes |
+---
 
-### View the logs directly
+## Whois Lookup
 
-```bash
-# Recent FTP transfers
-tail -n 100 /var/log/xferlog
-
-# Connection and auth events
-tail -n 100 /var/log/vsftpd.log
-
-# Failed logins across the system
-grep -i "vsftpd.*fail" /var/log/messages
-grep -i "vsftpd" /var/log/auth.log
+Click an **IP** address in the list to open a Whois lookup for that IP. This is useful for investigating the origin of a transfer — see [Whois](Whois).
