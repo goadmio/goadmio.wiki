@@ -19,7 +19,7 @@ The **Email Accounts** page is the central place for managing mailboxes. From he
 - Open **webmail** (Roundcube or SnappyMail) directly
 - Run **bulk actions** such as troubleshooting, showing passwords, creating snapshots, or sending IMAP configuration
 
-> **Tip:** To access webmail directly, navigate to `https://<your-server>:2025` (the page shows the pattern `https://goadmio.com:2025`). See [Access Webmail](#access-webmail) below.
+> **Tip:** To access webmail directly, navigate to `https://<your-server>:2025` (the page shows the pattern `https://goadmio.com:2025`). See [Webmail Access](#webmail-access) below.
 
 ---
 
@@ -87,7 +87,7 @@ Click any column header to sort:
 | **Sent Today** | Number of messages sent from this mailbox today. |
 | **Sent This Week** | Number of messages sent from this mailbox this week. |
 | **Created Date** | When the mailbox was created. |
-| **Admin** | A toggle. When enabled, the mailbox is treated as an **admin** mailbox (typically receives system/notification mail). |
+| **Admin** | A toggle. When enabled, the mailbox is granted **email admin rights** — it can create, delete, and edit email accounts from its own email access area (webmail), **without** needing to log in to the GoAdmio Panel. |
 | **Status** | A toggle. **Checked** = active; **unchecked** = **suspended** (cannot log in or receive mail). |
 | **Action** | Dropdown with per-mailbox actions (see below). |
 | **Webmail** | Dropdown to open the mailbox in **Roundcube** or **SnappyMail**. |
@@ -138,9 +138,21 @@ The **Webmail** dropdown opens the mailbox in a webmail client, in a new tab:
 ## Admin and Status Toggles
 
 ### Admin
-When **Admin** is enabled for a mailbox, it is flagged as an administrative mailbox — typically used for system notifications or as a catch-all for admin-level mail.
+
+When **Admin** is enabled for a mailbox, that mailbox is granted **email admin rights**. This means the mailbox owner can:
+
+- **Create** new email accounts
+- **Delete** email accounts
+- **Edit** email accounts (e.g., change passwords, quotas, settings)
+
+…all from the **email access area (webmail)** — **without** needing to log in to the GoAdmio Panel at all.
+
+> **Tip:** Use the **Admin** toggle to delegate email management to a customer or team member — for example, letting a client's IT contact manage their own domain's mailboxes without giving them panel access.
+>
+> **Warning:** An **Admin** mailbox has significant control over the domain's email. Enable it only for trusted mailbox owners, and make sure the mailbox itself is secured with a strong password (and ideally 2FA where supported).
 
 ### Status (Suspend / Unsuspend)
+
 - **Checked** = active mailbox.
 - **Unchecked** = **suspended** mailbox. A suspended mailbox cannot log in and does not receive mail until it is unsuspended.
 
@@ -155,6 +167,29 @@ When **Admin** is enabled for a mailbox, it is flagged as an administrative mail
 
 ---
 
-## Pagination
+## After Creating
 
-The footer shows the current page and total:
+- **Configure the client:** Send the IMAP/SMTP settings to the mailbox owner, or use **Send IMAP Configuration to All Users** from Bulk Actions. See [IMAP Configuration](IMAP-Configuration).
+- **Webmail:** The owner can log in at `https://<your-server>:2025`.
+- **SPF / DKIM:** Ensure the domain's mail authentication records are correct so outgoing mail is delivered. See [SPF / DKIM](SPF-DKIM).
+- **Quota:** Keep an eye on disk usage — a full mailbox cannot receive new mail. See [Initial Quota Setup](Initial-Quota-Setup).
+
+---
+
+## Related
+
+- [Default Address](Default-Address) — catch-all for unrouted mail
+- [Forwarders](Forwarders) — forward mail to another address
+- [Autoresponders](Autoresponders) — automatic replies
+- [Undelivered Emails](Undelivered-Emails) — inspect and clean bounced mail
+- [Email Tracking](Email-Tracking) — track message delivery
+- [Contacts](Contacts) — mailbox address books
+- [IMAP Configuration](IMAP-Configuration) — client settings
+- [SPF / DKIM](SPF-DKIM) — mail authentication
+- [IP Spam Filter](IP-Spam-Filter) — spam blocking
+- [Add/Modify Packages](Add-Modify-Packages) — **Max Email Accounts** limit
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script mailbox management? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
