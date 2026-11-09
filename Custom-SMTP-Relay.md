@@ -1,22 +1,29 @@
 # Custom SMTP Relay
 
-This page explains the **Custom SMTP Relay** feature in GoAdmio. It lets you route outgoing email from every domain on the server through a third-party SMTP relay — such as Brevo, SendGrid, AhaSend, Mailgun, Amazon SES, or any SMTP-compatible provider.
+This page explains the **Custom SMTP Relay** feature in GoAdmio. It lets each domain on the server send outgoing email through **its own custom SMTP configuration** — host, port, username, password — so you can use a third-party SMTP provider per domain (Brevo, SendGrid, AhaSend, Mailgun, Amazon SES, Postmark, or any SMTP-compatible service).
 
-Location: **Admin Panel → Email → Custom SMTP Relay**
+Location: **Admin Panel → Email → Custom SMTP Relay**  
+Location (User Panel): **Email → Custom SMTP Relay**
 
 ---
 
 ## Overview
 
-By default, GoAdmio sends outgoing email directly through **Postfix** (port 25). Many hosting providers block port 25 to fight spam, which causes email to fail or land in spam folders. A **Custom SMTP Relay** solves this by forwarding all outgoing mail through a trusted third-party SMTP service that is authorized to send on your behalf.
+By default, GoAdmio sends outgoing mail directly through **Postfix** (port 25). Many hosting providers block port 25, which causes mail to fail or land in spam. A **Custom SMTP Relay** solves this by forwarding a domain's outgoing mail through a trusted third-party SMTP service.
 
-When you configure a Custom SMTP Relay, every domain and every email account on the server uses it automatically — no per-domain configuration is needed. This is ideal for resellers and hosters who want consistent deliverability across all their customers.
+This page configures the relay **per domain** — each domain can use a different SMTP provider, with its own credentials. This is ideal when:
 
-> **Note:** This is different from **Global SMTP Relay**, which sets a relay for the server administrator, and **Roundcube Global/Custom SMTP**, which configure the webmail client only. The Custom SMTP Relay applies to **all outgoing mail** from every domain.
+- Different customers have different SMTP providers
+- You want to route one domain through Brevo and another through SendGrid
+- You need a domain-specific sender reputation
+
+> **Note:** This is different from **Global SMTP Relay** — which sets a server-wide relay and toggles SMTP Auth. The banner on this page says: *"Use Global SMTP Relay to toggle SMTP Auth."* See [Global SMTP Relay](Global-SMTP-Relay).
+
+> **Note:** This is also different from **Roundcube Global/Custom SMTP**, which configure the webmail client only. The Custom SMTP Relay applies to a domain's outgoing mail.
 
 ---
 
-## Why Use an SMTP Relay
+## Why Use a Custom SMTP Relay
 
 | Problem | How a relay helps |
 |---|---|
@@ -24,69 +31,80 @@ When you configure a Custom SMTP Relay, every domain and every email account on 
 | **Email lands in spam** | Relays have established sender reputation and handle SPF/DKIM/DMARC correctly |
 | **IP blacklisted** | Relay uses its own IPs, avoiding your server's reputation issues |
 | **No reverse DNS (PTR)** | Relay handles PTR and authentication |
-| **Large email volume** | Relays are built for high throughput and have rate limits documented upfront |
-| **Compliance** | Some relays provide audit logs, suppression lists, and unsubscribe management |
+| **Per-domain providers** | Each domain can use a different provider |
+| **Free tiers** | Many providers offer free allowances (Brevo 300/day, SendPulse 15k/month) |
 
-> **Tip:** For shared hosting with many customers, an SMTP relay is often the single biggest improvement to email deliverability.
+> **Tip:** For shared hosting, routing each domain through a reputable SMTP relay is often the single biggest improvement to email deliverability.
 
 ---
 
-## Supported Providers
+## What the Page Shows
 
-GoAdmio's Custom SMTP Relay works with any SMTP server that supports standard authentication. Common providers:
+The page lists every domain on the server with per-domain SMTP fields:
 
-| Provider | Free Tier | Ports | Notes |
-|---|---|---|---|
-| **Brevo** (formerly Sendinblue) | 300 emails/day | 587, 465 | GoAdmio has dedicated Brevo API integration — see [Brevo API](Brevo-API) |
-| **SendGrid** | 100 emails/day | 587, 465, 25 | Widely used, reliable reputation |
-| **AhaSend** | Varies | 587, 465 | Modern transactional email service |
-| **Mailgun** | Trial | 587, 465 | Good for developers, strong API |
-| **Amazon SES** | Pay-as-you-go | 587, 465 | Very cheap at scale, requires domain verification |
-| **Postmark** | Trial | 587, 465 | Excellent for transactional mail |
-| **SparkPost** | Trial | 587, 465 | High volume, strong analytics |
-| **Mailjet** | 200 emails/day | 587, 465 | Simple setup |
-| **Any SMTP server** | — | Any | Custom relay credentials |
+| Column | Description |
+|---|---|
+| **Domain** | The domain whose relay is being configured. Click to sort. |
+| **SMTP Hostname** | The provider's SMTP server (e.g., `smtp-relay.brevo.com`). |
+| **SMTP Username** | The SMTP login (often the provider account email or an API-style username). |
+| **SMTP Password** | The SMTP password or API key. |
+| **SMTP Port** | The SMTP port (typically `587` for STARTTLS, `465` for SSL/TLS). |
+| **SMTP Auth** | Read-only. Shows `yes` when authentication is used. Toggle SMTP Auth via [Global SMTP Relay](Global-SMTP-Relay). |
+| **Status** | A colored dot indicating the last test result: **green** = success, otherwise failed/unknown. |
+| **Active** | A toggle to enable or disable the relay for that domain. |
 
-> **Note:** Each provider requires you to verify your sending domain and obtain SMTP credentials (host, port, username, password). Some also require you to add SPF/DKIM records. See your provider's documentation.
+Each field saves **immediately on change** — there is no Save button. When you leave a field, GoAdmio stores the value for that domain.
+
+> **Tip:** The **Active** toggle enables or disables the relay for that domain without clearing the stored credentials.
 
 ---
 
 ## Prerequisites
 
-Before configuring a Custom SMTP Relay:
+Before configuring a custom relay for a domain:
 
-1. **Provider account** created and the domain(s) verified. See the provider's onboarding steps.
-2. **SMTP credentials** — host, port, username, and password (or API key) from the provider.
-3. **Domain authentication records** — SPF, DKIM, and (optionally) DMARC records from the provider added to your DNS. See [SPF / DKIM](SPF-DKIM) and [DNS Manager](DNS-Manager).
-4. **Firewall** — outbound port 587 (or 465) must be open. Port 25 does not need to be open when using a relay.
-5. **Root access** to the GoAdmio Admin Panel.
+1. **Provider account** created and the sending domain **verified**.
+2. **SMTP credentials** — host, port, username, password (or API key).
+3. **SPF / DKIM records** added to the domain's DNS (from the provider). See [SPF / DKIM](SPF-DKIM) and [DNS Manager](DNS-Manager).
+4. **Outbound port 587 (or 465) open** in the firewall. Port 25 does not need to be open when using a relay.
+5. **SMTP Auth enabled** via [Global SMTP Relay](Global-SMTP-Relay).
 
-> **Tip:** Test the relay credentials with a mail client (e.g., Thunderbird) before configuring GoAdmio. A successful test in a mail client confirms the credentials and network path work.
+> **Note:** The page's info banner reminds you: *"You must verify your domain and set up SPF/DKIM for any custom SMTP service."*
 
 ---
 
-## How to Configure a Custom SMTP Relay
+## Configure a Custom SMTP Relay for a Domain
 
-1. Log in to the **GoAdmio Admin Panel**.
+1. Log in to the **GoAdmio Admin Panel** (or User Panel).
 2. Navigate to **Email → Custom SMTP Relay**.
-3. Click **Add Relay** (or **Configure Relay**).
-4. Enter the relay details:
+3. Locate the domain in the list (use **Search** if needed).
+4. Fill in the fields:
 
 | Field | Description | Example |
 |---|---|---|
-| **Relay Host** | The SMTP server hostname or IP | `smtp-relay.brevo.com` |
-| **Port** | SMTP port (587 for STARTTLS, 465 for SSL/TLS) | `587` |
-| **Encryption** | `STARTTLS`, `SSL/TLS`, or `None` | `STARTTLS` |
-| **Username** | SMTP username (often your provider account email) | `your-account@example.com` |
-| **Password** | SMTP password or API key | `xsmtpsib-...` |
-| **From Address** | The envelope sender address | `noreply@example.com` |
-| **From Name** | Display name for outgoing mail | `Example Hosting` |
-| **Require Authentication** | Whether the relay requires AUTH | `Yes` |
-| **Enable for All Domains** | Apply the relay server-wide | `Yes` |
+| **SMTP Hostname** | The provider's SMTP host. | `smtp-relay.brevo.com` |
+| **SMTP Username** | The SMTP username. | `your-account@example.com` |
+| **SMTP Password** | The SMTP password or API key. | `xsmtpsib-...` |
+| **SMTP Port** | The SMTP port. | `587` |
+| **Active** | Enable the relay for this domain. | ✅ |
 
-5. Click **Save**.
+5. Each field saves automatically when you leave it.
+6. Send a test message from an address on that domain to confirm delivery.
 
-The relay is applied to Postfix immediately. Outgoing mail from every domain on the server now routes through the relay.
+> **Note:** **SMTP Auth** is read-only (`yes`). Use [Global SMTP Relay](Global-SMTP-Relay) to toggle SMTP authentication on or off server-wide.
+
+---
+
+## Free SMTP Providers
+
+The info banner suggests:
+
+| Provider | Free Allowance | Site |
+|---|---|---|
+| **Brevo** (formerly Sendinblue) | **300 emails/day** | [brevo.com](https://www.brevo.com) |
+| **SendPulse** | **15,000 emails/month** | [sendpulse.com](https://www.sendpulse.com) |
+
+> **Tip:** Both require domain verification and SPF/DKIM setup before sending. See [SPF / DKIM](SPF-DKIM).
 
 ---
 
@@ -96,85 +114,137 @@ The relay is applied to Postfix immediately. Outgoing mail from every domain on 
 
 | Field | Value |
 |---|---|
-| **Relay Host** | `smtp-relay.brevo.com` |
-| **Port** | `587` |
-| **Encryption** | `STARTTLS` |
-| **Username** | Your Brevo account email |
-| **Password** | Your Brevo SMTP key (not your login password) |
+| **SMTP Hostname** | `smtp-relay.brevo.com` |
+| **SMTP Username** | Your Brevo SMTP login (e.g., `xxxxxxx@smtp-brevo.com`) |
+| **SMTP Password** | Your Brevo SMTP key (not your login password) |
+| **SMTP Port** | `587` |
 
-> **Tip:** GoAdmio also has a dedicated Brevo API integration — see [Brevo API](Brevo-API) for per-domain configuration.
+> **Tip:** GoAdmio also has a dedicated Brevo API integration — see [Brevo API](Brevo-API).
 
 ### SendGrid
 
 | Field | Value |
 |---|---|
-| **Relay Host** | `smtp.sendgrid.net` |
-| **Port** | `587` |
-| **Encryption** | `STARTTLS` |
-| **Username** | `apikey` (literally the word "apikey") |
-| **Password** | Your SendGrid API key |
+| **SMTP Hostname** | `smtp.sendgrid.net` |
+| **SMTP Username** | `apikey` (literally the word "apikey") |
+| **SMTP Password** | Your SendGrid API key |
+| **SMTP Port** | `587` |
 
-> **Note:** SendGrid uses the literal string `apikey` as the username. Use your API key as the password.
+> **Note:** SendGrid uses the literal string `apikey` as the username.
 
 ### AhaSend
 
 | Field | Value |
 |---|---|
-| **Relay Host** | `smtp.ahasend.com` |
-| **Port** | `587` |
-| **Encryption** | `STARTTLS` |
-| **Username** | Your AhaSend SMTP username |
-| **Password** | Your AhaSend SMTP password |
-
-> **Tip:** Check AhaSend's dashboard for the exact SMTP hostname and credentials for your account.
+| **SMTP Hostname** | `smtp.ahasend.com` |
+| **SMTP Username** | Your AhaSend SMTP username |
+| **SMTP Password** | Your AhaSend SMTP password |
+| **SMTP Port** | `587` |
 
 ### Amazon SES
 
 | Field | Value |
 |---|---|
-| **Relay Host** | `email-smtp.<region>.amazonaws.com` (e.g., `email-smtp.us-east-1.amazonaws.com`) |
-| **Port** | `587` |
-| **Encryption** | `STARTTLS` |
-| **Username** | SES SMTP username (generated in the SES console) |
-| **Password** | SES SMTP password (generated with the username) |
+| **SMTP Hostname** | `email-smtp.<region>.amazonaws.com` (e.g., `email-smtp.us-east-1.amazonaws.com`) |
+| **SMTP Username** | SES SMTP username (generated in the SES console) |
+| **SMTP Password** | SES SMTP password (generated with the username) |
+| **SMTP Port** | `587` |
 
-> **Note:** SES requires you to verify your sending domain and, for production sending, request a sending limit increase.
+> **Note:** SES requires domain verification and, for production sending, a sending limit increase.
 
 ### Mailgun
 
 | Field | Value |
 |---|---|
-| **Relay Host** | `smtp.mailgun.org` |
-| **Port** | `587` |
-| **Encryption** | `STARTTLS` |
-| **Username** | Your full Mailgun SMTP login (e.g., `postmaster@mg.example.com`) |
-| **Password** | Your Mailgun SMTP password |
+| **SMTP Hostname** | `smtp.mailgun.org` |
+| **SMTP Username** | Your full Mailgun SMTP login (e.g., `postmaster@mg.example.com`) |
+| **SMTP Password** | Your Mailgun SMTP password |
+| **SMTP Port** | `587` |
+
+---
+
+## Status Indicator
+
+The **Status** column shows a colored dot indicating the relay test result:
+
+| Color | Meaning |
+|---|---|
+| 🟢 **Green** | **Success** — the relay accepted the test connection |
+| ⚪ **Blank / other** | Not tested, or the last test failed |
+
+> **Tip:** A green dot confirms the credentials and network path work. If the dot is not green, re-check the host, port, username, and password — and confirm port 587/465 is open.
 
 ---
 
 ## How the Relay Works
 
-When a Custom SMTP Relay is enabled:
+When a Custom SMTP Relay is active for a domain:
 
-1. A user or application sends mail to a local address (e.g., PHP `mail()`, a mail client, or webmail).
-2. Postfix receives the message and, instead of delivering directly to the recipient's mail server, forwards it to the configured relay.
-3. The relay authenticates with the provider, accepts the message, and delivers it to the final recipient.
-4. Delivery reports and bounces are handled by the provider and may be returned to the sender.
+1. A user or application on that domain sends mail (PHP `mail()`, a mail client, or webmail).
+2. Postfix hands the message to the domain's configured SMTP relay.
+3. The relay authenticates with the provider and delivers the message.
+4. Delivery reports and bounces are handled by the provider.
 
-> **Note:** The relay **only affects outgoing mail**. Incoming mail for hosted domains is still delivered directly to GoAdmio's Dovecot. This is the desired behavior for most setups.
+> **Note:** The relay affects **outgoing mail from that domain only**. Incoming mail for hosted domains is still delivered to GoAdmio's Dovecot. Other domains without an active relay continue using direct delivery (or the global relay, if configured).
 
 ---
 
 ## Verify the Relay Is Working
 
-### Send a test message
+1. **Check the Status dot** — should be 🟢 green.
+2. **Send a test message** from an address on that domain to an external recipient (e.g., Gmail).
+3. **Inspect the headers** — the relay provider should appear as the sending server.
+4. **Check SPF / DKIM / DMARC** — all three should show **PASS** in the received message's authentication results.
 
-From a hosted account, send an email to an external address (e.g., a Gmail account). Check:
-
-- The message arrives (not in spam)
-- The headers show the relay provider as the sending server
+> **Tip:** Send a test to a service like `check-auth@verifier.port25.com` for a detailed authentication report.
 
 ### Check the mail log
 
-```bash
-tail -f /var/log/maillog
+    tail -f /var/log/maillog
+
+Look for the relay host in the log (e.g., `relay=smtp-relay.brevo.com[...]:587`) and a successful handoff.
+
+---
+
+## Relay vs. Other SMTP Settings
+
+| Setting | Scope | Where |
+|---|---|---|
+| **Custom SMTP Relay** | **Per domain** — each domain can use its own SMTP provider | This page |
+| **Global SMTP Relay** | Server-wide relay and SMTP Auth toggle | [Global SMTP Relay](Global-SMTP-Relay) |
+| **Roundcube Global SMTP** | Webmail (Roundcube) for all users | [Roundcube Global SMTP](Roundcube-Global-SMTP) |
+| **Roundcube Custom SMTP** | Webmail (Roundcube) per user/domain | [Roundcube Custom SMTP](Roundcube-Custom-SMTP) |
+| **Brevo API** | Per-domain send via Brevo API | [Brevo API](Brevo-API) |
+
+> **Note:** Use **Custom SMTP Relay** when different domains need different providers. Use **Global SMTP Relay** when one provider should serve the whole server.
+
+---
+
+## Disable the Relay for a Domain
+
+1. Open **Email → Custom SMTP Relay**.
+2. Locate the domain.
+3. Toggle **Active** off.
+
+The domain returns to direct delivery through Postfix (or the global relay, if one is configured).
+
+> **Warning:** Direct delivery on port 25 only works if your hosting provider allows outbound port 25. Many do not. If you disable the relay and mail stops delivering, re-enable it or check with your provider.
+
+---
+
+## Related
+
+- [Global SMTP Relay](Global-SMTP-Relay) — server-wide relay and SMTP Auth toggle
+- [Roundcube Global SMTP](Roundcube-Global-SMTP)
+- [Roundcube Custom SMTP](Roundcube-Custom-SMTP)
+- [Brevo API](Brevo-API)
+- [SPF / DKIM](SPF-DKIM)
+- [DNS Manager](DNS-Manager)
+- [Restart Mail](Restart-Mail)
+- [Undelivered Emails](Undelivered-Emails)
+- [Outgoing Email Sending Limits](Outgoing-Email-Limits)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script relay changes? See the [Command Reference](Command-Reference) — `/go/checkmail` verifies mail connectivity.*
