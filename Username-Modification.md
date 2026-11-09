@@ -12,7 +12,6 @@ Every hosting account in GoAdmio has a **system username** — the Linux user th
 
 **Username Modification** changes that username. This is a deeper operation than changing the primary domain, because the username is tied to:
 
-- The home directory path (usually `/home/<username>`)
 - File ownership across the account's files
 - MySQL user names and grants
 - Email account system users
