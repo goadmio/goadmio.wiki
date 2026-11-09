@@ -50,10 +50,12 @@ The **Bulk Actions** dropdown (top-right) provides account-wide operations:
 |---|---|
 | **Troubleshoot Problems** | Opens the troubleshooting view to diagnose mail delivery issues for a domain. |
 | **Show Email Passwords** | Lists the stored passwords for mailboxes (use with care — sensitive data). |
-| **Create Snapshot** | Creates a backup snapshot of the mail configuration (useful before bulk changes). |
+| **Create Snapshot** | Creates a **full backup of the mail service** — not just configuration, but **all email messages, mailboxes, folders, contacts, and every other item related to email**. Use this before bulk changes or deletions so you can restore everything if needed. |
 | **Send IMAP Configuration to All Users** | Emails IMAP/SMTP client settings to every mailbox owner, so they can configure Outlook, Thunderbird, or a phone. |
 
 > **Warning:** **Show Email Passwords** reveals mailbox passwords. Use it only when necessary and never share the output.
+
+> **Tip:** **Create Snapshot** is the mail-side equivalent of a full backup. It captures **everything related to email** — every mailbox, every message, every folder, contacts, and the mail configuration. It is your safety net before deleting mailboxes, changing mail settings, or performing bulk operations.
 
 ---
 
@@ -115,7 +117,7 @@ The **Action** dropdown for each mailbox offers:
 | **Change Password** | Set a new password for the mailbox. |
 | **Delete** | Delete the mailbox (removes the account and its messages). |
 | **Contacts** | Open the mailbox's address book — see [Contacts](Contacts). |
-| **Restore Snapshot** | Restore the mailbox from a previously created snapshot. |
+| **Restore Snapshot** | Restore the mailbox from a previously created snapshot — including its **messages, folders, contacts, and settings**. |
 | **Troubleshoot Problems** | Diagnose delivery/login issues for this mailbox. |
 
 > **Warning:** **Delete** is destructive — the mailbox and its stored messages are removed. Create a snapshot first if you may need to restore it (see **Create Snapshot** in Bulk Actions).
