@@ -8,13 +8,13 @@ Location: **Admin Panel → Restart Services → HTTP Server (Apache)**
 
 ## Overview
 
-Restarting Apache applies pending configuration changes and recovers the service if it has stopped or is misbehaving. GoAdmio shows a simple confirmation dialog before performing the restart — no parameters, no options.
+Restarting Apache applies pending configuration changes and recovers the service if it has stopped or is misbehaving. The page presents a simple button — clicking it restarts the service immediately.
 
-The page presents a single prompt:
+The page shows:
 
 > *"Are you sure you wish to restart this service?"*
 
-with a **Yes** button. Clicking **Yes** triggers an immediate restart of the `httpd` service.
+with a **Yes** button. Clicking **Yes** runs the restart right away.
 
 > **Note:** Restarting Apache briefly interrupts web traffic (typically a few seconds). On a busy production server, prefer restarting during low-traffic hours.
 
@@ -24,8 +24,8 @@ with a **Yes** button. Clicking **Yes** triggers an immediate restart of the `ht
 
 | Element | Description |
 |---|---|
-| **Prompt** | A confirmation message asking you to confirm the restart. |
-| **Yes** | The submit button. Clicking it runs the restart action. |
+| **Prompt** | A message asking you to confirm the restart: *"Are you sure you wish to restart this service?"* |
+| **Yes** | The submit button. Clicking it restarts Apache immediately. |
 
 That is the whole page — there are no fields, no options, and no additional settings.
 
@@ -35,10 +35,9 @@ That is the whole page — there are no fields, no options, and no additional se
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Restart Services → HTTP Server (Apache)**.
-3. Confirm the prompt: *"Are you sure you wish to restart this service?"*
-4. Click **Yes**.
+3. Click **Yes**.
 
-GoAdmio restarts the `httpd` service. All websites on the server are briefly unavailable during the restart.
+Apache restarts immediately. All websites on the server are briefly unavailable during the restart.
 
 > **Tip:** If you only changed the web configuration and do not need a full restart, consider rebuilding the config instead — see [Rebuild Web Config](Rebuild-Config) (`/go/conf`). A rebuild is usually faster and does not drop existing connections.
 
