@@ -54,6 +54,7 @@ GoAdmio copies the entire `www` directory of the source domain into the destinat
 | Item | Copied? | Notes |
 |---|---|---|
 | **Files and folders in `/www`** | ✅ Yes | The entire web root of the source domain. |
+| **Hidden files (e.g., `.htaccess`)** | ✅ Yes | Dotfiles are copied along with the rest of the content. |
 | **File permissions** | ✅ Yes | Preserved during the copy. |
 | **Databases** | ❌ No | Use [Copy MySQL Database](Copy-MySQL-Database) separately. |
 | **Email accounts** | ❌ No | Configured separately. |
@@ -81,7 +82,6 @@ GoAdmio copies the entire `www` directory of the source domain into the destinat
 | Destination site shows a blank page | Config file still points to the source database | Update the config file with the destination's database details |
 | Permission errors on the destination | File ownership not updated | Run `/go/fix domain.com` — see [Fix Permissions](Fix-Permissions) |
 | Copy fails or times out | Very large site (many GB) | Run during low-traffic hours; watch [Process Monitor](Process-Monitor) |
-| Some files missing | Hidden files (e.g., `.htaccess`) may not be copied | Check with [File Manager](File-Manager); copy manually if needed |
 | Destination site redirects to source | Hard-coded URLs in the site's config or database | Update the site's URL setting in its config and database |
 
 > **Tip:** If the copied site still redirects to the source domain, check the site's URL in its database (e.g., `wp_options` table for WordPress) — see [phpMyAdmin](phpMyAdmin).
