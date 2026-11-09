@@ -1,6 +1,6 @@
 # Install Free SSL Certificate
 
-This page explains how to install a **free SSL certificate** in GoAdmio using **Let's Encrypt**. You can issue a certificate for a **single domain** or for **all domains** on the server in one operation.
+This page lets you install a free **Let's Encrypt** SSL certificate for a single domain — or for **all domains** on the server at once.
 
 Location: **Admin Panel → Security → Install Free SSL Certificate**  
 Location (User Panel): **Security → Install Free SSL Certificate**
@@ -14,7 +14,7 @@ GoAdmio uses **Let's Encrypt** to issue free, trusted SSL/TLS certificates. Once
 You can install a certificate:
 
 - **Per domain** — issue and install for one domain at a time
-- **For all domains** — issue and install for every domain on the server in one run
+- **For all domains** — issue and install for every domain on the server in one operation
 
 > **Note:** Let's Encrypt certificates are valid for **90 days** and renew automatically where auto-renewal is enabled. See [Check SSL Certificate](Check-SSL-Certificate) to verify status.
 
@@ -39,9 +39,9 @@ Before installing a certificate:
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Security → Install Free SSL Certificate**.
-3. In **Domain**, enter or select the domain — e.g., `bedorandsheroq.net`.
-4. In **Type**, select **Let's Encrypt**.
-5. Click **Install** / **Issue**.
+3. Select the **Domain** from the dropdown (e.g., `bedorandsheroq.net`).
+4. Leave **Type** as **Let's Encrypt**.
+5. Click **Install**.
 
 GoAdmio requests the certificate, validates the domain, and installs it. On success, the site is served over HTTPS.
 
@@ -57,28 +57,29 @@ If enabled for the account:
 
 ---
 
-## Install for All Domains
+## Form Fields
 
-To issue and install certificates for **every domain** on the server:
+| Field | Description | Notes |
+|---|---|---|
+| **Domain** | The domain to issue the certificate for. | Select from the dropdown. |
+| **Type** | The certificate authority / type. | Only **Let's Encrypt** is available on this page. |
 
-1. Log in to the **GoAdmio Admin Panel**.
-2. Navigate to **Security → Install Free SSL Certificate**.
-3. Choose the **All Domains** option (or run the bulk install action).
-4. In **Type**, select **Let's Encrypt**.
-5. Confirm and start the installation.
-
-> **Warning:** Bulk issuance sends many validation requests at once. If DNS or the resolver is slow, some domains may fail validation — re-run for the failed ones, or reset the resolver first (see [Resolver Configuration](Resolver-Configuration)).
+> **Tip:** If your GoAdmio version also offers a paid/imported certificate, that is handled on the [Install Paid SSL Certificate](Install-Paid-SSL) page. This page covers **Let's Encrypt** only.
 
 ---
 
-## Form Fields
+## Install for All Domains
 
-| Field | Description |
-|---|---|
-| **Domain** | The domain to issue the certificate for (e.g., `bedorandsheroq.net`). |
-| **Type** | The certificate authority / type. Select **Let's Encrypt** for a free certificate. |
+To issue and install certificates for **every domain** on the server in one operation:
 
-> **Tip:** If your GoAdmio version offers additional types (e.g., a paid/imported certificate), those are handled on the [Install Paid SSL Certificate](Install-Paid-SSL) page. This page covers **Let's Encrypt** only.
+1. Log in to the **GoAdmio Admin Panel**.
+2. Navigate to **Security → Install Free SSL Certificate**.
+3. Click **Install an SSL Certificate for All Domains** at the top of the page.
+4. Confirm if prompted.
+
+GoAdmio issues a certificate for each domain that meets the prerequisites.
+
+> **Warning:** Bulk issuance sends many validation requests at once. If DNS or the resolver is slow, some domains may fail validation — re-run for the failed ones, or reset the resolver first (see [Resolver Configuration](Resolver-Configuration)).
 
 ---
 
@@ -99,6 +100,7 @@ To issue and install certificates for **every domain** on the server:
 | Validation fails | Port 80 blocked or redirecting | Allow HTTP validation; temporarily disable forced HTTPS |
 | Slow / intermittent failures | DNS resolver slow or rate-limited | Reset resolver — see [Resolver Configuration](Resolver-Configuration) |
 | Certificate not active after install | Web server not reloaded | Rebuild config — see [Rebuild Web Config](Rebuild-Config) |
+| Renewal fails | Domain no longer resolves to the server | Fix DNS; the certificate cannot be renewed until DNS is correct |
 
 > **Tip:** Let's Encrypt rate-limits repeated failed requests. Fix the underlying DNS/HTTP issue before retrying, rather than re-running repeatedly.
 
@@ -106,12 +108,12 @@ To issue and install certificates for **every domain** on the server:
 
 ## Related
 
-- [Check SSL Certificate](Check-SSL-Certificate)
-- [Install Paid SSL Certificate](Install-Paid-SSL)
-- [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS)
-- [DNS Manager](DNS-Manager)
-- [Resolver Configuration](Resolver-Configuration)
-- [Rebuild Web Config](Rebuild-Config)
+- [Check SSL Certificate](Check-SSL-Certificate) — view expiry and status
+- [Install Paid SSL Certificate](Install-Paid-SSL) — install a purchased certificate
+- [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS) — force HTTPS
+- [DNS Manager](DNS-Manager) — DNS records for the domain
+- [Resolver Configuration](Resolver-Configuration) — reset the DNS resolver
+- [Rebuild Web Config](Rebuild-Config) — reload the web server
 - [Command Reference](Command-Reference)
 
 ---
