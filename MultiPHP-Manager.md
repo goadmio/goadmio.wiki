@@ -88,14 +88,6 @@ This page applies changes **immediately via AJAX** — there is **no Save button
 
 ---
 
-## After Changing
-
-- **Rebuild configuration:** If PHP-FPM was enabled or disabled, rebuild the web config — see [Rebuild Web Config](Rebuild-Config) (`/go/conf`).
-- **Restart PHP-FPM:** Restart the affected PHP-FPM service — see [Restart PHP-FPM](Restart-PHP-FPM).
-- **Verify:** Load the site and confirm it runs on the intended PHP version.
-
----
-
 ## Related
 
 - [PHP Manager](PHP-Manager) — install, remove, and set the default PHP version
