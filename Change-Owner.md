@@ -1,6 +1,6 @@
 # Change Owner
 
-This page explains the **Change Owner** feature in the GoAdmio Admin Panel. It reassigns a hosting account from one owner to another — typically from the root admin to a reseller, from one reseller to another, or from a reseller back to root.
+This page explains the **Change Owner** screen in the GoAdmio Admin Panel. It lets you reassign a hosting account from one **reseller** (owner) to another — useful when moving accounts between resellers, consolidating ownership, or transferring an account to a different customer.
 
 Location: **Admin Panel → Resellers → Change Owner**
 
@@ -8,123 +8,113 @@ Location: **Admin Panel → Resellers → Change Owner**
 
 ## Overview
 
-Every hosting account in GoAdmio has an **owner** — the user that manages it. The owner is usually one of:
+Every hosting account on the server has an **owner** — the reseller or admin account that created it and manages it. **Change Owner** lists every account with its current owner and lets you reassign the ownership to a different reseller.
 
-- **root** — the server administrator (direct customer of the host)
-- A **reseller** — a user with permission to create and manage accounts under their own brand
+Use this page when you want to:
 
-The **Change Owner** page lets you reassign an account to a different owner. This is used when:
+- Move accounts from one reseller to another
+- Consolidate accounts under a single reseller
+- Transfer ownership when a reseller is decommissioned
+- Reassign accounts that have no owner (unassigned)
 
-- A direct customer becomes a reseller and should own their own accounts
-- An account is being transferred from one reseller to another
-- A reseller's account is being moved back to root (e.g., reseller closed their business)
-- You are reorganizing accounts across resellers for billing or management reasons
-
-> **Note:** Changing the owner does **not** change the account's username, primary domain, files, databases, or email. It only changes which reseller/admin owns and manages the account going forward.
+> **Note:** Changing the owner changes **who manages** the account and which reseller quota the account counts against. It does **not** change the account's resource limits or content. For those, use [Modify Account](Modify-Account).
 
 ---
 
-## What "Owner" Means
+## What the Page Shows
 
-The **owner** controls:
+The table lists every hosting account on the server:
 
-- Which panel the account appears under (reseller's account list vs. root's list)
-- Who can create, modify, suspend, or terminate the account
-- Which packages the account can use (reseller packages are typically separate from root packages)
-- Which nameservers the account's DNS zones use (if the reseller has custom nameservers)
-- Whose branding appears on the account's User Panel (if resellers use custom themes)
+| Column | Description |
+|---|---|
+| **Domain** | The account's primary domain (links to the live site). Click to sort. |
+| **Disk Usage** | Disk used / limit (e.g., `31.07 MB / 0 B`, `13.37 GB / Unlimited`). Click to sort. |
+| **Bandwidth Usage** | Bandwidth used / limit. Click to sort. |
+| **Owner** | The current owner (reseller username), e.g., `root`. Click to sort. |
+| **Change Owner** | Action link to reassign the account. |
 
-> **Tip:** The owner is not necessarily the same as the customer who pays for hosting. A reseller can own many customer accounts.
+**Example rows:**
+
+| Domain | Disk Usage | Bandwidth Usage | Owner |
+|---|---|---|---|
+| `bedorandsheroq.net` | 31.07 MB / 0 B | 12.55 MB / 0 B | `root` |
+| `download.goadmio.com` | 585.94 MB / Unlimited | 5 MB / Unlimited | `root` |
+| `gateway.com.eg` | 13.37 GB / Unlimited | 59.89 MB / Unlimited | `root` |
+| `masegypt.com.eg` | 8.62 GB / Unlimited | 6.2 MB / Unlimited | *(blank)* |
+| `mls.eg` | 119.34 GB / Unlimited | 26.23 MB / Unlimited | `root` |
+
+> **Note:** An **Owner** that appears blank means the account has **no owner assigned**. You can assign one via **Change Owner** — see below.
+
+> **Tip:** Use the **Disk Usage** and **Bandwidth Usage** columns to spot accounts that are using a lot of resources before moving them between resellers — a reseller's quota must be able to absorb the account.
 
 ---
 
-## Prerequisites
+## Search for an Account
 
-Before changing the owner of an account:
+Use the **Search** box at the top of the list:
 
-1. The **new owner exists** — root or an existing reseller. See [Create Reseller Account](Create-Reseller-Account).
-2. The **new owner has a package** compatible with the account's current resources. If the account is on a root package, the reseller must have an equivalent package, or the account must be moved to a reseller package first.
-3. The account is **not currently being modified or suspended** by another process.
-4. **You have a backup** of the account, especially if billing or DNS configuration changes with the owner. See [Backup Wizard](Backup-Wizard).
-5. The **customer and the receiving reseller have been notified**.
-
-> **Warning:** Changing the owner can change the account's nameservers (if the reseller uses custom nameservers) and package availability. Plan DNS and package changes together.
+1. Type part of a domain name.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
 
 ---
 
-## How to Change an Account's Owner
+## Sorting
+
+Click any column header to sort:
+
+| Header | Sorts by |
+|---|---|
+| **Domain** | Domain name |
+| **Disk Usage** | Disk space used |
+| **Bandwidth Usage** | Bandwidth used |
+| **Owner** | Owner username |
+
+---
+
+## Change the Owner of an Account
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Resellers → Change Owner**.
-3. Select the **account** you want to reassign (search by domain or username).
-4. Choose the **new owner** from the dropdown (root or a reseller).
-5. If required, select a **package** available to the new owner.
-6. Review the summary.
-7. Confirm.
+3. Locate the account (use **Search** if needed).
+4. Click **Change Owner** on the right of the row.
+5. A list of available owners opens — select the **new owner** (reseller).
+6. Confirm the change.
 
-The account is immediately reassigned. It now appears under the new owner's account list, and the previous owner can no longer manage it.
+The account is reassigned to the new owner. The change appears in the **Owner** column on this page and counts against the new reseller's quota.
+
+> **Note:** Reassigning an account moves it into the new owner's **reseller disk space** and **account creation limit**. If the new owner doesn't have enough quota, the change may be blocked — raise the reseller's limits first (see [Create Reseller Account](Create-Reseller-Account)).
 
 ---
 
-## What Changes
+## Owner Rules
 
-| Item | Changes? | Notes |
-|---|---|---|
-| **Account owner** | ✅ Yes | Replaced with the new owner |
-| **Visibility in panels** | ✅ Yes | The account appears in the new owner's panel |
-| **Package availability** | ⚠️ Depends | The new owner's packages may differ; select one if needed |
-| **Nameservers** | ⚠️ Depends | If the new owner has custom nameservers, DNS may be updated |
-| **Primary domain** | ❌ No | Unchanged |
-| **Username** | ❌ No | Unchanged — see [Username Modification](Username-Modification) |
-| **Files / databases / email** | ❌ No | Unchanged |
-| **SSL certificates** | ❌ No | Unchanged |
-| **Billing** | ⚠️ External | Billing is not managed by GoAdmio; update your billing system separately |
+- **`root`** — the built-in primary reseller (the server administrator). Accounts owned by `root` are managed directly by the admin.
+- **Custom resellers** — accounts owned by a custom reseller count against that reseller's disk space and account limit.
+- **No owner (blank)** — the account is unassigned. Assign an owner so it is properly managed and counted.
 
-> **Warning:** If the new owner uses **different nameservers** than the old owner, GoAdmio may update the account's DNS zones to use the new nameservers. Confirm the DNS outcome after the change and verify with [DNS Manager](DNS-Manager) and [Track DNS](Track-DNS).
+> **Tip:** If an account is unassigned, it may not count against any reseller's quota — which can cause quota mismatches. Assign it to a reseller (or to `root`) to keep accounting accurate.
 
 ---
 
 ## After Changing the Owner
 
-| Task | Why |
-|---|---|
-| **Verify the new owner sees the account** | Log in as the new owner and confirm the account is listed |
-| **Confirm the old owner no longer sees it** | Log in as the old owner and confirm the account is gone |
-| **Verify DNS if nameservers changed** | Use [DNS Manager](DNS-Manager) and [Track DNS](Track-DNS) |
-| **Confirm the package is correct** | The new owner's package limits should match the intended plan |
-| **Verify the website and email** | Test end-to-end; DNS or package changes may affect delivery |
-| **Update the customer's control panel URL** | If the new owner uses a custom panel URL or branding |
-| **Update billing and CRM** | GoAdmio does not manage billing; update your systems separately |
-| **Notify the customer** | Inform them of the new ownership and any change to their panel access |
+- **Verify:** Confirm the account's **Owner** column updates to the new reseller.
+- **Check quotas:** Confirm the new owner's disk space and account limit still cover their assigned accounts. See [Create Reseller Account](Create-Reseller-Account).
+- **Notify:** If applicable, inform the old and new owners that the account has been reassigned.
+- **Account access:** The new owner can now manage the account according to their permissions.
 
 ---
 
-## Related Pages
+## Related
 
-- [Create Reseller Account](Create-Reseller-Account) — create the reseller to whom you will assign accounts
-- [List Accounts](List-Accounts) — see all accounts and their current owner
-- [Web Hosting Customers](Web-Hosting-Customers) — view accounts grouped by customer/owner
-- [Add/Modify Packages](Add-Modify-Packages) — create packages available to the new owner
-- [Modify Account](Modify-Account) — change the account's package or limits
-- [DNS Manager](DNS-Manager) — verify DNS after a nameserver change
-- [Create Reseller Account](Create-Reseller-Account) — reseller privileges and nameservers
-- [Notification Settings](Notification-Settings) — alerts for ownership changes
+- [Create Reseller Account](Create-Reseller-Account) — reseller accounts and quotas
+- [List Accounts](List-Accounts) — all accounts and usage
+- [Modify Account](Modify-Account) — account settings and limits
+- [Terminate Accounts](Terminate-Accounts) — remove accounts
+- [Web Hosting Customers](Web-Hosting-Customers) — customer profiles and expiry
+- [Command Reference](Command-Reference)
 
 ---
 
-## Troubleshooting
-
-| Problem | Likely cause | Solution |
-|---|---|---|
-| "Package not available" | The new owner does not have a matching package | Create a package for the new owner, or move the account to an available one |
-| Account disappears from the old owner's panel but not visible to new owner | Panel cache or login issue | Log out and back in as the new owner; refresh the list |
-| DNS stops resolving after ownership change | New owner uses different nameservers | Verify nameservers in [DNS Manager](DNS-Manager); update the registrar if needed |
-| Website or email breaks after the change | Package limits or DNS change | Check the package and DNS; run [Fix Permissions](Fix-Permissions) if needed |
-| New owner cannot manage the account | Reseller privileges insufficient | Check reseller privileges in [Create Reseller Account](Create-Reseller-Account) or reseller settings |
-| Customer cannot log in to User Panel | Panel URL or branding changed with the new owner | Provide the new login URL |
-| Billing not updated | Billing is external to GoAdmio | Update your billing system manually |
-| Change fails silently | Account is currently locked or suspended by another process | Wait, then retry; check [Service Status](Service-Status) |
-
----
-
-*Last updated: 2026-11-08*
+*Need to script owner changes? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
