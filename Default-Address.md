@@ -1,6 +1,6 @@
 # Default Address
 
-This page explains the **Default Address** (also called a **catch-all address**) in GoAdmio. It defines where the server delivers email sent to **invalid or non-existent** addresses on a domain.
+This page explains the **Default Address** (catch-all) feature in GoAdmio. It lets you catch **all unrouted email** sent to a domain and forward it to a mailbox of your choice — so messages to invalid or misspelled addresses are not lost.
 
 Location: **Admin Panel → Email → Default Address**  
 Location (User Panel): **Email → Default Address**
@@ -9,110 +9,136 @@ Location (User Panel): **Email → Default Address**
 
 ## Overview
 
-A **default address** catches all email sent to a domain that does not match an existing mailbox. For example, if a sender types `infoo@example.com` instead of `info@example.com`, the message is delivered to the domain's default address instead of bouncing back [citation:2][citation:7].
+A **default address** (also called a **catch-all**) is a fallback mailbox for a domain. When a message arrives for an address that **does not exist** on that domain (e.g., `sales@example.com` when no `sales` mailbox was created), the default address catches it and forwards it to the mailbox you specify.
 
-This is useful for:
+This is useful when:
 
-- **Preventing lost email** due to typos or outdated addresses
-- **Catching misdirected mail** intended for a person or department
-- **Consolidating** all unrouted mail into one monitored inbox
+- A sender mistypes an address (e.g., `suport@example.com` instead of `support@example.com`)
+- A former employee's mailbox was deleted but people still email them
+- You want a safety net for aliases you forgot to create
 
-> **Warning:** Catch-all addresses are a well-known spam magnet. Spammers routinely send mail to random addresses at a domain (e.g., `admin@`, `sales@`, `test@`). If you forward all unrouted mail to a real inbox, that inbox will receive a significant amount of spam [citation:2][citation:15]. Use this feature only if you can manage the volume, or prefer specific [Forwarders](Forwarders) instead.
+The page explains it simply: *"Catch any email that is sent to an invalid email address for your domain."*
+
+> **Note:** The default address applies **per domain** and forwards to **one** mailbox. To forward **specific** addresses to **different** destinations, use [Forwarders](Forwarders) instead.
 
 ---
 
 ## What the Page Shows
 
+The page has a single form with two fields:
+
 | Field | Description |
 |---|---|
-| **Domain** | The domain whose default address is being configured |
-| **Current Setting** | The active catch-all behaviour (Discard, Forward, etc.) |
-| **Actions** | Change the default address configuration |
+| **Domain** | The domain whose unrouted mail you want to catch. Select the domain from the dropdown. |
+| **Forward to Email Address** | The mailbox that will receive all unrouted mail for the selected domain. |
+
+A **Save** button applies the setting.
+
+> **Tip:** The heading on the page — *"Send all unrouted email for the following domain:"* — confirms that the setting is **per domain**. Changing the **Domain** dropdown lets you configure a different catch-all for each domain.
 
 ---
 
-## Default Address Options
+## Configure a Default Address
 
-GoAdmio's Default Address page mirrors the cPanel interface and typically offers these options [citation:2][citation:7]:
+### Via the Admin Panel
 
-### Discard with Error Message
-
-Rejects the email at SMTP time and returns a failure message to the sender. You can customize the error text (e.g., "No such user here").
-
-> **Tip:** This is the safest option if you do not want a catch-all. The sender knows the address is invalid, and you do not accumulate spam.
-
-### Forward to Email Address
-
-Forwards all unrouted mail to a specified mailbox (e.g., `catchall@example.com` or a personal address).
-
-> **Warning:** This is the most common cause of spam floods. If you choose this, monitor the destination mailbox and enable spam filtering (see [Spam Filters](Spam-Filters) or [IP Spam Filter](IP-Spam-Filter)).
-
-### Discard (Silently)
-
-Deletes unrouted mail without notifying the sender.
-
-> **Warning:** Not recommended — the sender will never know their message failed, and you will never see legitimate mail sent to a mistyped address [citation:2].
-
-### Advanced Options
-
-Depending on your GoAdmio version, additional options may include:
-
-| Option | Behaviour |
-|---|---|
-| **Forward to system account** | Delivers to the account's system user mailbox |
-| **Pipe to a Program** | Sends the message to a script for custom processing |
-
----
-
-## How to Configure a Default Address
-
-1. Log in to the **GoAdmio Admin Panel** (or User Panel).
+1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Email → Default Address**.
-3. Select the **domain** you want to configure.
-4. Choose the handling method:
-   - **Discard with error message** (recommended for most domains)
-   - **Forward to email address** (enter the destination address)
-   - **Discard silently** (not recommended)
-5. Click **Change** (or **Save**).
+3. From the **Domain** dropdown, select the domain to configure.
+4. In **Forward to Email Address**, enter the mailbox that should receive the unrouted mail (e.g., `catchall@example.com`, or a personal address).
+5. Click **Save**.
 
-The setting takes effect immediately.
+### Via the User Panel
+
+If enabled for the account:
+
+1. Log in to the **User Panel**.
+2. Navigate to **Email → Default Address**.
+3. Follow the same steps as above.
+
+> **Note:** Feature availability in the User Panel depends on the account's package and the admin's permission settings.
 
 ---
 
-## Related Commands
+## How It Works
 
-| Command | Purpose |
+When mail arrives for the domain:
+
+| Scenario | What happens |
 |---|---|
-| `/go/mailtop` | Identify the most active email accounts, useful for spotting spam floods to a catch-all [citation:6] |
-| `/go/undelivered` | Manage undelivered and bounced mail |
-| `/go/mailpwd` | Bulk change email account passwords [citation:3] |
+| **A real mailbox exists** (e.g., `info@example.com`) | Delivered to that mailbox normally. The default address is not involved. |
+| **A forwarder exists** (e.g., `support@example.com` → `help@example.com`) | Follows the forwarder. The default address is not involved. |
+| **No mailbox or forwarder exists** (e.g., `nonexistent@example.com`) | **Forwarded to the default address**, if one is set. If no default address is set, the message is **rejected/bounced**. |
+
+> **Note:** The default address is a **last resort**. It only handles mail that no other mailbox or forwarder claims.
 
 ---
 
-## Related Pages
+## Disable the Default Address
 
-- [Email Accounts](Email-Accounts) — create and manage real mailboxes
-- [Forwarders](Forwarders) — forward specific addresses (preferred alternative to catch-all)
-- [Autoresponders](Autoresponders) — automatic replies
-- [IP Spam Filter](IP-Spam-Filter) — filter spam by source IP
-- [SPF / DKIM](SPF-DKIM) — email authentication
-- [Undelivered Emails](Undelivered-Emails) — manage bounced mail
-- [Spammers](Spammers) — detect accounts sending spam
-- [Service Status](Service-Status) — verify mail services are running
+To stop catching unrouted mail for a domain:
+
+1. Open **Email → Default Address**.
+2. Select the **Domain**.
+3. **Clear** the **Forward to Email Address** field.
+4. Click **Save**.
+
+Once cleared, unrouted mail for that domain is **rejected** and the sender receives a **bounce** — the same behavior as having no catch-all.
+
+> **Tip:** Disable the catch-all if it starts collecting too much spam. See **Catch-all Risks** below.
 
 ---
 
-## Troubleshooting
+## Catch-all Risks
 
-| Problem | Likely cause | Solution |
+A catch-all is convenient, but it has downsides:
+
+| Risk | Why it happens |
+|---|---|
+| **Spam magnet** | Spammers often guess or randomly generate addresses. A catch-all accepts all of them, so spam that would have bounced now lands in your mailbox. |
+| **Increased storage** | Every spam message and every typo goes to one mailbox. A single catch-all can consume a lot of disk space quickly. |
+| **Harder to spot typos** | If a sender mistypes an address, the mail is silently caught — you never learn that your published address is wrong or that someone is emailing the wrong place. |
+| **Phishing and malware** | A catch-all receives mail intended for non-existent addresses, which can include targeted phishing or malware. |
+
+> **Warning:** On high-traffic or public-facing domains, a catch-all often collects **more spam than legitimate mail**. Monitor the catch-all mailbox regularly, and disable it if it becomes a spam sink.
+
+---
+
+## Best Practices
+
+- **Use a dedicated mailbox** for the catch-all — e.g., `catchall@example.com` — rather than your personal or primary admin inbox.
+- **Monitor the catch-all** regularly. Review and clean it, especially if you see spam growth.
+- **Prefer specific forwarders** over a catch-all when you know which addresses matter. See [Forwarders](Forwarders).
+- **Keep SPF/DKIM correct** so forwarded mail is not rejected downstream. See [SPF / DKIM](SPF-DKIM).
+- **Combine with spam filtering** — see [IP Spam Filter](IP-Spam-Filter) and [Email Content Filtering](Email-Content-Filtering).
+- **Re-check after migrations** — a catch-all left over from an old setup may collect mail that should be routed elsewhere.
+
+---
+
+## Default Address vs. Forwarders
+
+| Feature | Default Address (Catch-all) | Forwarders |
 |---|---|---|
-| Default address inbox flooded with spam | Catch-all forward enabled on a public domain | Switch to **Discard with error message**, or use specific [Forwarders](Forwarders) instead |
-| Legitimate email not reaching the catch-all | Domain forwarder overrides the default address | Check [Forwarders](Forwarders) — a forwarder for that address takes precedence [citation:2] |
-| Sender does not receive a bounce | Default address set to silent discard | Change to **Discard with error message** |
-| Cannot set a default address | Feature disabled for the domain or account | Check package permissions in [Add/Modify Packages](Add-Modify-Packages) |
-| Default address set but email still bounces | Mail routing misconfigured, or domain not local | Verify MX records in [DNS Manager](DNS-Manager); check mail exchanger mode in [Modify Account](Modify-Account) |
-| Catch-all mailbox fills disk | No quota, or spam accumulation | Set a quota on the destination mailbox; enable spam filtering |
+| **Scope** | All unrouted mail for the domain | Specific addresses |
+| **Destination** | One mailbox | One or more destinations, per address |
+| **Trigger** | Mail to **non-existent** addresses | Mail to **specific** addresses you define |
+| **Use case** | Safety net for typos | Routing a known address to another mailbox |
+
+> **Tip:** Use **both**: specific forwarders for known addresses, and a default address as a safety net for everything else.
 
 ---
 
-*Last updated: 2026-11-08*
+## Related
+
+- [Email Accounts](Email-Accounts) — create and manage mailboxes
+- [Forwarders](Forwarders) — route specific addresses to destinations
+- [Autoresponders](Autoresponders) — automatic replies
+- [Undelivered Emails](Undelivered-Emails) — inspect and clean bounced mail
+- [IP Spam Filter](IP-Spam-Filter) — spam blocking
+- [Email Content Filtering](Email-Content-Filtering) — content-based filtering
+- [SPF / DKIM](SPF-DKIM) — mail authentication
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script default-address changes? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
