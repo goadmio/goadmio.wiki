@@ -45,7 +45,7 @@ The result is a fully working help desk system, ready for support tickets.
 
 Before installing osTicket:
 
-1. **A domain** is set up on the account — see [Create New Account](Create-New-Account) or [Addon Domains](Addon-Domains).
+1. **A domain** is set up on the account — see [Create Account](Create-Account) or [Addon Domains](Addon-Domains).
 2. **DNS points to the server** — the domain resolves to the GoAdmio server. See [DNS Manager](DNS-Manager) and [Track DNS](Track-DNS).
 3. **The document root exists** — usually `www/<domain>` — see [Change Document Root](Change-Document-Root).
 4. **The domain is not suspended** — see [Suspend Account](Suspend-Account).
