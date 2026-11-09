@@ -1,6 +1,6 @@
 # Database Map Tool
 
-This page explains the **Database Map Tool** in GoAdmio. It lets you assign ownership of existing MySQL/MariaDB databases and database users to a specific hosting account — without renaming or recreating them.
+This page shows every MySQL/MariaDB database on the server, its size, and its current owner. It lets you reassign a database from one owner to another — useful when moving databases between accounts, correcting ownership after a migration, or cleaning up databases owned by `root`.
 
 Location: **Admin Panel → Databases → Database Map Tool**
 
@@ -8,70 +8,90 @@ Location: **Admin Panel → Databases → Database Map Tool**
 
 ## Overview
 
-Every database in GoAdmio is normally created with a **username prefix** tied to the hosting account that created it (e.g., `accountname_dbname`). This prefix enforces ownership: the database appears in that account's [MySQL Databases](MySQL-Databases) page, and the account can manage it.
+The **Database Map Tool** provides a complete list of all databases on the server with:
 
-Sometimes a database exists **without** a proper account mapping — for example:
+- The **database name**
+- Its **size** on disk
+- The **owner** (either `root` or a hosting account)
+- A **Change Owner** action for each database
 
-- A database was created manually via the CLI and has no GoAdmio record
-- A database was restored from a backup created on another server
-- A database was migrated from cPanel and its prefix does not match any local account
-- An account was renamed, or its databases were moved between accounts
-- A database owner needs to be changed without dropping and recreating the database
+Use this page to:
 
-The **Database Map Tool** solves this by letting you **map** an existing database and its users to an account. Once mapped, the database appears in that account's MySQL Databases page, and the account owner can manage it as if it had been created there.
+- See which account owns each database
+- Identify databases owned by `root` (often a sign they were created manually or by a migration)
+- Reassign a database to the correct hosting account
+- Audit database ownership across the server
 
-> **Note:** The Database Map Tool does **not** rename databases or users. It only creates the **ownership mapping** that GoAdmio uses to determine which account controls the database. The actual database name and username remain unchanged.
+> **Note:** Changing ownership updates which account the database belongs to. It does **not** change the database content, users, or permissions beyond the owner mapping. For user-level grants, use [MySQL Databases](MySQL-Databases).
 
 ---
 
 ## What the Page Shows
 
-| Field / Column | Description |
-|---|---|
-| **Account** | The hosting account to which you want to assign ownership |
-| **Database** | The existing database name (without the account prefix) |
-| **Database User** | The existing database user to associate with the account |
-| **Type** | The database type (MySQL/MariaDB) |
-| **Map** | Apply the mapping |
-| **Status / Output** | Result of the mapping operation |
+The table lists every database with:
 
-> **Tip:** The **Database** and **Database User** fields accept the **full existing name**, not a prefixed version. The tool maps the existing resource to the account; it does not add a prefix.
+| Column | Description |
+|---|---|
+| **Database Name** | The name of the database. Clicking it opens the **Change Owner** view for that database. Click header to sort. |
+| **Size** | The disk size used by the database (e.g., `11.71 GB`, `35.02 MB`). Click header to sort. |
+| **Owner** | The current owner. Displayed as `root` or as `domain (username)` (e.g., `emamazoz.com (emamazoz)`). |
+| **Change Owner** | A link to reassign the database to a different owner. |
+
+**Example rows:**
+
+| Database Name | Size | Owner |
+|---|---|---|
+| `crm` | 11.71 GB | `root` |
+| `emamazoz1` | 35.02 MB | `emamazoz.com (emamazoz)` |
+| `gateway_em` | 60.13 MB | `gateway.com.eg (gateway.com.eg)` |
+| `mls` | 2.88 GB | `mls.eg (mls.eg)` |
+| `phpmyadmin` | 400 KB | `root` |
+
+The footer shows how many records exist, e.g., *"Showing 12 of 12 records."*
 
 ---
 
-## When to Use the Database Map Tool
+## Search
 
-| Scenario | Use this tool? |
-|---|---|
-| A database was created via CLI and does not appear in any account | ✅ Yes — map it to the correct account |
-| A database was restored from a backup and needs to be visible to an account | ✅ Yes |
-| A database was migrated from cPanel and the prefix does not match a local account | ✅ Yes |
-| You need to transfer database ownership from one account to another | ✅ Yes — map it to the new account |
-| You want to **rename** a database | ❌ No — databases cannot be renamed; create a new one and migrate |
-| You want to create a **new** database | ❌ No — use [MySQL Databases](MySQL-Databases) |
-| You want to **delete** a database | ❌ No — use [MySQL Databases](MySQL-Databases) |
+Use the **Search** box at the top of the list:
 
-> **Warning:** Mapping a database to an account does **not** move the database files. The database remains in the same physical location on disk; only the ownership record changes. Make sure the account has sufficient privileges and that no other account is actively using the database.
+1. Type part of a database name, owner, or size.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
 
 ---
 
-## How to Map a Database to an Account
-
-### Via the Admin Panel
+## Change Database Owner
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Databases → Database Map Tool**.
-3. Select the **Account** you want to assign the database to.
-4. Enter the **Database** name (the full existing name, e.g., `legacy_wp`).
-5. Enter the **Database User** to associate (e.g., `legacy_wpuser`).
-6. Select the **Type** (`MySQL` or `MariaDB`).
-7. Click **Map** (or **Assign**).
+3. Locate the database in the list (use **Search** if needed).
+4. Click **Change Owner** on the right of the row, or click the database name.
+5. A list of available owners opens — select the **new owner** (hosting account or `root`).
+6. Confirm the change.
 
-The database and user are now associated with the selected account. The account owner can manage them from **Databases → MySQL Databases** in the User Panel.
+The database is reassigned to the new owner. The **Owner** column updates to reflect the change.
 
-### Via CLI
+> **Tip:** Databases owned by `root` are typically ones created manually (e.g., via phpMyAdmin or command line) or by a migration. Reassign them to the correct hosting account so they are properly managed and counted against that account's limits.
 
-GoAdmio provides a command-line equivalent for the Database Map Tool. The exact syntax depends on your version; see [Command Reference](Command-Reference). The general form is:
+---
 
-```bash
-/go/dbmap <account> <database> <database_user> [type]
+## Why Ownership Matters
+
+- **Quota and management:** A database owned by a hosting account is managed through that account's panel and counts against its limits (see [Add/Modify Packages](Add-Modify-Packages)).
+- **Backups:** Backups and restores often use the owner mapping to decide which account a database belongs to — see [Backup Wizard](Backup-Wizard).
+- **Security:** Databases owned by `root` bypass account-level restrictions. Reassigning them to the correct account keeps permissions consistent.
+
+> **Warning:** Reassigning a database does **not** change the MySQL user grants. If the new owner's application uses a different database user, verify that user has the necessary privileges — see [MySQL Databases](MySQL-Databases).
+
+---
+
+## Related
+
+- [MySQL Databases](MySQL-Databases) — create and manage databases and users
+- [Repair MySQL Database](Repair-MySQL-Database) — fix corrupted tables
+- [MySQL Root Password](MySQL-Root-Password) — change the MySQL root password
+- [Import SQL File](Import-SQL-File) — restore a dump
+- [Copy MySQL Database](Copy-MySQL-Database) — duplicate a database
+- [Add/Modify Packages](Add-Modify-Packages) — database limits per package
+- [Command Reference](Command-Reference)
