@@ -196,3 +196,7 @@ If caching appears to have no effect, verify that pages are **being stored** at 
 4. **Check the bottleneck:** If PHP and MySQL are **not** the bottleneck, caching won't make the site faster. Look at [Apache Status](Apache-Status) (CPU/memory), [Process Monitor](Process-Monitor), [MySQL Databases](MySQL-Databases) (slow queries), large images, and whether a CDN is needed.
 
 > **Note:** The biggest gains come from **high-traffic** pages. A page requested once a day sees little benefit; a page requested thousands of times per hour sees a dramatic reduction in PHP and MySQL load.
+
+---
+
+*Last updated: 2026-11-08*
