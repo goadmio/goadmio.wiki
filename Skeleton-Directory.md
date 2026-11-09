@@ -1,6 +1,6 @@
 # Skeleton Directory
 
-This page explains the **Skeleton Directory** feature in the GoAdmio Admin Panel. It lets you define a set of default files and folders that are automatically copied into every **new** hosting account when it is created.
+This page explains the **Skeleton Directory** feature in the GoAdmio Admin Panel. It defines a template directory whose contents are copied into every new hosting account when it is created.
 
 Location: **Admin Panel → Accounts & Plans → Skeleton Directory**
 
@@ -8,69 +8,100 @@ Location: **Admin Panel → Accounts & Plans → Skeleton Directory**
 
 ## Overview
 
-The **Skeleton Directory** is a template directory on the server. Any files or folders you place inside it are copied into the corresponding locations in a new account's home directory at creation time. This is useful for:
+The **Skeleton Directory** is a template folder on the server (`/var/skeleton`). When you create a new hosting account and enable **Copy Skeleton Files to Home**, GoAdmio copies the contents of this directory into the account's home / `www` directory.
 
-- Placing a default `index.html` or "Coming Soon" page in every new website
-- Deploying a standard `.htaccess` file (e.g., for caching, security headers, or HTTPS redirect)
-- Creating a pre-defined folder structure (e.g., `public_html/assets`, `public_html/uploads`)
-- Adding default `robots.txt`, error pages, or starter scripts
-- Providing a consistent starting point for customers
+This is useful for:
 
-> **Note:** The Skeleton Directory only affects accounts created **after** the files are placed there. It does not modify existing accounts [citation:2][citation:5].
+- Deploying a standard `index.html` or placeholder page to new accounts
+- Shipping default configuration files, `.htaccess` rules, or error pages
+- Pre-populating a standard folder structure for every new site
+- Enforcing house rules (e.g., a default `robots.txt`) across all accounts
+
+> **Note:** The skeleton is only copied when the **Copy Skeleton Files to Home** option is checked during account creation. Existing accounts are **not** affected — only new ones created after the skeleton is populated.
 
 ---
 
 ## What the Page Shows
 
-The Skeleton Directory page typically displays:
+The page explains the skeleton location and provides FTP credentials for managing the directory.
 
-| Item | Description |
+| Field | Description |
 |---|---|
-| **Skeleton Directory Path** | The full filesystem path to the skeleton directory (e.g., `/root/cpanel3-skel` or the GoAdmio equivalent) |
-| **Available Subdirectories** | The folders inside the skeleton directory that map to new account locations (e.g., `public_html`, `public_ftp`) |
-| **File Listing** | The files currently in the skeleton directory |
+| **Path** | `/var/skeleton` — the directory whose contents are used as the template. |
+| **Host** | The FTP host for connecting to the server (e.g., `161.97.154.191`). Read-only. |
+| **Username** | The FTP username for the skeleton account (e.g., `skeleton`). Read-only. |
+| **New Password** | Set or change the password for the skeleton FTP user. |
 
-> **Tip:** The exact path depends on your GoAdmio version and whether the account is owned by root or a reseller. Check the path displayed on the page before adding files.
-
----
-
-## How It Works
-
-When a new hosting account is created (see [Create New Account](Create-New-Account)):
-
-1. GoAdmio creates the account's home directory (e.g., `/home/username`)
-2. It copies the contents of the Skeleton Directory into the matching subdirectories of the new account
-3. Files placed in `public_html` go to the account's web root
-4. Files placed in `public_ftp` go to the account's FTP directory
-5. The copied files are re-owned by the new account's user
-
-> **Warning:** Files in the Skeleton Directory should have standard, web-safe permissions (e.g., `644` for files, `755` for folders). Incorrect permissions can cause new accounts to show errors [citation:10].
+> **Tip:** The explanation banner reads: *"This directory is what will be used as a skeleton for new accounts. For example if you place an `index.html` file in `/var/skeleton`, and then setup a new account, that account will have a copy of your `index.html` in their `www` directory."*
 
 ---
 
-## How to Add Files to the Skeleton Directory
-
-### Via the Admin Panel (if supported)
-
-If your GoAdmio version provides a file manager for the Skeleton Directory:
+## How to Populate the Skeleton Directory
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Accounts & Plans → Skeleton Directory**.
-3. Note the **Skeleton Directory Path** shown on the page.
-4. Use the file manager or the provided upload tool to add files to `public_html` or `public_ftp`.
+3. Note the **Host** and **Username**.
+4. Set a **New Password** for the skeleton FTP user (see below).
+5. Connect to the server via **FTP** (or SFTP) using those credentials.
+6. Upload the files and folders you want every new account to receive.
+7. The next account you create with **Copy Skeleton Files to Home** enabled will get a copy.
 
-### Via CLI / SSH (Root Access Required)
+> **Note:** You can also manage `/var/skeleton` via the [File Manager](File-Manager) or over SSH, if you prefer.
 
-For root-owned skeleton directories, use SSH:
+---
 
-```bash
-# Navigate to the skeleton directory (path shown in the panel)
-cd /root/cpanel3-skel
+## Set or Change the Skeleton FTP Password
 
-# Create the public_html directory if it doesn't exist
-mkdir -p public_html
+The form lets you set the password for the skeleton FTP user:
 
-# Add your default files
-nano public_html/index.html
-nano public_html/.htaccess
-nano public_html/robots.txt
+1. Enter the **New Password**.
+2. The password must contain:
+   - At least **one number**
+   - At least **one uppercase letter**
+   - At least **one lowercase letter**
+   - At least **8 characters**
+3. Click **Change Password**.
+
+> **Tip:** Use a strong, unique password. The skeleton FTP user can write files that end up in every new account — treat it as a privileged account.
+
+---
+
+## How the Skeleton Is Applied
+
+When you create a new account (see [Create New Account](Create-New-Account)):
+
+- If **Copy Skeleton Files to Home** is **checked**, GoAdmio copies the contents of `/var/skeleton` into the new account's web directory (e.g., `/www`).
+- If **unchecked**, the account starts with an empty web directory.
+
+> **Warning:** The skeleton is copied **once**, at account creation. Changing `/var/skeleton` later does **not** update existing accounts — only accounts created afterward.
+
+---
+
+## Recommended Contents
+
+A typical skeleton might include:
+
+| File / Folder | Purpose |
+|---|---|
+| `index.html` | Placeholder page for new sites |
+| `.htaccess` | Default rewrite rules / security headers |
+| `robots.txt` | Default search-engine directives |
+| `error/` | Custom error pages (404, 403, 500) |
+| `favicon.ico` | Default site icon |
+
+> **Tip:** Keep the skeleton minimal. Anything you add is copied to every new account, so avoid large files or unnecessary clutter.
+
+---
+
+## Related
+
+- [Create New Account](Create-New-Account) — enables **Copy Skeleton Files to Home**
+- [File Manager](File-Manager) — manage `/var/skeleton` without FTP
+- [FTP Accounts](FTP-Accounts)
+- [Add/Modify Packages](Add-Modify-Packages)
+- [Web Template Editor](Web-Template-Editor)
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script skeleton changes? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
