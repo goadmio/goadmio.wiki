@@ -1,6 +1,6 @@
 # PHP Encryption
 
-This page explains the **PHP Encryption** feature in GoAdmio. It uses the built-in **GoAdmio Encoder** to encode PHP source code, making it difficult to read or modify without authorization.
+This page explains the **PHP Encryption** feature in GoAdmio. It uses the built-in GoAdmio Encoder to encode PHP source code, making it difficult to read or modify without authorization.
 
 Location: **Admin Panel → Security → PHP Encryption**
 
@@ -12,8 +12,8 @@ GoAdmio includes a proprietary **GoAdmio Encoder** for protecting PHP source cod
 
 This feature serves two main purposes:
 
-1. **Protecting commercial PHP applications** — if you distribute or host paid PHP scripts, encoding prevents customers from reading or redistributing the source.
-2. **Protecting GoAdmio's own security-critical utilities** — some privileged command-line tools are distributed as encoded binaries rather than plain-text source, to prevent attackers from crafting exploits that bypass authentication or manipulate system-level commands.
+- **Protecting commercial PHP applications** — if you distribute or host paid PHP scripts, encoding prevents customers from reading or redistributing the source.
+- **Protecting GoAdmio's own security-critical utilities** — some privileged command-line tools are distributed as encoded binaries rather than plain-text source, to prevent attackers from crafting exploits that bypass authentication or manipulate system-level commands.
 
 > **Warning:** The GoAdmio Encoder is **one-way**. There is no easy way to decode encoded files. Always keep backups of your original PHP files before encoding them.
 
