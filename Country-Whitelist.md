@@ -1,6 +1,6 @@
 # Country Whitelist
 
-This page explains the **Country Whitelist** feature in GoAdmio. It exempts visitors from one or more countries from automatic IP blocking — so traffic from those countries is never blocked by the AI-driven abuse protection that blocks IPs for high traffic or bad behavior.
+This page lists every country with a toggle that controls whether that country is **whitelisted** — exempt from GoAdmio's automatic IP-blocking protection.
 
 Location: **Admin Panel → Security → Country Whitelist**  
 Location (User Panel): **Security → Country Whitelist** (if enabled for the account)
@@ -9,54 +9,67 @@ Location (User Panel): **Security → Country Whitelist** (if enabled for the ac
 
 ## Overview
 
-GoAdmio's security stack includes **automatic IP blocking** driven by heuristics and AI: IPs that generate excessive traffic, fail repeatedly, or exhibit attack patterns are blocked automatically. This protects the server — but it can also block **legitimate** high-traffic sources, such as:
+GoAdmio automatically blocks IPs that trigger abuse heuristics (excessive traffic, repeated failures, attack patterns). The **Country Whitelist** lets you exempt **entire countries** from those automatic blocks — so legitimate traffic from a trusted country is never blocked by the heuristics.
 
-- A customer's own ISP or office network
-- A regional CDN or proxy that serves many legitimate users
-- A monitoring service or API provider in a specific country
-- A business partner or integration that sends regular requests
-
-The **Country Whitelist** lets you exempt **entire countries** from automatic blocking. When an IP from a whitelisted country triggers the auto-block heuristics, the block is **skipped** — the traffic continues to flow.
-
-> **Warning:** Whitelisting a country **disables automatic protection for every IP in that country**. An attacker operating from a whitelisted country can consume server resources without being auto-blocked. Use this feature sparingly, and only for countries you have a specific, verifiable reason to trust.
+> **Warning:** Whitelisting a country disables automatic protection for **every IP in that country**. Enable it only when you have a specific reason to trust that country's traffic.
 
 ---
 
 ## What the Page Shows
 
-| Column / Field | Description |
-|---|---|
-| **Country** | The country name and ISO code (e.g., `Egypt (EG)`) |
-| **Status** | Whether the country is whitelisted |
-| **Added By** | Who added the whitelist entry |
-| **Date Added** | When the country was whitelisted |
-| **Actions** | Remove the whitelist entry |
-| **Search** | Filter the list by country name or code |
+The table lists every country with two columns:
 
-> **Tip:** The list typically shows **all countries** with a toggle, or only the whitelisted countries with an **Add** button — depending on your GoAdmio version. Check the page header for the active mode.
+| Column | Description |
+|---|---|
+| **Name** | The country name (click the header to sort alphabetically). |
+| **Whitelist** | A toggle. **Checked** = the country is whitelisted (exempt from automatic blocks). **Unchecked** = automatic blocking applies normally (default). |
+
+Click the **Whitelist** header to sort by whitelist status (descending).
+
+**Example rows:**
+
+| Name | Whitelist |
+|---|---|
+| Afghanistan | ☐ |
+| Albania | ☐ |
+| Algeria | ☐ |
+| Andorra | ☐ |
+| Australia | ☐ |
+
+The footer shows how many records exist, e.g., *"Showing 20 of 195 records."*
 
 ---
 
-## How to Whitelist a Country
+## Search
 
-### Via the Admin Panel
+Use the **Search** box at the top of the list:
+
+1. Type part of a country name.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
+
+---
+
+## Whitelist a Country
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Security → Country Whitelist**.
-3. Search for the country by name or ISO code.
-4. Enable the whitelist for that country (toggle, checkbox, or **Add** button).
-5. Save.
+3. Find the country (use **Search** if needed).
+4. In the **Whitelist** column, click the toggle to turn it **on**.
 
-Traffic from that country is now exempt from automatic IP blocks.
+The change is saved immediately. Traffic from that country is now exempt from automatic IP blocks.
 
-### Removing a Country from the Whitelist
+---
+
+## Remove a Country from the Whitelist
 
 1. Open **Security → Country Whitelist**.
-2. Locate the country.
-3. Disable the whitelist (toggle off, or **Delete**).
-4. Save.
+2. Find the country.
+3. In the **Whitelist** column, click the toggle to turn it **off**.
 
 Automatic protection resumes for that country's IPs immediately.
+
+> **Note:** The Country Whitelist only affects **automatic** blocks. Explicit manual blocks added via [IP Blocker](IP-Blocker) are **not** overridden — a manually blocked IP stays blocked even if its country is whitelisted.
 
 ---
 
@@ -65,52 +78,46 @@ Automatic protection resumes for that country's IPs immediately.
 When an IP triggers an automatic block heuristic:
 
 1. GoAdmio determines the IP's **country** using a GeoIP database.
-2. It checks the **Country Whitelist** for that country.
-3. If the country is whitelisted → the block is **skipped**; the request proceeds.
-4. If the country is not whitelisted → the block is **applied** as usual.
-
-> **Note:** The Country Whitelist only affects **automatic** blocks. Explicit manual blocks via [IP Blocker](IP-Blocker) are **not** overridden — if you manually block an IP, it stays blocked even if its country is whitelisted. This is intentional: manual blocks are explicit decisions.
-
-> **Tip:** The Country Whitelist complements [IP Blocker](IP-Blocker) — use IP Blocker for targeted manual blocks, and Country Whitelist to prevent false positives from automatic blocking.
+2. It checks this whitelist for that country.
+3. If the country is **whitelisted** → the block is **skipped**.
+4. If the country is **not whitelisted** → the block is **applied** as usual.
 
 ---
 
-## Common Use Cases
+## When to Whitelist a Country
 
-| Scenario | Whitelist |
+| Scenario | Whitelist? |
 |---|---|
-| Customers are in a specific country and their office IPs get auto-blocked | That country |
-| A **regional CDN** or **proxy** serves many legitimate users from one country | That country |
-| A **monitoring service** or **API provider** operates from a specific country | That country |
-| A **business partner** or **integration** sends regular requests from one country | That country |
-| The **hosting provider's own infrastructure** is in a specific country | That country |
-| A **search engine crawler** operates from a known country | That country (with caution) |
-| A **known attack source** is in a country | **Do not whitelist** — keep automatic protection active |
+| Customers' office IPs are being auto-blocked | ✅ That country |
+| A regional CDN or proxy serves legitimate users from one country | ✅ That country |
+| A monitoring service or API provider operates from one country | ✅ That country |
+| A business partner sends regular requests from one country | ✅ That country |
+| The hosting provider's own infrastructure is in a specific country | ✅ That country |
+| A country is a known source of attack traffic | ❌ Do **not** whitelist |
 
-> **Warning:** Do not whitelist a country solely because "most of our customers are there." If the country has a high volume of attack traffic, whitelisting it disables protection against that traffic too.
+> **Tip:** Do not whitelist a country just because most customers are there. If that country also generates attack traffic, whitelisting it disables protection against that traffic too.
 
 ---
 
 ## GeoIP Accuracy
 
-Country detection relies on a **GeoIP database** (MaxMind, IP2Location, or similar). Accuracy varies:
+Country detection relies on a GeoIP database. Accuracy varies:
 
 | Factor | Impact |
 |---|---|
-| **VPN / proxy** | The IP's geo-location may not match the user's real location |
+| **VPN / proxy** | The IP's detected country may not match the user's real location |
 | **Mobile networks** | IPs may be registered to a different country than the user |
 | **Cloud providers** | IP ranges may be assigned to a country different from the workload's location |
 | **Stale database** | New IP allocations may be misclassified |
 
-> **Tip:** If the Country Whitelist is not working as expected, verify the IP's detected country with a tool like `geoiplookup` or an online GeoIP lookup. If the database is stale, update it — or contact GoAdmio support for the current GeoIP source.
+> **Tip:** If the whitelist does not behave as expected, verify the IP's detected country with a GeoIP lookup tool. If the database is stale, update it.
 
 ---
 
-## Verifying the Whitelist
+## Related
 
-### Test with `curl`
-
-From an IP in the whitelisted country (or via a VPN):
-
-```bash
-curl -I https://example.com/
+- [IP Blocker](IP-Blocker) — manual IP blocking
+- [Bot Blocker](Bot-Blocker) — block bad bots
+- [Bot Manager](Bot-Manager) — manage bot rules
+- [DDoS Attack](DDoS-Attack) — DDoS investigation tools
+- [Command Reference](Command-Reference)
