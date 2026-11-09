@@ -1,34 +1,16 @@
-# Server Time
 
-This page explains how to view and change the server's **timezone** and system time in GoAdmio. The server timezone affects log timestamps, cron schedules, SSL certificate validity checks, email headers, and every date shown in the panel.
-
-Location: **Admin Panel → Server Management → Server Time**
-
----
-
-## Overview
-
-GoAdmio servers run on the system clock, which is kept in sync with a time source and displayed in the configured timezone. The **Server Time** page lets you:
-
-- View the current server date, time, and timezone
-- Change the timezone to any city/region worldwide
-- Enable automatic time synchronization (NTP)
-- Configure Daylight Saving Time (DST) handling
-
-> **Important:** Changing the timezone affects when cron jobs run. A cron scheduled for `02:00` will run at `02:00` in the **new** timezone after the change. Review your scheduled tasks after switching timezones.
-
----
-
-## View Current Time
-
-The **Server Time** page shows:
-
-| Field | Description |
+| Element | Description |
 |---|---|
-| **Current Date/Time** | The server's current clock reading in the configured timezone |
-| **Timezone** | The active timezone (e.g., `Africa/Cairo`, `Europe/London`) |
-| **NTP Status** | Whether automatic time synchronization is enabled |
-| **UTC Offset** | The current offset from UTC, including DST if active |
+| **Current Time** | The server's current date and time in the configured timezone. |
+| **Timezone (right side)** | The active timezone, e.g. `Africa/Cairo`. |
+
+---
+
+## Update Time Zone Database
+
+Click **Update Time Zone Database** to refresh the server's copy of the timezone database (tzdata).
+
+> **Tip:** Run this after a DST rule change in your region, or if a timezone is missing from the dropdown. It does not change the active timezone — only the database of available rules.
 
 ---
 
@@ -38,9 +20,8 @@ The **Server Time** page shows:
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Server Management → Server Time**.
-3. Select the desired timezone from the dropdown. Timezones are listed by city/region (e.g., `Africa/Cairo`, `Europe/Berlin`, `America/New_York`, `Asia/Tokyo`).
-4. Enable **Automatically synchronize time** (NTP) if it is not already on.
-5. Click **Save**.
+3. Open the **Time Zone** dropdown and select the desired timezone. Timezones are listed by region and city (e.g. `Africa/Cairo`, `Europe/London`, `America/New_York`, `Asia/Tokyo`, `UTC`).
+4. Click **Change Timezone**.
 
 The change takes effect immediately. No reboot is required.
 
