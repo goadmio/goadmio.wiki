@@ -88,10 +88,9 @@ If the page offers a bulk action (e.g., **Fix All**), it will apply the selected
 
 ## Via CLI
 
-You can also fix permissions from the shell. GoAdmio provides commands for common operations; for a manual fix, use `chown` and `chmod`:
+You can fix permissions from the shell using the GoAdmio command:
 
-### Fix ownership for a single account
+### Fix permissions for a single domain
 
 ```bash
-# Replace "example" with the account username
-chown -R example:example /home/example
+/go/fix domain.com
