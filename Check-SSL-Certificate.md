@@ -1,6 +1,6 @@
 # Check SSL Certificate
 
-This page explains the **Check SSL Certificate** screen in GoAdmio. It verifies SSL/TLS certificates for every domain on the server and shows their **expiry dates**, **remaining days**, validity, and any issues that need attention.
+This page lists every domain on the server with its **SSL certificate expiry date** and provides a **Renew** action to reissue the certificate before it expires.
 
 Location: **Admin Panel → Security → Check SSL Certificate**  
 Location (User Panel): **Security → Check SSL Certificate**
@@ -9,61 +9,116 @@ Location (User Panel): **Security → Check SSL Certificate**
 
 ## Overview
 
-SSL/TLS certificates have a fixed lifetime. Let's Encrypt certificates are valid for **90 days**; commercial certificates vary from 1 to 2 years. If a certificate expires, visitors see browser warnings ("Not Secure," "Certificate has expired"), and some applications refuse to connect.
+**Check SSL Certificate** shows the current status of the SSL certificate for each domain. For each domain, the page displays:
 
-GoAdmio issues and renews Let's Encrypt certificates automatically. But automatic renewal can fail — due to DNS changes, port 80 blocks, rate limits, or domain expiration. The **Check SSL Certificate** page is the verification tool: it reports the current state of every domain's certificate — including **how many days remain** before expiry — so you can catch and fix problems **before** they expire.
+- The **domain name** (linked to the live HTTPS site)
+- The certificate's **expiry date**, with the number of days remaining (or the number of days since expiry if negative)
+- A **Renew** action to reissue the certificate (where applicable)
 
-> **Note:** This page **checks** certificates. To **install** or **re-issue** a certificate, use [Install Free SSL Certificate](Install-Free-SSL) or [Install Paid SSL Certificate](Install-Paid-SSL).
+Use this page to:
+
+- Monitor SSL certificate expiry across all domains
+- Renew certificates before they lapse
+- Spot domains with **no certificate** (shown as `-`) or **expired certificates** (negative days)
+
+> **Tip:** Let's Encrypt certificates expire after 90 days. Renewing a few days before expiry avoids downtime and browser warnings.
 
 ---
 
 ## What the Page Shows
 
-| Column / Field | Description |
+The table lists each domain with:
+
+| Column | Description |
 |---|---|
-| **Domain** | The domain whose certificate is being checked |
-| **Status** | `Valid`, `Expiring soon`, `Expired`, `Missing`, `Invalid`, or `Error` |
-| **Issuer** | The certificate authority (e.g., `Let's Encrypt`, `DigiCert`, `ZeroSSL`) |
-| **Issued** | The date the certificate was issued |
-| **Expires** | The date the certificate expires |
-| **Remaining Days** | **Days left until expiry** (e.g., `Days Left: 87`) |
-| **Covered Hosts** | Which hostnames the certificate covers (e.g., `example.com`, `www.example.com`) |
-| **Protocol / Cipher** | The TLS version and cipher used for the connection |
-| **Actions** | Re-issue, view details, verify |
+| **Domain** | The domain name. Clicking it opens the live HTTPS site in a new tab. Click the header to sort alphabetically. |
+| **Expiry Date** | The certificate's expiration date, followed by the number of days remaining — e.g., `Wed 23 Dec 2026 (44 Days)`. A negative value means the certificate has **already expired** — e.g., `Thu 29 Oct 2026 (-12 Days)`. A dash (`-`) means **no certificate** is installed or detected. Click the header to sort by expiry. |
+| **Action** | A **Renew** link to reissue the certificate for that domain, where available. Some domains do not show a Renew link. |
 
-> **Tip:** Sort by **Remaining Days** ascending to see which certificates are closest to expiry. Anything under 30 days should be investigated; under 7 days is critical.
+**Example rows:**
 
----
+| Domain | Expiry Date | Action |
+|---|---|---|
+| `bedorandsheroq.net` | Wed 23 Dec 2026 (44 Days) | Renew |
+| `gateway.com.eg` | Mon 25 Jan 2027 (77 Days) | Renew |
+| `smtp.gopanel.org` | Thu 29 Oct 2026 (-12 Days) | Renew |
+| `smtp.com` | — | *(no action)* |
+| `vbzoom.com` | — | *(no action)* |
+| `w75.net` | Fri 29 Jan 2027 (81 Days) | *(no action)* |
 
-## Status Values
-
-| Status | Meaning | Remaining Days | Action |
-|---|---|---|---|
-| **Valid** | Certificate is valid and not close to expiry | Typically 30+ | None |
-| **Expiring soon** | Less than 30 days (or your configured threshold) until expiry | 1–29 | Verify automatic renewal is working; re-issue if not |
-| **Expired** | The certificate's expiry date has passed | 0 (negative) | Re-issue immediately — visitors see warnings |
-| **Missing** | No certificate is installed for the domain | — | Install one via [Install Free SSL Certificate](Install-Free-SSL) |
-| **Invalid** | Certificate is malformed, self-signed, or does not match the domain | — | Re-issue |
-| **Error** | The check could not connect to the domain (DNS, firewall, or service issue) | — | Diagnose the connection; see the error message |
-
-> **Warning:** An **Expired** or **Invalid** certificate is a **critical** issue. Browsers and API clients will refuse to connect; search rankings can drop; email and payment integrations may fail. Re-issue immediately.
+> **Note:** The **Expiry Date** shows both the exact date and the number of days remaining. A **negative number** (e.g., `-12 Days`) means the certificate has expired and the site is currently serving an invalid certificate.
 
 ---
 
-## How to Check Certificates
+## Search
 
-### Via the Admin Panel
+Use the **Search** box at the top of the list:
+
+1. Type part of a domain name.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
+
+---
+
+## Sort
+
+Click a column header to sort:
+
+| Header | Sorts by |
+|---|---|
+| **Domain** | Domain name (alphabetical) |
+| **Expiry Date** | Certificate expiry date (ascending — soonest to expire first) |
+
+---
+
+## Renew a Certificate
 
 1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Security → Check SSL Certificate**.
-3. The page lists every domain and its certificate status.
-4. Review the **Expires** and **Remaining Days** columns.
-5. Sort by **Remaining Days** to prioritize.
-6. For any domain with an issue, use **View details** or **Verify** to see the error.
+3. Locate the domain in the list.
+4. Click **Renew** on the right of the row.
 
-### Via CLI
+GoAdmio reissues the certificate for that domain (typically via Let's Encrypt). When the renewal completes, the **Expiry Date** column updates with the new date.
 
-GoAdmio provides a command to check SSL certificates across all domains:
+> **Tip:** Renew certificates **before** they expire. Let's Encrypt certificates are valid for 90 days, so renewing at around 30 days remaining is safe.
 
-```bash
-/go/checkssl
+> **Note:** Some domains do **not** show a Renew link — for example, domains with no certificate installed, or domains whose certificate is managed outside GoAdmio. To install a certificate for those domains, use [Install Free SSL Certificate](Install-Free-SSL) or [Install Paid SSL Certificate](Install-Paid-SSL).
+
+---
+
+## What the Expiry Values Mean
+
+| Value | Meaning |
+|---|---|
+| **Positive days** (e.g., `(44 Days)`) | Certificate is valid for that many more days. |
+| **Negative days** (e.g., `(-12 Days)`) | Certificate has **expired** that many days ago. The site is serving an invalid certificate — renew immediately. |
+| **`-` (dash)** | No certificate is installed or detected for that domain. |
+
+> **Warning:** An expired certificate causes browsers to show a security warning and may block visitors. If any domain shows negative days, renew it as soon as possible.
+
+---
+
+## Why Some Domains Have No Renew Link
+
+A domain may not show a **Renew** action when:
+
+- **No certificate is installed** — use [Install Free SSL Certificate](Install-Free-SSL) to install one.
+- **The certificate is managed manually** — renew it through the provider or the server shell.
+- **The domain is not served by GoAdmio's web server** — for example, a domain used only for mail.
+
+> **Tip:** If you want automatic renewal for a domain, use Let's Encrypt via [Install Free SSL Certificate](Install-Free-SSL). GoAdmio can auto-renew Let's Encrypt certificates before they expire.
+
+---
+
+## Related
+
+- [Install Free SSL Certificate](Install-Free-SSL) — issue a Let's Encrypt certificate
+- [Install Paid SSL Certificate](Install-Paid-SSL) — install a purchased certificate
+- [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS) — force HTTPS for a domain
+- [DNS Manager](DNS-Manager) — DNS records for the domain
+- [Service Status](Service-Status) — confirm the web server is running
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script certificate checks? See the [Command Reference](Command-Reference) — `/go/checkssl` checks the SSL status of domains.*
