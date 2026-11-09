@@ -12,8 +12,6 @@ The **Apache Status** page displays live information about the Apache HTTP serve
 
 GoAdmio provides this interface as part of its **Server Status & Monitoring** feature set, giving administrators visibility into how the web server is performing [citation:1].
 
-> **Note:** This page reflects Apache only. If you are running NGINX as your web server, Apache Status will show no data or will be unavailable.
-
 ---
 
 ## What the Page Shows
