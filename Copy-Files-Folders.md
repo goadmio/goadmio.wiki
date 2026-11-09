@@ -65,37 +65,9 @@ GoAdmio copies the entire `www` directory of the source domain into the destinat
 
 ---
 
-## After Copying
+## Via CLI
 
-- **Update configuration:** Edit the destination site's config file to use the correct database name and credentials.
-- **Check file ownership:** If the destination site shows permission errors, run [Fix Permissions](Fix-Permissions) for the destination domain.
-- **Test the site:** Open the destination domain in a browser and confirm the copied files work.
-- **Review the copy:** Use [File Manager](File-Manager) to inspect the destination's `www` directory and confirm all files were copied.
+You can perform the same copy operation from the command line:
 
----
-
-## Troubleshooting
-
-| Problem | Likely cause | Solution |
-|---|---|---|
-| Copy is blocked | Destination `www` directory is not empty | Clear the destination's files with [File Manager](File-Manager) first, then re-run the copy |
-| Destination site shows a blank page | Config file still points to the source database | Update the config file with the destination's database details |
-| Permission errors on the destination | File ownership not updated | Run `/go/fix domain.com` — see [Fix Permissions](Fix-Permissions) |
-| Destination site redirects to source | Hard-coded URLs in the site's config or database | Update the site's URL setting in its config and database |
-
-> **Tip:** If the copied site still redirects to the source domain, check the site's URL in its database (e.g., `wp_options` table for WordPress) — see [phpMyAdmin](phpMyAdmin).
-
----
-
-## Related
-
-- [Backup Wizard](Backup-Wizard) — full backup of files and databases
-- [Copy MySQL Database](Copy-MySQL-Database) — duplicate a database
-- [File Manager](File-Manager) — browse and edit files directly
-- [Fix Permissions](Fix-Permissions) — repair file permissions
-- [Modify Account](Modify-Account) — adjust account settings
-- [Command Reference](Command-Reference)
-
----
-
-*Need to script a file copy? See the [Command Reference](Command-Reference) — `/go/copy` copies a full account, and `/go/serversync` syncs accounts between servers.*
+```bash
+/go/copywww <Source Domain> <Destination Domain>
