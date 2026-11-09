@@ -27,9 +27,49 @@ The GoAdmio Encoder transforms readable PHP code into an encoded form that PHP c
 
 ---
 
-## Syntax
+## Form Fields
 
-The encoder is available as a CLI command:
+| Field | Description | Notes |
+|---|---|---|
+| **Website** | The domain whose PHP files will be encoded. | Select from the dropdown of domains on the server. |
+| **Encryption Key** | The key used by the encoder. | Required. Must be at least **8 characters**, with **one number**, **one uppercase letter**, and **one lowercase letter**. |
+
+The submit button runs the encoder for the selected domain using the provided key.
+
+---
+
+## Encrypt PHP Code
+
+1. Log in to the **GoAdmio Admin Panel**.
+2. Navigate to **Security → PHP Encryption**.
+3. Select the **Website** (domain) to encode.
+4. Enter a strong **Encryption Key**.
+5. Click the submit button.
+
+The encoder processes the PHP files in the domain and writes the encoded output.
+
+> **Warning:** ALL PHP files in the selected domain will be encoded. This is irreversible without the key. Test on a staging domain first.
+
+---
+
+## Encryption Key Requirements
+
+The encryption key must match the following pattern:
+
+- At least **8 characters**
+- Contains at least **one number** (`0–9`)
+- Contains at least **one uppercase letter** (`A–Z`)
+- Contains at least **one lowercase letter** (`a–z`)
+
+> **Note:** If the key does not meet these rules, the form rejects it with an error message.
+
+> **Tip:** Store the encryption key in a password manager or secure vault. Without it, you cannot decode or manage the encoded files.
+
+---
+
+## CLI Syntax
+
+The encoder is also available as a CLI command:
 
 ```bash
 /go/encoder <target>
