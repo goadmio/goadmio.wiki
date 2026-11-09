@@ -60,9 +60,3 @@ The hostname is changed on the server. Services that depend on it (mail, logs) m
 The **Restore Default** button resets the hostname to GoAdmio's built-in default.
 
 > **Warning:** This may set a generic hostname that does not match your domain or reverse DNS. Only use it if you intend to return to the panel's default, and verify reverse DNS afterward.
-
----
-
-## Reverse DNS Mismatch
-
-The page may show a red warning such as:
