@@ -81,7 +81,6 @@ GoAdmio copies the entire `www` directory of the source domain into the destinat
 | Copy is blocked | Destination `www` directory is not empty | Clear the destination's files with [File Manager](File-Manager) first, then re-run the copy |
 | Destination site shows a blank page | Config file still points to the source database | Update the config file with the destination's database details |
 | Permission errors on the destination | File ownership not updated | Run `/go/fix domain.com` — see [Fix Permissions](Fix-Permissions) |
-| Copy fails or times out | Very large site (many GB) | Run during low-traffic hours; watch [Process Monitor](Process-Monitor) |
 | Destination site redirects to source | Hard-coded URLs in the site's config or database | Update the site's URL setting in its config and database |
 
 > **Tip:** If the copied site still redirects to the source domain, check the site's URL in its database (e.g., `wp_options` table for WordPress) — see [phpMyAdmin](phpMyAdmin).
