@@ -78,7 +78,7 @@ The **minimum URL path length** (in characters) that a page must **exceed** to b
 
 ### URL Exclude
 
-A comma-separated or newline-separated list of URL patterns that must **not** be cached.
+A **space-separated** list of URL patterns that must **not** be cached. Separate each entry with a space (e.g., `admin login cart checkout my-account api`).
 
 Common exclusions:
 
@@ -116,7 +116,7 @@ Clears all cached pages for the domain. The next visitor triggers a fresh genera
 3. Locate the domain in the list.
 4. Set **Cache TTL** (e.g., `86400` for 24 hours, `3600` for 1 hour).
 5. Set **Length** — `0` for no restriction (recommended), or a positive value to cache only paths longer than that value.
-6. Enter **URL Exclude** paths (`admin, login, cart, checkout, my-account, api`).
+6. Enter **URL Exclude** paths separated by spaces (`admin login cart checkout my-account api`).
 7. Check **Active**.
 8. Click **Save** (or the save icon).
 
@@ -142,10 +142,10 @@ The cached pages are deleted. New requests regenerate fresh pages.
 | Site type | Cache TTL | Length | URL Exclude |
 |---|---|---|---|
 | **Static brochure site** | `86400` (24 h) | `0` | `admin` |
-| **Blog / news** | `3600` (1 h) | `0` | `admin, login, preview` |
-| **WordPress** | `3600` – `86400` | `0` | `wp-admin, wp-login.php, cart, checkout, my-account` |
-| **WooCommerce** | `1800` – `3600` | `0` | `wp-admin, wp-login.php, cart, checkout, my-account, api` |
-| **Documentation** | `86400` | `0` | `admin, search` |
+| **Blog / news** | `3600` (1 h) | `0` | `admin login preview` |
+| **WordPress** | `3600` – `86400` | `0` | `wp-admin wp-login.php cart checkout my-account` |
+| **WooCommerce** | `1800` – `3600` | `0` | `wp-admin wp-login.php cart checkout my-account api` |
+| **Documentation** | `86400` | `0` | `admin search` |
 | **API backend** | `0` (disabled) | — | — |
 | **Logged-in dashboard** | `0` (disabled) | — | — |
 
@@ -162,11 +162,9 @@ Full-page caching works best when combined with:
 | Layer | Purpose |
 |---|---|
 | **Browser caching** | Static assets (CSS, JS, images) cached client-side via `.htaccess` headers |
-| **Object caching** | Redis or Memcached for database query results — see `/go/dynacache` |
+| **Object caching** | Redis or Memcached for database query results |
 | **OPcache** | PHP bytecode cache — enabled at the PHP level |
 | **CDN** | Edge caching for static and dynamic content — see [Cloudflare Proxy](Cloudflare-Proxy) |
-
-> **Tip:** GoAdmio's `/go/dynacache` command configures Redis object caching for domains, which complements full-page caching.
 
 ---
 
@@ -188,10 +186,10 @@ Full-page caching works best when combined with:
 |---|---|---|
 | Caching has no effect on short pages | **Length** set too high (e.g., `10`) | Lower **Length** or set to `0` (no restriction) |
 | Caching has no effect on deep pages | **Length** set too low (e.g., `2`) | Increase **Length** or set to `0` (no restriction) |
-| Logged-in users see another user's page | Authentication/account paths not excluded | Add `login`, `my-account`, `cart`, `checkout`, `wp-admin` to **URL Exclude** |
+| Logged-in users see another user's page | Authentication/account paths not excluded | Add `login my-account cart checkout wp-admin` to **URL Exclude** |
 | Content changes not appearing | Cached page still within TTL | Click **Purge Cache**; lower TTL for frequently updated sites |
 | Admin panel is broken or outdated | Admin path cached | Exclude `admin` and `wp-admin` from caching |
-| Cart empties or items disappear | Cart pages cached | Exclude `cart`, `checkout`, `my-account` |
+| Cart empties or items disappear | Cart pages cached | Exclude `cart checkout my-account` |
 | Caching has no performance effect | PHP or database is not the bottleneck | Check [Apache Status](Apache-Status) and [Process Monitor](Process-Monitor); consider CDN or Redis |
 | Site shows old theme after update | Theme assets and HTML cached | Purge cache; also clear browser and CDN caches |
 | API returns stale data | API endpoint cached | Add `api` (or specific endpoints) to **URL Exclude** |
