@@ -15,7 +15,7 @@ The **Cache Website** page lists every domain on the server and lets you:
 
 - Enable or disable caching per domain
 - Set a **Cache TTL** (how long a cached page is served before it is regenerated)
-- Set a **Length** (cache size or page length limit — 0 = no limit)
+- Set a **Length** (maximum URL path length that will be cached — 0 = no limit)
 - Configure **URL Exclude** rules for paths that must never be cached
 - **Purge Cache** for a domain to force regeneration
 
@@ -29,7 +29,7 @@ The **Cache Website** page lists every domain on the server and lets you:
 |---|---|
 | **Domain** | The domain whose cache is being configured |
 | **Cache TTL** | Seconds a cached page is served before regeneration (e.g., `86400` = 24 hours) |
-| **Length** | Cache length limit (0 = no limit) |
+| **Length** | Maximum URL path length (in characters) that will be cached. `0` = no limit |
 | **URL Exclude** | Paths excluded from caching (e.g., `admin`, `cart`, `login`, `checkout`) |
 | **Active** | Whether caching is enabled for the domain (checkbox or toggle) |
 | **Purge Cache** | Button to clear all cached pages for the domain |
@@ -53,9 +53,28 @@ Time-to-live for a cached page, in **seconds**.
 
 ### Length
 
-A size or length limit for the cache (0 = no limit).
+The **maximum URL path length** (in characters) that will be cached. The length is measured on the **path portion after the domain** — everything after `https://domain/`.
 
-> **Note:** The exact meaning depends on the cache backend (e.g., maximum cached page size, or number of cached entries). Leave at `0` unless you have a specific reason to cap it.
+- A page whose path is **shorter than or equal to** the configured Length **will be cached**.
+- A page whose path is **longer than** the configured Length **will not be cached**.
+
+| URL | Path | Length |
+|---|---|---|
+| `https://domain/` | *(empty)* | `0` |
+| `https://domain/en` | `en` | `2` |
+| `https://domain/blog` | `blog` | `4` |
+| `https://domain/blog/post` | `blog/post` | `9` |
+| `https://domain/category/subcategory/item` | `category/subcategory/item` | `26` |
+
+**How it applies:**
+
+- **Length `0`** — no limit; every page is cached regardless of path length (subject to **URL Exclude**).
+- **Length `2`** — only pages with a path of 2 characters or fewer are cached (e.g., `/en`, `/ar`), while `/blog` (4) and `/blog/post` (9) are **not** cached.
+- **Length `10`** — pages with a path up to 10 characters are cached (e.g., `/blog/post` = 9, yes; `/category/item` = 13, no).
+
+> **Tip:** Set **Length** to `0` (no limit) for most sites. Use a positive value when you want to cache only the **top-level pages** of a site (e.g., home pages and language roots) and skip deeper paths that are more likely to be dynamic, search results, or per-user.
+
+> **Warning:** A low **Length** (e.g., `2`) severely limits what gets cached — only very short paths. If caching seems to have no effect, check that **Length** is not set too low.
 
 ### URL Exclude
 
@@ -96,7 +115,7 @@ Clears all cached pages for the domain. The next visitor triggers a fresh genera
 2. Navigate to **Domains → Cache Website**.
 3. Locate the domain in the list.
 4. Set **Cache TTL** (e.g., `86400` for 24 hours, `3600` for 1 hour).
-5. Set **Length** (leave `0` unless required).
+5. Set **Length** — `0` for no limit (recommended), or a positive value to cache only shorter URL paths.
 6. Enter **URL Exclude** paths (`admin, login, cart, checkout, my-account, api`).
 7. Check **Active**.
 8. Click **Save** (or the save icon).
@@ -120,15 +139,17 @@ The cached pages are deleted. New requests regenerate fresh pages.
 
 ## Recommended Settings by Site Type
 
-| Site type | Cache TTL | URL Exclude |
-|---|---|---|
-| **Static brochure site** | `86400` (24 h) | `admin` |
-| **Blog / news** | `3600` (1 h) | `admin, login, preview` |
-| **WordPress** | `3600` – `86400` | `wp-admin, wp-login.php, cart, checkout, my-account` |
-| **WooCommerce** | `1800` – `3600` | `wp-admin, wp-login.php, cart, checkout, my-account, api` |
-| **Documentation** | `86400` | `admin, search` |
-| **API backend** | `0` (disabled) | — |
-| **Logged-in dashboard** | `0` (disabled) | — |
+| Site type | Cache TTL | Length | URL Exclude |
+|---|---|---|---|
+| **Static brochure site** | `86400` (24 h) | `0` | `admin` |
+| **Blog / news** | `3600` (1 h) | `0` | `admin, login, preview` |
+| **WordPress** | `3600` – `86400` | `0` | `wp-admin, wp-login.php, cart, checkout, my-account` |
+| **WooCommerce** | `1800` – `3600` | `0` | `wp-admin, wp-login.php, cart, checkout, my-account, api` |
+| **Documentation** | `86400` | `0` | `admin, search` |
+| **API backend** | `0` (disabled) | — | — |
+| **Logged-in dashboard** | `0` (disabled) | — | — |
+
+> **Note:** Keep **Length** at `0` unless you deliberately want to cache only short paths. **URL Exclude** is the correct control for skipping specific dynamic pages, not **Length**.
 
 > **Note:** Always combine full-page caching with application-level cache invalidation (e.g., a WordPress cache plugin that purges the full-page cache when content changes). Otherwise visitors may see stale content until the TTL expires.
 
@@ -165,6 +186,7 @@ Full-page caching works best when combined with:
 
 | Problem | Likely cause | Solution |
 |---|---|---|
+| Caching has no effect on deep pages | **Length** set too low (e.g., `2`) | Set **Length** to `0` (no limit) or increase it to cover the paths you want cached |
 | Logged-in users see another user's page | Authentication/account paths not excluded | Add `login`, `my-account`, `cart`, `checkout`, `wp-admin` to **URL Exclude** |
 | Content changes not appearing | Cached page still within TTL | Click **Purge Cache**; lower TTL for frequently updated sites |
 | Admin panel is broken or outdated | Admin path cached | Exclude `admin` and `wp-admin` from caching |
