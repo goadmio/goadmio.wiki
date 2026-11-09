@@ -62,8 +62,6 @@ Before changing a username:
 
 GoAdmio performs the rename, which typically involves:
 
-- Renaming the home directory `/home/<old>` → `/home/<new>`
-- Updating file ownership (`chown -R <new>:<new> /home/<new>`)
 - Renaming the system user and group
 - Updating MySQL users and grants
 - Updating FTP and email service configuration
@@ -79,7 +77,6 @@ The process may take several minutes for large accounts.
 | Item | Changes? | Notes |
 |---|---|---|
 | System username | ✅ Yes | Replaced with the new username |
-| Home directory path | ✅ Yes | `/home/<old>` → `/home/<new>` |
 | File ownership | ✅ Yes | All files re-owned by the new user |
 | MySQL user names | ⚠️ Depends | Users named after the old username may be renamed |
 | Email system users | ⚠️ Depends | Email accounts are usually unchanged but their system user may update |
@@ -90,15 +87,12 @@ The process may take several minutes for large accounts.
 | Databases | ❌ No | Database contents unchanged |
 | SSL certificates | ❌ No | Unchanged |
 
-> **Warning:** Scripts, applications, and configuration files that reference `/home/<old>` (absolute paths) will break after the rename. Search the account for hard-coded paths before proceeding.
-
 ---
 
 ## After Changing the Username
 
 | Task | Why |
 |---|---|
-| Verify file ownership | Confirm `ls -la /home/<new>` shows the new owner |
 | Check cron jobs | Run `crontab -u <new> -l` to confirm jobs are intact |
 | Verify MySQL users | Check grants with [MySQL Databases](MySQL-Databases) |
 | Test website | Confirm the site loads and PHP can write to the correct paths |
@@ -129,7 +123,6 @@ The process may take several minutes for large accounts.
 | Problem | Likely cause | Solution |
 |---|---|---|
 | "Username already exists" | Another account or system user has the name | Choose a different username; check `/etc/passwd` |
-| Website returns 500 after rename | File ownership not updated, or hard-coded path | Run [Fix Permissions](Fix-Permissions); search for `/home/<old>` in config files |
 | Cron jobs not running | Ownership mismatch | Verify with `crontab -u <new> -l`; recreate jobs if needed |
 | MySQL access denied | Grants still reference the old username | Update grants via [MySQL Databases](MySQL-Databases) |
 | FTP login fails | FTP config not updated | Check FTP accounts in [FTP Accounts](FTP-Accounts); recreate if necessary |
