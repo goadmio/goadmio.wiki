@@ -232,8 +232,3 @@ Enables PHP's built-in gzip output compression.
 This page **auto-saves** via AJAX — there is **no Save button**. A change is saved automatically **as soon as you leave the input** (on blur), after you finish editing the field.
 
 > **Note:** You don't need to click anything to commit a value — just move away from the field and it is applied. To undo all changes and return to GoAdmio's built-in values, use **Restore Default**.
-
-> **Tip:** Because changes save immediately, double-check a value before moving on. After a directive change that affects running PHP processes, you may need to rebuild the configuration and restart PHP-FPM and Apache:
-
-```bash
-/go/conf
