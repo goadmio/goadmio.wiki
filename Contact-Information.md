@@ -1,6 +1,6 @@
 # Contact Information
 
-This page explains the **Contact Information** screen in GoAdmio. It stores the name, mobile number, email address, and country associated with a hosting account or website — used for notifications, support, and account identification.
+This page explains the **Contact Information** screen in GoAdmio. It lets you set or update the contact details — **Name**, **Mobile**, and **Email** — associated with a hosting account, so the panel and server can reach the account owner with important notices.
 
 Location: **Admin Panel → Domains → Contact Information**  
 Location (User Panel): **Domains → Contact Information**
@@ -9,113 +9,98 @@ Location (User Panel): **Domains → Contact Information**
 
 ## Overview
 
-The **Contact Information** page holds the contact details for a hosting account. These details are used by GoAdmio and by the server to:
+The **Contact Information** page stores the account owner's contact details. GoAdmio uses these details for:
 
-- Send account notifications (password resets, quota warnings, suspension notices)
-- Identify the account owner for support and billing
-- Satisfy registrar and legal requirements for domain contact data
-- Provide a point of contact for abuse or security reports
+- Account and expiry notifications
+- Password recovery and security alerts
+- Server notices (e.g., quota warnings, service issues)
 
-> **Note:** This is the **account's contact details**, not the server administrator's details. For server-level administrator contact (email, mobile, cron email), see [Basic GoAdmio Setup](Basic-GoAdmio-Setup).
+Keeping this information current ensures the account owner actually receives critical messages.
+
+> **Important:** The page warns: *"You may use an email address on a domain that this server hosts. However, we do not recommend this, because you may fail to receive messages when the server encounters problems. For example, if your mailbox exceeds its quota, you will not receive any new email, including notices."*
 
 ---
 
-## What the Page Shows
+## Why Use an External Email
 
-| Field | Description | Example |
+Using an email address **on the same server** (e.g., `info@yourdomain.com` hosted here) is convenient, but risky:
+
+- If the server has a problem, or the mailbox is over quota, **you won't receive notices** — including the notices telling you something is wrong
+- If the domain's DNS or mail service fails, you lose the channel you'd use to be alerted
+
+> **Tip:** Use an **external** email address (e.g., a Gmail, Outlook, or another provider's address) for contact information. That way, if the server has an issue, you can still receive alerts about it.
+
+---
+
+## Form Fields
+
+| Field | Description | Notes |
 |---|---|---|
-| **Name** | The contact person's full name or the business name | `Ahmed Hassan` |
-| **Mobile** | Mobile phone number in international format | `+20100000000` |
-| **Email** | Primary contact email address | `owner@example.com` |
-| **Country** | The contact's country (used for localization and compliance) | `Egypt` |
+| **Name** | The account owner's full name. | Required. |
+| **Mobile** | The account owner's mobile number. | Required. Must start with `+` followed by at least 9 digits (e.g., `+20100000000`). |
+| **Email** | The account owner's contact email. | Required. Must be a valid email address. |
 
-> **Tip:** Keep the email address current — GoAdmio sends account notifications here. A stale address means the account owner misses critical alerts.
+> **Note:** The **Email** field is pre-filled with the account's current contact email (e.g., `info@emamazoz.com`). Change it if needed.
 
 ---
 
-## How to Update Contact Information
+## Update Contact Information
 
-1. Log in to the **GoAdmio Admin Panel** (or User Panel).
+### Via the Admin Panel
+
+1. Log in to the **GoAdmio Admin Panel**.
 2. Navigate to **Domains → Contact Information**.
-3. Update the fields:
-   - **Name**
-   - **Mobile**
-   - **Email**
-   - **Country**
-4. Click **Save**.
+3. Update the **Name**, **Mobile**, and **Email** fields.
+4. Click **Save Changes**.
 
-Changes take effect immediately. Notifications sent after the update will go to the new address and number.
+### Via the User Panel
+
+If enabled for the account:
+
+1. Log in to the **User Panel**.
+2. Navigate to **Domains → Contact Information**.
+3. Follow the same steps as above.
+
+> **Note:** Feature availability in the User Panel depends on the account's package and the admin's permission settings.
 
 ---
 
-## Fields Explained
+## Field Notes
 
 ### Name
-
-The full name of the account owner or the business name. This appears in account notifications and may be shown to support staff when reviewing the account.
-
-> **Tip:** For business accounts, use the business name. For personal accounts, use the person's name.
+The account owner's full name. Used in notifications and to identify the account owner in the panel.
 
 ### Mobile
-
-The mobile number for the account owner, in international format (e.g., `+20100000000`).
-
-> **Note:** The mobile number may be used for SMS alerts if an SMS gateway is configured. See [Notification Settings](Notification-Settings) for the server-level administrator mobile, which is separate.
+The account owner's mobile number, in international format: `+` followed by at least 9 digits (e.g., `+20100000000`, `+14155552671`). Used for urgent alerts where SMS is configured — see [Notification Settings](Notification-Settings).
 
 ### Email
+The primary contact email for the account. This is where account notices, expiry warnings, and security alerts are sent.
 
-The primary contact email for the account.
-
-> **Warning:** This is the address that receives account-level notifications. If it becomes invalid, the owner may miss password resets, quota warnings, and suspension notices.
-
-### Country
-
-The contact's country. Used for:
-
-- Localization (language, currency, date formats)
-- Legal and compliance records (e.g., GDPR, tax)
-- Abuse reporting and jurisdiction
-
-> **Tip:** Choose the country where the account owner is legally resident, not necessarily where the server is located.
+> **Tip:** Prefer an **external** email provider (not hosted on this server) so that you can still receive alerts if the server or its mail service is down.
 
 ---
 
-## Contact Information vs. Basic GoAdmio Setup
+## Contact Information vs. Customer Profile
 
-These two pages hold different contact details:
+GoAdmio stores contact details in two related places:
 
-| Page | Who it's for | Used for |
+| Location | Page | Purpose |
 |---|---|---|
-| **Contact Information** (this page) | The **hosting account owner** | Account notifications, support, billing |
-| [Basic GoAdmio Setup](Basic-GoAdmio-Setup) | The **server administrator** | System alerts, cron output, admin password resets |
+| **Per-account contact** | **Contact Information** (this page) | The account's operational contact — used for panel and server notices. |
+| **Customer profile** | [Web Hosting Customers](Web-Hosting-Customers) → Edit | The billing/renewal contact, including **expiry date** and **description**. |
 
-> **Note:** If you are the server administrator and also own hosting accounts, keep both up to date. They serve different purposes and are sent different notifications.
-
----
-
-## Related Pages
-
-- [Basic GoAdmio Setup](Basic-GoAdmio-Setup) — server administrator contact details
-- [Notification Settings](Notification-Settings) — control which events trigger alerts and where
-- [Modify Account](Modify-Account) — change other account settings
-- [Password Modification](Password-Modification) — change the account password
-- [Email Accounts](Email-Accounts) — manage the account's email mailboxes
-- [Web Hosting Customers](Web-Hosting-Customers) — view accounts grouped by customer
-- [Create New Account](Create-New-Account) — set contact details at account creation
+> **Note:** Both can be updated independently. The **Contact Information** page is about *reaching the account owner*; the **Customer Profile** is about *managing the hosting customer relationship* (renewals, notes, expiry).
 
 ---
 
-## Troubleshooting
+## Related
 
-| Problem | Likely cause | Solution |
-|---|---|---|
-| Account owner not receiving notifications | Contact email is stale or filtered | Update the email address here; check spam filters |
-| SMS alerts not delivered | Mobile number missing or invalid format | Use international format (`+20100000000`) |
-| Cannot save contact information | Field validation error | Ensure all required fields are filled and the email is valid |
-| Notifications going to the wrong person | Contact details belong to a previous owner | Update after ownership change; see [Change Owner](Change-Owner) |
-| Country dropdown missing the right option | Country list out of date | Update GoAdmio; see [Upgrade to Latest Version](Upgrade) |
-| Contact details not visible to customer | Feature disabled for the account | Check package permissions in [Add/Modify Packages](Add-Modify-Packages) |
+- [Web Hosting Customers](Web-Hosting-Customers) — customer profiles and expiry dates
+- [Notification Settings](Notification-Settings) — where notifications are sent
+- [Password Modification](Password-Modification) — account password
+- [Modify Account](Modify-Account) — account settings and limits
+- [Command Reference](Command-Reference)
 
 ---
 
-*Last updated: 2026-11-08*
+*Need to script contact updates? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
