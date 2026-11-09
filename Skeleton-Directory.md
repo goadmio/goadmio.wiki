@@ -68,7 +68,7 @@ The form lets you set the password for the skeleton FTP user:
 
 ## How the Skeleton Is Applied
 
-When you create a new account (see [Create New Account](Create-New-Account)):
+When you create a new account (see [Create Account](Create-Account)):
 
 - If **Copy Skeleton Files to Home** is **checked**, GoAdmio copies the contents of `/var/skeleton` into the new account's web directory (e.g., `/www`).
 - If **unchecked**, the account starts with an empty web directory.
@@ -95,7 +95,7 @@ A typical skeleton might include:
 
 ## Related
 
-- [Create New Account](Create-New-Account) — enables **Copy Skeleton Files to Home**
+- [Create Account](Create-Account) — enables **Copy Skeleton Files to Home**
 - [File Manager](File-Manager) — manage `/var/skeleton` without FTP
 - [FTP Accounts](FTP-Accounts)
 - [Add/Modify Packages](Add-Modify-Packages)
