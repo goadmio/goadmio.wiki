@@ -45,7 +45,7 @@ The info banner at the top reminds you: *"Copy Files from One User Account to An
 
 GoAdmio copies the entire `www` directory of the source domain into the destination domain's `www` directory.
 
-> **Warning:** Files in the destination directory with the same names as files in the source will be **overwritten**. Back up the destination's files first if you need to preserve them. See [Backup Wizard](Backup-Wizard).
+> **Important:** The destination account's `www` directory **must be empty** for the copy to proceed. If the destination already contains files, the copy is blocked — clear the destination first using [File Manager](File-Manager) before running the copy.
 
 ---
 
@@ -77,11 +77,12 @@ GoAdmio copies the entire `www` directory of the source domain into the destinat
 
 | Problem | Likely cause | Solution |
 |---|---|---|
+| Copy is blocked | Destination `www` directory is not empty | Clear the destination's files with [File Manager](File-Manager) first, then re-run the copy |
 | Destination site shows a blank page | Config file still points to the source database | Update the config file with the destination's database details |
 | Permission errors on the destination | File ownership not updated | Run `/go/fix domain.com` — see [Fix Permissions](Fix-Permissions) |
 | Copy fails or times out | Very large site (many GB) | Run during low-traffic hours; watch [Process Monitor](Process-Monitor) |
 | Some files missing | Hidden files (e.g., `.htaccess`) may not be copied | Check with [File Manager](File-Manager); copy manually if needed |
-| Destination site redirects to source | Hard‑coded URLs in the site's config or database | Update the site's URL setting in its config and database |
+| Destination site redirects to source | Hard-coded URLs in the site's config or database | Update the site's URL setting in its config and database |
 
 > **Tip:** If the copied site still redirects to the source domain, check the site's URL in its database (e.g., `wp_options` table for WordPress) — see [phpMyAdmin](phpMyAdmin).
 
