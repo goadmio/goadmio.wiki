@@ -29,9 +29,3 @@ GoAdmio includes **Adminer** as a lightweight alternative to phpMyAdmin. It is a
 
 1. Log in to the **GoAdmio Admin Panel** (or User Panel).
 2. Navigate to **Databases → Adminer**.
-
-Adminer opens at its login screen.
-
-### Via a Direct URL
-
-Adminer may also be accessible at a direct URL on the server, depending on your GoAdmio configuration:
