@@ -1,6 +1,6 @@
 # View Bandwidth Usage
 
-This page explains the **View Bandwidth Usage** screen in GoAdmio. It shows how much data each hosting account has transferred over the current billing period, so you can monitor usage, catch overages early, and plan capacity.
+This page shows the **bandwidth consumed** by each domain on the server — split by protocol (HTTP and FTP) — along with a geographic breakdown of traffic and visitors. Use it to see which sites are using the most bandwidth, spot unusual traffic patterns, and identify domains approaching their monthly limits.
 
 Location: **Admin Panel → Metrics → View Bandwidth Usage**  
 Location (User Panel): **Metrics → View Bandwidth Usage**
@@ -9,116 +9,115 @@ Location (User Panel): **Metrics → View Bandwidth Usage**
 
 ## Overview
 
-**Bandwidth** is the total data transferred between the server and visitors — page views, downloads, uploads, API calls, and email. Every hosting account has a **monthly bandwidth limit** defined by its package. When the limit is reached, the account's websites typically show a **Bandwidth Limit Exceeded** page until the cycle resets or the limit is raised.
+**View Bandwidth Usage** gives a per-domain breakdown of bandwidth consumed. For each domain it shows:
 
-The **View Bandwidth Usage** page shows usage per account, so you can:
+- **HTTP bandwidth** — traffic served by the web server
+- **FTP bandwidth** — traffic from FTP transfers
+- **Total bandwidth** — the sum of both
+- **Bandwidth By Country** — geographic distribution of traffic
+- **Visitors By Country** — geographic distribution of visitors
 
-- Confirm whether an account is approaching its limit
-- Identify accounts with abnormally high transfer (possible abuse or a viral site)
-- Compare usage across accounts to plan capacity
-- Verify that a package change or limit increase was applied
-- Provide customers with usage data when they ask
+Use this page to:
 
-> **Note:** Bandwidth is usually **reset at the start of the billing cycle**, not by calendar month — unless your GoAdmio configuration ties it to the calendar. Check the page's label for the cycle boundary.
+- Monitor bandwidth usage against package limits
+- Identify high-traffic domains
+- Spot unexpected traffic from a region
+- Verify whether a recent deployment or campaign caused a spike
+
+> **Note:** This page shows the **current accounting period**. Bandwidth resets at the start of each month. For historical data, use [View Bandwidth Usage](View-Bandwidth-Usage) at different times or check your server's logs.
 
 ---
 
 ## What the Page Shows
 
-| Column / Field | Description |
+The table lists every domain on the server with:
+
+| Column | Description |
 |---|---|
-| **Domain** | The account's primary domain |
-| **Username** | The system username |
-| **Bandwidth Used** | Data transferred this cycle |
-| **Bandwidth Limit** | The account's monthly limit |
-| **% Used** | Usage as a percentage of the limit |
-| **Status** | `OK`, `Near limit`, `Exceeded` |
-| **Cycle Start / Reset Date** | When the current cycle began and when it resets |
-| **Package** | The account's assigned package |
-| **Actions** | Modify account, view detail |
+| **#** | Row number on the page. |
+| **Domain** | The domain name. |
+| **HTTP** | Bandwidth used by HTTP traffic (e.g., `1.2 GB`, `0 B`). |
+| **FTP** | Bandwidth used by FTP traffic (e.g., `500 MB`, `0 B`). |
+| **Total** | Total bandwidth used (HTTP + FTP). |
+| **Bandwidth By Country** | Geographic breakdown of bandwidth usage (shown as a list or chart, depending on your version). |
+| **Visitors By Country** | Geographic breakdown of visitors. |
 
-> **Tip:** Sort by **% Used** descending to see which accounts are closest to their limits.
+**Example rows (when traffic is recorded):**
 
----
+| Domain | HTTP | FTP | Total |
+|---|---|---|---|
+| `example.com` | 1.2 GB | 500 MB | 1.7 GB |
+| `blog.example.com` | 850 MB | 0 B | 850 MB |
 
-## How to Use This Page
+> **Note:** When all values show `0 B`, it means no bandwidth has been recorded for that domain in the current accounting period — for example, a newly created account, a dormant site, or a site behind a CDN that does not forward logs to the server.
 
-### Check a specific account
-
-1. Log in to the **GoAdmio Admin Panel** (or User Panel).
-2. Navigate to **Metrics → View Bandwidth Usage**.
-3. Use the search box to filter by domain or username.
-4. Review the account's **Used**, **Limit**, and **% Used** columns.
-
-### Find accounts approaching their limit
-
-1. Sort by **% Used**.
-2. Filter for **Near limit** or **Exceeded** (if filters are available).
-3. For each account near the limit:
-   - Consider raising the limit via [Modify Account](Modify-Account)
-   - Investigate what is consuming bandwidth (see below)
-
-### Investigate high usage
-
-High bandwidth can come from:
-
-| Cause | How to check | Fix |
-|---|---|---|
-| **Legitimate high traffic** | Access logs; [Apache Status](Apache-Status) | Raise the limit, or move to a larger package |
-| **Large media downloads** | Access logs for large files | Use a CDN; see [Cloudflare Proxy](Cloudflare-Proxy) |
-| **Hotlinking** | Access logs for referrers from other sites | Enable hotlink protection via `.htaccess` or [Directory Privacy](Directory-Privacy) |
-| **Bot traffic** | Access logs for repeated user agents | See [Bot Blocker](Bot-Blocker) and [Bot Manager](Bot-Manager) |
-| **DDoS attack** | Sudden spike in requests | See [DDoS Attack](DDoS-Attack) and `/go/iptop` |
-| **Uncompressed assets** | Large CSS/JS/HTML responses | Enable gzip in [Apache Configuration](Apache-Configuration) |
-| **Email volume** | [Email Tracking](Email-Tracking) | Set [Outgoing Email Sending Limits](Outgoing-Email-Sending-Limits) |
-| **Backup transfers** | Backup logs | Store backups off-server; see [Backup Wizard](Backup-Wizard) |
-
-> **Tip:** The panel shows the **total** for the cycle. To see **when** the bandwidth was consumed, check the access logs (`/home/<user>/logs` or `/var/log/httpd/`) or the [Apache Status](Apache-Status) page for live traffic.
+The footer shows how many records exist, e.g., *"Showing 16 of 16 records."*
 
 ---
 
-## Reading the Data
+## Refresh
 
-### Used vs. Limit
+Click **Refresh** at the top of the page to re-read the latest bandwidth data from the server. Use this after a traffic-heavy event (deployment, campaign, media coverage) to see updated numbers.
 
-| Value | Meaning |
+> **Tip:** Bandwidth is usually calculated by the web server and FTP server from their access logs. If the numbers look stale, click **Refresh** — or check [Apache Status](Apache-Status) and [Service Status](Service-Status) to confirm the servers are running.
+
+---
+
+## Search
+
+Use the **Search** box at the top of the list:
+
+1. Type part of a domain name.
+2. The table filters as you type.
+3. Press **Enter** or click the search icon to submit.
+
+---
+
+## Understanding the Numbers
+
+| Unit | Meaning |
 |---|---|
-| **Used < Limit** | Account is within its bandwidth allowance |
-| **Used ≥ 80% of Limit** | Account is approaching the limit — consider alerting the customer |
-| **Used ≥ 100% of Limit** | Account is over the limit — sites may be showing a bandwidth-exceeded page |
+| **0 B** | No bandwidth used in the current period. |
+| **KB / MB / GB** | Bandwidth used, in kilobytes, megabytes, or gigabytes. |
 
-> **Tip:** GoAdmio's [Notification Settings](Notification-Settings) can alert you when accounts approach their bandwidth limit, so you can act before they break.
-
-### Cycle reset
-
-Bandwidth limits typically reset at the start of each billing cycle. The page usually shows the **reset date** so you can tell customers when their allowance will be restored.
-
-> **Note:** If the reset date is not shown, check your GoAdmio configuration or the package settings. Bandwidth reset behavior can be configured per package.
-
-### Package vs. account limit
-
-The **Limit** column reflects the effective limit for the account:
-
-- If the account uses a **package**, the limit is the package's bandwidth.
-- If the account has a **manual override**, the limit is the override value.
-
-Changing the package or the override updates this column. See [Modify Account](Modify-Account) and [Add/Modify Packages](Add-Modify-Packages).
+> **Tip:** HTTP bandwidth reflects **all** requests to the site — pages, images, CSS, JS, downloads, and API calls. FTP bandwidth reflects file transfers over FTP. If a site is heavily cached by a CDN (e.g., Cloudflare), much of its traffic may not reach the server — so the numbers here may be **lower** than the CDN's reported usage.
 
 ---
 
-## Raising an Account's Bandwidth Limit
+## What to Do with Bandwidth Data
 
-### Via the Admin Panel
+- **Compare against package limits** — see [Add/Modify Packages](Add-Modify-Packages) and [Modify Account](Modify-Account) for the account's **Monthly Bandwidth** limit.
+- **Find over-quota accounts** — see [Show Accounts Over Quota](Accounts-Over-Quota).
+- **Investigate spikes** — a sudden jump may indicate a traffic surge, a misbehaving bot, or a large file being repeatedly downloaded. Check [Bot Manager](Bot-Manager) and [Apache Status](Apache-Status).
+- **Consider a CDN** — offloading static assets to a CDN reduces server bandwidth — see [Cloudflare Proxy](Cloudflare-Proxy).
+- **Plan upgrades** — if a domain is consistently near its limit, raise the account's bandwidth or move it to a higher package.
 
-1. Open **Accounts & Plans → Modify Account**.
-2. Select the account.
-3. Raise the **Bandwidth** limit, or switch the account to a larger **Package**.
-4. Save.
+---
 
-The new limit takes effect immediately. The current usage is unchanged; the account now has more headroom before hitting the limit.
+## Limitations
 
-### Via the CLI
+| Limitation | Notes |
+|---|---|
+| **Current period only** | Bandwidth resets at the start of each accounting period. For history, review logs or export data. |
+| **Does not include CDN traffic** | If the site is fronted by Cloudflare or another CDN, the server only sees origin traffic. |
+| **Requires log rotation** | Bandwidth is calculated from web/FTP logs. If log rotation or log retention deletes data early, the calculation may be incomplete. |
+| **Does not include email** | Email bandwidth is not counted in HTTP/FTP totals. |
 
-```bash
-# Change an account's bandwidth limit (exact command depends on version)
-/go/bandwidth <username> <limit>
+> **Tip:** For a complete picture of a domain's traffic, combine this page with the **CDN provider's** analytics (Cloudflare, etc.) and the **Apache access logs** (see [Apache Status](Apache-Status)).
+
+---
+
+## Related
+
+- [Show Accounts Over Quota](Accounts-Over-Quota) — identify accounts exceeding limits
+- [List Accounts](List-Accounts) — full account overview with usage
+- [Modify Account](Modify-Account) — adjust bandwidth limits
+- [Add/Modify Packages](Add-Modify-Packages) — bandwidth limits per package
+- [Cloudflare Proxy](Cloudflare-Proxy) — offload traffic to a CDN
+- [Apache Status](Apache-Status) — real-time web server usage
+- [Bot Manager](Bot-Manager) — identify and block heavy bots
+- [Command Reference](Command-Reference)
+
+---
+
+*Need to script bandwidth checks? See the [Command Reference](Command-Reference) for the relevant `/go` commands.*
