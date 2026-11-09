@@ -13,7 +13,7 @@ No license fees. No account limits. Full control.
 |---|---|
 | Install GoAdmio on a fresh server | [Installation](Installation) |
 | Move my accounts from cPanel | [Migrate from cPanel](Migrate-from-cPanel) |
-| Create my first hosting account | [Create New Account](Create-New-Account) |
+| Create my first hosting account | [Create Account](Create-Account) |
 | Set up email for a domain | [Email Accounts](Email-Accounts) |
 | Point a domain to my server | [DNS Manager](DNS-Manager) |
 | Get a free SSL certificate | [Install Free SSL Certificate](Install-Free-SSL) |
@@ -65,7 +65,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Nameservers](Nameservers) (`/go/nameservers`)
 
 ### Accounts & Plans
-- [Create New Account](Create-New-Account)
+- [Create Account](Create-Account)
 - [Modify Account](Modify-Account)
 - [Suspend Account](Suspend-Account)
 - [Terminate Accounts](Terminate-Accounts)
