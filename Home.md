@@ -46,7 +46,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Initial Quota Setup](Initial-Quota-Setup)
 - [Change Root Password](Change-Root-Password)
 - [Change Admin Password](Change-Admin-Password)
-- [Server Time](Server-Time) (`/go/timezone`, `/go/dst`)
+- [Server Time](Server-Time)
 - [Service Status](Service-Status)
 - [Apache Status](Apache-Status)
 - [Apache Configuration](Apache-Configuration)
@@ -61,8 +61,8 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Networking Setup
 - [Change Hostname](Change-Hostname)
-- [Resolver Configuration](Resolver-Configuration) (`/go/resolver`)
-- [Nameservers](Nameservers) (`/go/nameservers`)
+- [Resolver Configuration](Resolver-Configuration)
+- [Nameservers](Nameservers)
 
 ### Accounts & Plans
 - [Create Account](Create-Account)
@@ -89,7 +89,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Change Document Root](Change-Document-Root)
 - [Website Time](Website-Time)
 - [Contact Information](Contact-Information)
-- [DNS Manager](DNS-Manager) (`/go/zone`)
+- [DNS Manager](DNS-Manager)
 - [Cache Website](Cache-Website)
 
 ### Resellers
@@ -111,7 +111,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Custom SMTP Relay](Custom-SMTP-Relay)
 - [Roundcube Global SMTP](Roundcube-Global-SMTP)
 - [Roundcube Custom SMTP](Roundcube-Custom-SMTP)
-- [Undelivered Emails](Undelivered-Emails) (`/go/undelivered`)
+- [Undelivered Emails](Undelivered-Emails)
 - [Email Tracking](Email-Tracking)
 - [Contacts](Contacts)
 - [IP Spam Filter](IP-Spam-Filter)
@@ -120,7 +120,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Global SMTP Relay](Global-SMTP-Relay)
 - [Brevo API](Brevo-API)
 - [Forward Email API](Forward-Email-API)
-- [SPF / DKIM](SPF-DKIM) (`/go/dns`)
+- [SPF / DKIM](SPF-DKIM)
 - [Auto-Delete Old Messages](Auto-Delete-Old-Messages)
 
 ### Files & FTP
@@ -140,9 +140,9 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Import SQL File](Import-SQL-File)
 - [SQLite](SQLite)
 - [Mobile API](Mobile-API)
-- [Copy MySQL Database](Copy-MySQL-Database) (`/go/copydatabase`)
-- [Auto-Add Missing Indexes](Add-Missing-Indexes) (`/go/index`)
-- [MyISAM → InnoDB](MyISAM-to-InnoDB) (`/go/myisam2innodb`)
+- [Copy MySQL Database](Copy-MySQL-Database)
+- [Auto-Add Missing Indexes](Add-Missing-Indexes)
+- [MyISAM → InnoDB](MyISAM-to-InnoDB)
 
 ### Metrics
 - [Show Accounts Over Quota](Accounts-Over-Quota)
@@ -150,23 +150,23 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Security
 - [IP Blocker](IP-Blocker)
-- [Bot Blocker](Bot-Blocker) (`/go/bottop`)
-- [Bot Manager](Bot-Manager) (`/go/bots`)
+- [Bot Blocker](Bot-Blocker)
+- [Bot Manager](Bot-Manager)
 - [Country Whitelist](Country-Whitelist)
 - [Install Free SSL Certificate](Install-Free-SSL)
-- [Check SSL Certificate](Check-SSL-Certificate) (`/go/checkssl`)
+- [Check SSL Certificate](Check-SSL-Certificate)
 - [Install Paid SSL Certificate](Install-Paid-SSL)
 - [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS)
-- [PHP Encryption](PHP-Encryption) (`/go/encoder`)
+- [PHP Encryption](PHP-Encryption)
 - [Two-Factor Authentication](Two-Factor-Auth)
-- [DDoS Attack](DDoS-Attack) (`/go/iptop`)
+- [DDoS Attack](DDoS-Attack)
 - [Change WordPress Password](Change-WordPress-Password)
 - [Manage Shell Access](Manage-Shell-Access)
 - [Terminal](Terminal)
 - [Open Basedir Settings](Open-Basedir-Settings)
 - [PHP Disable Functions](PHP-Disable-Functions)
 - [Enable/Disable FPM](Enable-Disable-FPM)
-- [Spammers](Spammers) (`/go/mailtop`)
+- [Spammers](Spammers)
 - [Outgoing Email Sending Limits](Outgoing-Email-Limits)
 - [ClamAV Antivirus](ClamAV-Antivirus)
 - [SSH Port](SSH-Port)
@@ -182,7 +182,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Ping](Ping)
 
 ### Domain API
-- [Cloudflare API](Cloudflare-API) (`/go/dns`)
+- [Cloudflare API](Cloudflare-API)
 - [Cloudflare Proxy](Cloudflare-Proxy)
 - [Dynadot API](Dynadot-API)
 - [Spaceship API](Spaceship-API)
@@ -207,32 +207,32 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Backup
 - [Backup Wizard](Backup-Wizard)
-- [Restore Full Backup](Restore-Full-Backup) (`/go/restore`)
+- [Restore Full Backup](Restore-Full-Backup)
 - [Schedule Snapshot](Schedule-Snapshot)
 - [Snapshots](Snapshots)
 - [Schedule Backup](Schedule-Backup)
 - [Copy Files and Folders](Copy-Files-Folders)
 - [Copy MySQL Database](Copy-MySQL-Database)
-- [Server-to-Server Sync](Server-Sync) (`/go/serversync`)
-- [Backup to Remote Server](Backup-Migration) (`/go/backup`)
+- [Server-to-Server Sync](Server-Sync)
+- [Backup to Remote Server](Backup-Migration)
 
 ### Advanced
 - [Cron Jobs](Cron-Jobs)
-- [Rebuild Web Config](Rebuild-Config) (`/go/conf`)
-- [Server Help & Diagnostics](Server-Help) (`/go/help`)
+- [Rebuild Web Config](Rebuild-Config)
+- [Server Help & Diagnostics](Server-Help)
 
 ### Restart Services
-- [HTTP Server (Apache)](Restart-Apache) (`/go/apache`)
+- [HTTP Server (Apache)](Restart-Apache)
 - [PHP-FPM Service for Apache](Restart-PHP-FPM)
 - [MySQL Server](Restart-MySQL)
-- [Mail Server (Postfix/Dovecot)](Restart-Mail) (`/go/checkmail`)
+- [Mail Server (Postfix/Dovecot)](Restart-Mail)
 - [FTP Server (VSFTPD)](Restart-FTP)
 - [SSH Server](Restart-SSH)
 - [DNS Server](Restart-DNS)
 - [Reboot](Reboot)
 
 ### GoAdmio (Panel)
-- [Upgrade to Latest Version](Upgrade) (`/go/update`)
+- [Upgrade to Latest Version](Upgrade)
 - [Change Log](Change-Log)
 - [Disk Usage](Disk-Usage)
 - [Memory Usage](Memory-Usage)
