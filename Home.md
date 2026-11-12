@@ -1,4 +1,4 @@
-# Welcome to the GoAdmio Wiki
+# Welcome to the GoAdmio Docs
 
 **GoAdmio** is a free, open-source Linux hosting control panel.
 No license fees. No account limits. Full control.
