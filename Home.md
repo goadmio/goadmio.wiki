@@ -16,7 +16,7 @@ No license fees. No account limits. Full control.
 | Create my first hosting account | [Create Account](Create-Account) |
 | Set up email for a domain | [Email Accounts](Email-Accounts) |
 | Point a domain to my server | [DNS Manager](DNS-Manager) |
-| Get a free SSL certificate | [Install Free SSL Certificate](Install-Free-SSL) |
+| Get a free SSL certificate | [Install Free SSL Certificate](Install-Free-SSL-Certificate) |
 | Use the command line | [Command Reference](Command-Reference) |
 
 ---
@@ -154,7 +154,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Bot Blocker](Bot-Blocker)
 - [Bot Manager](Bot-Manager)
 - [Country Whitelist](Country-Whitelist)
-- [Install Free SSL Certificate](Install-Free-SSL)
+- [Install Free SSL Certificate](Install-Free-SSL-Certificate)
 - [Check SSL Certificate](Check-SSL-Certificate)
 - [Install Paid SSL Certificate](Install-Paid-SSL)
 - [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS)
