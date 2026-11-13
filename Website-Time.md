@@ -1,3 +1,4 @@
+# Website Time
 
 This is the server's current time — useful as a reference when picking a timezone for the domain.
 
