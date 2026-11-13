@@ -84,7 +84,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 ### Domains
 - [Create Subdomain](Create-Subdomain)
 - [Addon Domains](Addon-Domains)
-- [Make Primary Domain](Make-Primary-Domain)
+- [Promote Addon Domain](Promote-Addon-Domain)
 - [Domain Aliases](Domain-Aliases)
 - [Change Document Root](Change-Document-Root)
 - [Website Time](Website-Time)
