@@ -187,7 +187,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Cloudflare Proxy](Cloudflare-Proxy)
 - [Dynadot API](Dynadot-API)
 - [Spaceship API](Spaceship-API)
-- [Reseller Club API](Reseller-Club-API)
+- [ResellerClub API](ResellerClub-API)
 - [API Ignore Domains](API-Ignore-Domains)
 
 ### Scripts (One-Click Installers)
