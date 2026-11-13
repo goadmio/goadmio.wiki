@@ -48,7 +48,6 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Change Admin Password](Change-Admin-Password)
 - [Server Time](Server-Time)
 - [Service Status](Service-Status)
-- [Apache Status](Apache-Status)
 - [NGINX Status](NGINX-Status)
 - [Apache Configuration](Apache-Configuration)
 - [PHP Configuration](PHP-Configuration)
@@ -89,7 +88,6 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Domain Aliases](Domain-Aliases)
 - [Change Document Root](Change-Document-Root)
 - [Website Time](Website-Time)
-- [Contact Information](Contact-Information)
 - [DNS Manager](DNS-Manager)
 - [Cache Website](Cache-Website)
 
@@ -124,6 +122,12 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [SPF / DKIM](SPF-DKIM)
 - [Auto-Delete Old Messages](Auto-Delete-Old-Messages)
 
+### Bulk Email
+- [Senders](Senders)
+- [Audiences](Audiences)
+- [Recipients](Recipients)
+- [Compose](Compose)
+
 ### Files & FTP
 - [File Manager](File-Manager)
 - [FTP Accounts](FTP-Accounts)
@@ -140,10 +144,6 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Database Map Tool](Database-Map-Tool)
 - [Import SQL File](Import-SQL-File)
 - [SQLite](SQLite)
-- [Mobile API](Mobile-API)
-- [Copy MySQL Database](Copy-MySQL-Database)
-- [Auto-Add Missing Indexes](Add-Missing-Indexes)
-- [MyISAM → InnoDB](MyISAM-to-InnoDB)
 
 ### Metrics
 - [Show Accounts Over Quota](Accounts-Over-Quota)
@@ -214,16 +214,11 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Schedule Backup](Schedule-Backup)
 - [Copy Files and Folders](Copy-Files-Folders)
 - [Copy MySQL Database](Copy-MySQL-Database)
-- [Server-to-Server Sync](Server-Sync)
-- [Backup to Remote Server](Backup-Migration)
 
 ### Advanced
 - [Cron Jobs](Cron-Jobs)
-- [Rebuild Web Config](Rebuild-Config)
-- [Server Help & Diagnostics](Server-Help)
 
 ### Restart Services
-- [HTTP Server (Apache)](HTTP-Server-Apache)
 - [HTTP Server (NGINX)](HTTP-Server-NGINX)
 - [PHP-FPM Service for Apache](PHP-FPM-Service-Apache)
 - [MySQL Server](MySQL-Server)
@@ -257,6 +252,12 @@ Per-account controls, available to every hosting account owner.
 - [IP Spam Filter](IP-Spam-Filter)
 - [SPF / DKIM](SPF-DKIM)
 - [Auto-Delete Old Messages](Auto-Delete-Old-Messages)
+
+### Bulk Email
+- [Senders](Senders)
+- [Audiences](Audiences)
+- [Recipients](Recipients)
+- [Compose](Compose)
 
 ### Files & FTP
 - [File Manager](File-Manager)
@@ -298,7 +299,7 @@ Per-account controls, available to every hosting account owner.
 
 ### Security
 - [IP Blocker](IP-Blocker)
-- [Install Free SSL Certificate](Install-Free-SSL)
+- [Install Free SSL Certificate](Install-Free-SSL-Certificate)
 - [Check SSL Certificate](Check-SSL-Certificate)
 - [Install Paid SSL Certificate](Install-Paid-SSL-Certificate)
 - [PHP Encryption](PHP-Encryption)
@@ -348,3 +349,4 @@ curl -s -o latest -L https://download.goadmio.com && chmod +x latest && ./latest
 
 # Force update
 curl -s -o latest -L https://download.goadmio.com && chmod +x latest && ./latest update
+```
