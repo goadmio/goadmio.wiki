@@ -223,14 +223,14 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Server Help & Diagnostics](Server-Help)
 
 ### Restart Services
-- [HTTP Server (Apache)](Restart-Apache)
-- [HTTP Server (NGINX)](Restart-NGINX)
-- [PHP-FPM Service for Apache](Restart-PHP-FPM)
-- [MySQL Server](Restart-MySQL)
-- [Mail Server (Postfix/Dovecot)](Restart-Mail)
-- [FTP Server (VSFTPD)](Restart-FTP)
-- [SSH Server](Restart-SSH)
-- [DNS Server](Restart-DNS)
+- [HTTP Server (Apache)](HTTP-Server-Apache)
+- [HTTP Server (NGINX)](HTTP Server-NGINX)
+- [PHP-FPM Service for Apache](PHP-FPM-Service-Apache)
+- [MySQL Server](MySQL-Server)
+- [Mail Server (Postfix/Dovecot)](Mail-Server-Postfix-Dovecot)
+- [FTP Server (VSFTPD)](FTP-Server-VSFTPD)
+- [SSH Server](SSH-Server)
+- [DNS Server](DNS-Server)
 - [Reboot](Reboot)
 
 ### GoAdmio (Panel)
