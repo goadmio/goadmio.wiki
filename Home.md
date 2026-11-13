@@ -146,7 +146,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [SQLite](SQLite)
 
 ### Metrics
-- [Show Accounts Over Quota](Accounts-Over-Quota)
+- [Show Accounts Over Quota](Show-Accounts-Over-Quota)
 - [View Bandwidth Usage](View-Bandwidth-Usage)
 
 ### Security
