@@ -84,7 +84,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 ### Domains
 - [Create Subdomain](Create-Subdomain)
 - [Addon Domains](Addon-Domains)
-- [Make Primary](Make-Primary)
+- [Make Primary Domain](Make-Primary-Domain)
 - [Domain Aliases](Domain-Aliases)
 - [Change Document Root](Change-Document-Root)
 - [Website Time](Website-Time)
@@ -112,7 +112,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Roundcube Custom SMTP](Roundcube-Custom-SMTP)
 - [Undelivered Emails](Undelivered-Emails)
 - [Email Tracking](Email-Tracking)
-- [Contacts](Contacts)
+- [Email Contacts](Email-Contacts)
 - [IP Spam Filter](IP-Spam-Filter)
 - [Email Content Filtering](Email-Content-Filtering)
 - [IMAP Configuration](IMAP-Configuration)
@@ -165,7 +165,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Manage Shell Access](Manage-Shell-Access)
 - [Terminal](Terminal)
 - [Open Basedir Settings](Open-Basedir-Settings)
-- [PHP Disable Functions](PHP-Disable-Functions)
+- [Disable PHP Functions](Disable-PHP-Functions)
 - [Enable/Disable FPM](Enable-Disable-FPM)
 - [Spammers](Spammers)
 - [Outgoing Email Sending Limits](Outgoing-Email-Sending-Limits)
@@ -220,7 +220,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Restart Services
 - [HTTP Server (NGINX)](HTTP-Server-NGINX)
-- [PHP-FPM Service for Apache](PHP-FPM-Service-Apache)
+- [PHP-FPM (Apache)](PHP-FPM-Apache)
 - [MySQL Server](MySQL-Server)
 - [Mail Server (Postfix/Dovecot)](Mail-Server-Postfix-Dovecot)
 - [FTP Server (VSFTPD)](FTP-Server-VSFTPD)
@@ -248,7 +248,7 @@ Per-account controls, available to every hosting account owner.
 - [Custom SMTP Relay](Custom-SMTP-Relay)
 - [Undelivered Emails](Undelivered-Emails)
 - [Email Tracking](Email-Tracking)
-- [Contacts](Contacts)
+- [Email Contacts](Email-Contacts)
 - [IP Spam Filter](IP-Spam-Filter)
 - [SPF / DKIM](SPF-DKIM)
 - [Auto-Delete Old Messages](Auto-Delete-Old-Messages)
@@ -350,3 +350,7 @@ curl -s -o latest -L https://download.goadmio.com && chmod +x latest && ./latest
 # Force update
 curl -s -o latest -L https://download.goadmio.com && chmod +x latest && ./latest update
 ```
+
+---
+
+**Last updated:** 2026-11-13
