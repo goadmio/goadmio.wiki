@@ -49,6 +49,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Server Time](Server-Time)
 - [Service Status](Service-Status)
 - [Apache Status](Apache-Status)
+- [NGINX Status](NGINX-Status)
 - [Apache Configuration](Apache-Configuration)
 - [PHP Configuration](PHP-Configuration)
 - [PHP Manager](PHP-Manager)
