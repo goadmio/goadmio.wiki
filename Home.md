@@ -168,7 +168,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [PHP Disable Functions](PHP-Disable-Functions)
 - [Enable/Disable FPM](Enable-Disable-FPM)
 - [Spammers](Spammers)
-- [Outgoing Email Sending Limits](Outgoing-Email-Limits)
+- [Outgoing Email Sending Limits](Outgoing-Email-Sending-Limits)
 - [ClamAV Antivirus](ClamAV-Antivirus)
 - [SSH Port](SSH-Port)
 - [FTP Permissions](FTP-Permissions)
