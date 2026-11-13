@@ -146,7 +146,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Metrics
 - [Show Accounts Over Quota](Show-Accounts-Over-Quota)
-- [View Bandwidth Usage](View-Bandwidth-Usage)
+- [Bandwidth Usage](Bandwidth-Usage)
 
 ### Security
 - [IP Blocker](IP-Blocker)
@@ -291,7 +291,7 @@ Per-account controls, available to every hosting account owner.
 - [Cache Website](Cache-Website)
 
 ### Metrics
-- [View Bandwidth Usage](View-Bandwidth-Usage)
+- [Bandwidth Usage](Bandwidth-Usage)
 
 ### Domain API
 - [Cloudflare Proxy](Cloudflare-Proxy)
