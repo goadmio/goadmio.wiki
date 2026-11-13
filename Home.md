@@ -129,7 +129,6 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Compose](Compose)
 
 ### Files & FTP
-- [File Manager](File-Manager)
 - [FTP Accounts](FTP-Accounts)
 - [Directory Privacy](Directory-Privacy)
 - [GitHub Downloader](GitHub-Downloader)
