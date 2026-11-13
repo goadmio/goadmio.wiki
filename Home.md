@@ -159,7 +159,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 - [Install Paid SSL Certificate](Install-Paid-SSL-Certificate)
 - [Redirect HTTP to HTTPS](Redirect-HTTP-HTTPS)
 - [PHP Encryption](PHP-Encryption)
-- [Two-Factor Authentication](Two-Factor-Auth)
+- [Two-Factor Authentication](Two-Factor-Authentication)
 - [DDoS Attack](DDoS-Attack)
 - [Change WordPress Password](Change-WordPress-Password)
 - [Manage Shell Access](Manage-Shell-Access)
@@ -301,7 +301,7 @@ Per-account controls, available to every hosting account owner.
 - [Check SSL Certificate](Check-SSL-Certificate)
 - [Install Paid SSL Certificate](Install-Paid-SSL-Certificate)
 - [PHP Encryption](PHP-Encryption)
-- [Two-Factor Authentication](Two-Factor-Auth)
+- [Two-Factor Authentication](Two-Factor-Authentication)
 - [Change WordPress Password](Change-WordPress-Password)
 
 ### DNS Tools
