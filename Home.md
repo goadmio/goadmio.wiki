@@ -224,6 +224,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Restart Services
 - [HTTP Server (Apache)](Restart-Apache)
+- [HTTP Server (NGINX)](Restart-NGINX)
 - [PHP-FPM Service for Apache](Restart-PHP-FPM)
 - [MySQL Server](Restart-MySQL)
 - [Mail Server (Postfix/Dovecot)](Restart-Mail)
