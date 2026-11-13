@@ -220,7 +220,7 @@ Every admin action is also scriptable via `/go/...` CLI commands — see [Comman
 
 ### Restart Services
 - [HTTP Server (NGINX)](HTTP-Server-NGINX)
-- [PHP-FPM (Apache)](PHP-FPM-Apache)
+- [PHP-FPM](PHP-FPM)
 - [MySQL Server](MySQL-Server)
 - [Mail Server (Postfix/Dovecot)](Mail-Server-Postfix-Dovecot)
 - [FTP Server (VSFTPD)](FTP-Server-VSFTPD)
