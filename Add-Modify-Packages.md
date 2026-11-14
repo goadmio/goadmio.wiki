@@ -80,16 +80,6 @@ Below the resource fields, the form groups **User Panel feature checkboxes** by 
 | **Disk Space** | Yes | The package's disk allowance (in MB) |
 | **(Action)** | — | Reserved — Edit and Delete actions appear here once packages exist |
 
-### Empty state
-
-When no packages exist yet, the footer shows:
-
-```
-Showing 0 of  records.
-```
-
-> **Note:** The footer string is malformed — it shows `Showing 0 of  records.` (missing the total). This is a minor cosmetic bug in the panel — the count still renders once packages exist.
-
 ---
 
 ## How to Add a Package
@@ -136,7 +126,7 @@ The checkboxes mirror the **User Panel** sections exactly. Every checkbox contro
 
 An unchecked feature **does not** delete the underlying data — mailboxes, databases, files, and scripts **continue to exist**. Only the **UI** is hidden. If you re-check the box later, the feature (and its data) reappears.
 
-> **Warning:** Hiding a feature does **not** prevent the account from using the underlying service via direct URL, API, or CLI. For real restrictions, use the **per-account limits** (Max FTP / Email / Database, etc.) or the corresponding **Admin → Security** page (e.g. [IP Blocker](IP-Blocker), [PHP Disable Functions](Disable-PHP-Functions)).
+> **Warning:** Hiding a feature does **not** prevent the account from using the underlying service via direct URL, API, or CLI. For real restrictions, use the **per-account limits** (Max FTP / Email / Database, etc.) or the corresponding **Admin → Security** page (e.g. [IP Blocker](IP-Blocker), [Disable PHP Functions](Disable-PHP-Functions)).
 
 ### Useful patterns
 
@@ -221,14 +211,6 @@ See [Show Accounts Over Quota](Show-Accounts-Over-Quota) for the list.
 - Check [Outgoing Email Sending Limits](Outgoing-Email-Sending-Limits) — the per-account throttle may be blocking delivery.
 - Check [Spammers](Spammers) — the sender may be blocklisted.
 
-### The footer shows `Showing 0 of  records.`
-
-A cosmetic bug in the panel — the total count is missing. The table itself works correctly; the count renders once packages exist. Report to the panel maintainers.
-
-### "Two-factor Authentication" is lowercase in the package checkboxes
-
-The panel uses lowercase **f** and **a** (`Two-factor Authentication`) on this page, while the Security section and docs use **`Two-Factor Authentication`**. Cosmetic inconsistency — the checkbox works correctly; report the casing issue to the panel maintainers.
-
 ### A package cannot be deleted
 
 The panel does not expose a **Delete** action in this build — the Action column is currently empty. To retire a package:
@@ -268,8 +250,6 @@ The panel does not expose a **Delete** action in this build — the Action colum
 - **All checkboxes are checked by default** — new packages are full-featured until you uncheck.
 - **The page uses "MB" for Disk Space and Monthly Bandwidth** — not GB. Multiply by 1024 for GB values (e.g. 10 GB = `10240` MB).
 - **Inode Limit protects against file-count exhaustion** — a directory with millions of tiny files can fill the disk without approaching the disk-space quota.
-- **The footer string is malformed** (`Showing 0 of  records.`) — cosmetic bug; the table works correctly.
-- **The panel uses lowercase "Two-factor Authentication"** on this page — cosmetic inconsistency; report to maintainers.
 - **No Delete action in this build** — the Action column is empty; retire packages by renaming or removing all accounts.
 
 ---
